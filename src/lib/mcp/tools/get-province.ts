@@ -6,7 +6,7 @@ export default defineTool({
   name: "get_province",
   title: "Explore a Chinese province",
   description:
-    "Look up one of China's 34 provincial-level units in HSK Hub's 探索中国 dataset: capital, population, area, cuisine, landmarks, universities and the Chinese reading passage when available. Omit the name to list all units.",
+    "Look up one of China's 34 provincial-level units in NanieHSK's 探索中国 dataset: capital, population, area, cuisine, landmarks, universities and the Chinese reading passage when available. Omit the name to list all units.",
   inputSchema: {
     name: z.string().optional().describe("Province name in Chinese, pinyin or Vietnamese. Omit to list every unit."),
   },

@@ -128,7 +128,7 @@ const Index = () => {
             学中文 · Học tiếng Trung từ HSK 1 đến HSK 6
           </div>
           <h1 className="mt-6 font-serif text-5xl font-black tracking-tight gold-text sm:text-6xl md:text-7xl">
-            HSK Hub
+            NanieHSK
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
             Một nơi duy nhất để <span className="font-semibold text-foreground">tra ngữ pháp</span>,{" "}

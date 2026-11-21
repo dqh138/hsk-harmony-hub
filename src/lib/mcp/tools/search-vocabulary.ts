@@ -6,7 +6,7 @@ export default defineTool({
   name: "search_vocabulary",
   title: "Search HSK vocabulary",
   description:
-    "Search the HSK 1-6 vocabulary bank of HSK Hub by hanzi, pinyin or English meaning. Optionally filter by HSK level.",
+    "Search the HSK 1-6 vocabulary bank of NanieHSK by hanzi, pinyin or English meaning. Optionally filter by HSK level.",
   inputSchema: {
     query: z.string().describe("Hanzi, pinyin or English meaning to search for. Leave empty to browse by level."),
     level: z.number().int().optional().describe("HSK level filter, 1 to 6."),

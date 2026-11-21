@@ -5,7 +5,7 @@ import { notAuthenticated, supabaseForUser } from "../supabase";
 export default defineTool({
   name: "save_word",
   title: "Save a word to my notebook",
-  description: "Add a Chinese word, phrase or sentence (with an optional note) to the signed-in user's HSK Hub 生词本.",
+  description: "Add a Chinese word, phrase or sentence (with an optional note) to the signed-in user's NanieHSK 生词本.",
   inputSchema: {
     text: z.string().trim().describe("The Chinese word, phrase or sentence to save."),
     note: z.string().optional().describe("Optional note, meaning or translation."),

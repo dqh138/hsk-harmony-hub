@@ -92,7 +92,7 @@ const OAuthConsent = () => {
         ) : (
           <>
             <p className="mt-3 text-sm text-muted-foreground">
-              <strong className="text-foreground">{clientName}</strong> muốn kết nối với tài khoản HSK Hub của bạn.
+              <strong className="text-foreground">{clientName}</strong> muốn kết nối với tài khoản NanieHSK của bạn.
             </p>
             <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
               <li>Tra cứu từ vựng, ngữ pháp, video luyện nghe và dữ liệu văn hóa.</li>

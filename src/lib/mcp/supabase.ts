@@ -10,6 +10,6 @@ export function supabaseForUser(ctx: ToolContext) {
 }
 
 export const notAuthenticated = {
-  content: [{ type: "text" as const, text: "Not authenticated. Sign in to HSK Hub through the OAuth flow first." }],
+  content: [{ type: "text" as const, text: "Not authenticated. Sign in to NanieHSK through the OAuth flow first." }],
   isError: true,
 };

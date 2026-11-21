@@ -1,0 +1,55 @@
+# Roadmap NanieHSK (bản làm việc)
+
+Cách dùng: làm lần lượt từng epic. Khi chủ dự án báo "xong", đánh dấu và chuyển epic kế.
+Trạng thái: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong
+
+## Epic 1. Nghiên cứu & định vị sản phẩm  `[~]`
+Báo cáo: `docs/research/epic1-dinh-vi.md`
+- [x] 1.1 Kiểm kê tính năng hiện có trong source code
+- [x] 1.2 Tìm chỗ trùng lặp / chồng chéo giữa các tính năng
+- [x] 1.3 Nghiên cứu đối thủ: tính năng nào đã có trên thị trường, tính năng nào hiếm
+- [x] 1.4 Người dùng mục tiêu: người Việt 18–30 ôn HSK 3–6, ngợp vì khối lượng từ
+- [x] 1.5 Định vị: "nắm chắc từ vựng HSK" (拿捏). Mọi tính năng là một cách nắm từ
+- [x] 1.6 Tên: **NanieHSK** (拿捏). Logo + màu chủ đạo đỏ/nâu mực/kem/vàng đã chốt; đã thay logo, favicon, tên trong app (chưa push)
+- [ ] 1.6b Kiểm tra trùng tên trên App Store/CH Play, tên miền, nhãn hiệu
+- [~] 1.7 Chốt định hướng: giữ / gộp / bỏ tính năng nào, thứ tự ưu tiên
+  - [x] Gộp Từ vựng + Sổ tay từ + Flashcard vào một chỗ ("Từ của tôi" có ôn tập)
+  - [x] Gộp Hội thoại cũ vào Du lịch nhập vai trên bản đồ (bản đồ = nơi luyện hội thoại). Tham khảo themandarinlab.vn, nhưng dùng pixel art / đồ họa 2D nhẹ thay vì 3D; đồ họa thống nhất với tên và định vị
+  - [x] Thi thử HSK và Dictation: mục đích khác nhau, tạm giữ riêng
+  - [x] Bài đọc trong bản đồ bỏ, vì bản đồ chuyển thành hội thoại
+  - [~] Tin tức: đã kiểm tra (6/8 nguồn chạy, baidu treo, cls hỏng, đọc toàn văn lẫn menu, không phân cấp độ). Chờ quyết giữ/sửa/bỏ
+  - [~] Phương pháp "5 con dấu" mỗi từ (认 听 说 拆 记), con dấu đỏ hợp logo. Chốt chi tiết khi làm Epic 3
+  - Đối thủ gần nhất: The Mandarin Lab (thành phố 3D, ghép bộ thủ, HSK 3.0), xem báo cáo
+
+## Epic 2. Design system cho web giáo dục  `[ ]`  ← BƯỚC TIẾP THEO
+Đề xuất ban đầu: `docs/design/brand-nanie.md` (phong cách "Sticker pop", token màu từ logo, font, màu ngữ nghĩa)
+- [ ] 2.1 Kiểm kê UI hiện tại: màu, font, spacing, component đang dùng lệch nhau
+- [~] 2.2 Chốt nguyên tắc: font chữ Hán / pinyin / tiếng Việt, cỡ chữ đọc lâu, độ tương phản (đã có đề xuất)
+- [ ] 2.2b Chốt đồ họa bản đồ: 2D sticker (đề xuất) hay pixel
+- [ ] 2.3 Bộ token (màu, typo, spacing, radius, shadow) + dark mode
+- [ ] 2.4 Component học tập dùng chung: thẻ từ, khối hội thoại, thanh tiến độ, huy hiệu cấp HSK, phản hồi đúng/sai
+- [ ] 2.5 Trang mẫu (style guide) để duyệt
+- [ ] 2.6 Áp dụng dần vào các trang hiện có
+
+## Epic 3. Ghép từ (word-building) đưa vào app  `[ ]`
+Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại).
+- [ ] 3.1 Chốt trải nghiệm: tra cứu (khám phá) hay luyện tập (trò chơi ghép), hay cả hai
+- [ ] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh
+- [ ] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
+- [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
+- [ ] 3.5 Chế độ luyện tập (nếu chọn)
+- [ ] 3.6 Cụm kết hợp song ngữ (搭配: 受到约束, 遵守规则, 提高水平): pipeline offline phân tích cú pháp + chấm điểm + dịch Haiku + Hán Việt, hiển thị mục "Hay đi với" trên thẻ từ. Chỉ dữ liệu, không chấm người dùng
+
+## Epic 4. Du lịch nhập vai trên bản đồ  `[ ]`
+- [ ] 4.1 Kịch bản mẫu: 1 thành phố, 1–2 địa danh, nhân vật, mục tiêu học (từ/ngữ pháp theo cấp)
+- [ ] 4.2 Cấu trúc dữ liệu cảnh: ảnh/minh họa, hội thoại phân nhánh, lựa chọn của người học
+- [ ] 4.3 Hình ảnh cảnh (nguồn ảnh có bản quyền rõ hoặc ảnh tự tạo)
+- [ ] 4.4 Màn trải nghiệm: vào cảnh, hội thoại, chọn câu trả lời, nghe/nói, chấm phát âm
+- [ ] 4.5 Nối từ bản đồ: bấm tỉnh/thành → chọn địa danh → vào cảnh
+- [ ] 4.6 Mở rộng nội dung cho các thành phố khác
+
+## Epic 5. Hạ tầng & nợ kỹ thuật  `[ ]`
+- [ ] 5.1 Deploy các edge function còn thiếu (dictation-translate, youtube-captions, mcp)
+- [ ] 5.2 Chống Supabase free bị tạm dừng (ping định kỳ hoặc nâng gói)
+- [ ] 5.3 Tách bundle (dữ liệu dictation ~2MB đang nằm trong bundle chính)
+- [ ] 5.4 README thật cho dự án

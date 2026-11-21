@@ -6,7 +6,7 @@ export default defineTool({
   name: "list_dictation_videos",
   title: "List dictation videos",
   description:
-    "Browse HSK Hub's Chinese dictation (听写) library: title, level, topic category, duration and number of practice sentences.",
+    "Browse NanieHSK's Chinese dictation (听写) library: title, level, topic category, duration and number of practice sentences.",
   inputSchema: {
     query: z.string().optional().describe("Filter by title text (Chinese or Vietnamese)."),
     level: z.string().optional().describe("Level filter: beginner, intermediate or advanced."),

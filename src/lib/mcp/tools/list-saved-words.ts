@@ -5,7 +5,7 @@ import { notAuthenticated, supabaseForUser } from "../supabase";
 export default defineTool({
   name: "list_saved_words",
   title: "List my saved words",
-  description: "List the signed-in user's saved vocabulary notebook (生词本) entries from HSK Hub.",
+  description: "List the signed-in user's saved vocabulary notebook (生词本) entries from NanieHSK.",
   inputSchema: {
     limit: z.number().int().optional().describe("Maximum number of entries to return (default 50, max 200)."),
   },

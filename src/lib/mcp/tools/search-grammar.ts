@@ -6,7 +6,7 @@ export default defineTool({
   name: "search_grammar",
   title: "Search HSK grammar points",
   description:
-    "Search HSK Hub's HSK 1-6 grammar reference by pattern, name or explanation, with structure formula and examples.",
+    "Search NanieHSK's HSK 1-6 grammar reference by pattern, name or explanation, with structure formula and examples.",
   inputSchema: {
     query: z.string().describe("Pattern, keyword or English explanation to search for. Leave empty to browse by level."),
     level: z.number().int().optional().describe("HSK level filter, 1 to 6."),

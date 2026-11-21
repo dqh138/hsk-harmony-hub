@@ -6,7 +6,7 @@ export default defineTool({
   name: "get_dictation_transcript",
   title: "Get dictation transcript",
   description:
-    "Return the sentence-by-sentence Chinese transcript (with Vietnamese translation when available) of one dictation video from HSK Hub. Use list_dictation_videos first to get the video id.",
+    "Return the sentence-by-sentence Chinese transcript (with Vietnamese translation when available) of one dictation video from NanieHSK. Use list_dictation_videos first to get the video id.",
   inputSchema: {
     videoId: z.string().describe("The dictation entry id returned by list_dictation_videos."),
     from: z.number().int().optional().describe("First sentence index to return (0-based, default 0)."),

@@ -5,7 +5,7 @@ import { notAuthenticated, supabaseForUser } from "../supabase";
 export default defineTool({
   name: "list_exam_results",
   title: "List my mock exam results",
-  description: "List the signed-in user's HSK mock exam results from HSK Hub, newest first, with score per section.",
+  description: "List the signed-in user's HSK mock exam results from NanieHSK, newest first, with score per section.",
   inputSchema: {
     limit: z.number().int().optional().describe("Maximum number of results to return (default 20, max 100)."),
   },
