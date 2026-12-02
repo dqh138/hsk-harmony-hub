@@ -13,7 +13,7 @@ const Conversations = () => {
     <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
-        <PageHero
+        <PageHero mascot="wave"
           eyebrow="Luyện nói"
           icon={MessageSquare}
           title="Luyện hội thoại"

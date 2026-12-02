@@ -29,7 +29,7 @@ const ConversationLevel = () => {
           </Button>
         </Link>
 
-        <PageHero eyebrow="Luyện hội thoại" icon={MessageSquare} title={meta.label} subtitle={meta.description} />
+        <PageHero mascot="wave" eyebrow="Luyện hội thoại" icon={MessageSquare} title={meta.label} subtitle={meta.description} />
 
         <div className="grid gap-3 md:grid-cols-2">
           {items.map((c) => (

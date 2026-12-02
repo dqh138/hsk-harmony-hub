@@ -1,3 +1,5 @@
+> **Bản nháp cũ (2026-11-21).** Bảng màu và font ở đây đã được thay bằng NanieHSK Design System. Xem `docs/design/DESIGN.md` cho bản hiện hành.
+
 # NanieHSK: thương hiệu và đề xuất design system (bản nháp 1, 2026-11-21)
 
 ## Định vị

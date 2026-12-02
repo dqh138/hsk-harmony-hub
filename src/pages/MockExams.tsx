@@ -29,7 +29,7 @@ const MockExams = () => {
       <Navbar />
 
       <div className="container mx-auto px-4">
-        <PageHero eyebrow="Thi thử HSK" icon={FileText} title="Đề thi thử HSK 1–6" subtitle="Chọn cấp độ để vào phòng thi thử: đủ Nghe, Đọc, Viết, bấm giờ như thi thật." />
+        <PageHero mascot="graduate" eyebrow="Thi thử HSK" icon={FileText} title="Đề thi thử HSK 1–6" subtitle="Chọn cấp độ để vào phòng thi thử: đủ Nghe, Đọc, Viết, bấm giờ như thi thật." />
       </div>
 
       <section className="container mx-auto px-4 py-12 md:py-16">

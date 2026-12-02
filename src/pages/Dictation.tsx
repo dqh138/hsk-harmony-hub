@@ -473,7 +473,7 @@ const Dictation = () => {
     <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto max-w-7xl px-4 py-6">
-        <PageHero
+        <PageHero mascot="cheer"
           eyebrow="Luyện nghe"
           icon={PenLine}
           title="Chép chính tả"

@@ -14,7 +14,7 @@ const Index = () => (
     <Navbar />
 
     <main className="container mx-auto px-4 pb-24">
-      <PageHero
+      <PageHero mascot="wave"
         eyebrow="Bắt đầu học"
         icon={Sparkles}
         title="Hôm nay bạn muốn học gì?"

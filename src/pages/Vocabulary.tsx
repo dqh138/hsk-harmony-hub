@@ -23,7 +23,7 @@ const Vocabulary = () => {
       <Navbar />
 
       <div className="container mx-auto px-4">
-        <PageHero eyebrow="Từ vựng HSK" icon={Layers} title="Từ vựng HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ từ vựng với pinyin, từ loại, nghĩa và câu ví dụ." />
+        <PageHero mascot="thumbs" eyebrow="Từ vựng HSK" icon={Layers} title="Từ vựng HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ từ vựng với pinyin, từ loại, nghĩa và câu ví dụ." />
       </div>
 
       <section className="container mx-auto px-4 py-12 md:py-16">

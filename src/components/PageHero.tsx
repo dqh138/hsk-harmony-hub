@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Các tư thế của Nanie (public/landing/mascot/poses/nanie-<tư thế>.webp). */
+export type MascotPose = "cheer" | "wave" | "study" | "thumbs" | "graduate" | "lantern" | "confused";
+
 interface PageHeroProps {
   /** nhãn sticker nghiêng ở mép trên khung, như trang chủ */
   eyebrow?: string;
@@ -10,8 +13,8 @@ interface PageHeroProps {
   icon?: LucideIcon;
   /** lớp màu cho tiêu đề (vd màu cấp HSK); mặc định đỏ cherry */
   titleClassName?: string;
-  /** hiện Nanie nhỏ ở góc phải (ẩn trên điện thoại) */
-  mascot?: boolean;
+  /** tư thế Nanie ở góc phải (ẩn trên điện thoại); false để ẩn */
+  mascot?: MascotPose | false;
   /** nút, bộ lọc… nằm dưới phụ đề */
   children?: ReactNode;
   className?: string;
@@ -21,7 +24,7 @@ interface PageHeroProps {
  * Phần đầu trang dùng chung cho các trang con, cùng phong cách "sticker" với trang chủ:
  * khung trắng viền cherry 3px, gờ bóng cứng, nhãn nghiêng, tiêu đề Baloo 2, Nanie ở góc.
  */
-const PageHero = ({ eyebrow, title, subtitle, icon: Icon, titleClassName, mascot = true, children, className }: PageHeroProps) => (
+const PageHero = ({ eyebrow, title, subtitle, icon: Icon, titleClassName, mascot = "cheer", children, className }: PageHeroProps) => (
   <header
     className={cn(
       "relative mb-8 mt-6 rounded-xl border-[3px] border-edge bg-card px-5 pb-6 pt-7 shadow-[0_5px_0_hsl(var(--edge))] sm:px-8",
@@ -49,12 +52,11 @@ const PageHero = ({ eyebrow, title, subtitle, icon: Icon, titleClassName, mascot
       </div>
       {mascot && (
         <img
-          src="/landing/mascot/nanie-mascot-transparent.webp"
+          src={`/landing/mascot/poses/nanie-${mascot}.webp`}
           alt=""
           aria-hidden="true"
-          width={638}
-          height={639}
-          className="pointer-events-none -mb-3 -mt-10 hidden h-32 w-32 shrink-0 select-none md:block lg:h-36 lg:w-36"
+          height={480}
+          className="pointer-events-none -mb-3 -mt-10 hidden h-32 w-auto shrink-0 select-none md:block lg:h-36"
         />
       )}
     </div>

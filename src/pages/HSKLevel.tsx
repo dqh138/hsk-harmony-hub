@@ -57,7 +57,7 @@ const HSKLevelPage = () => {
       <Navbar />
       <section className="pb-6">
         <div className="container mx-auto px-4">
-          <PageHero
+          <PageHero mascot="study"
             eyebrow="Ngữ pháp"
             icon={BookOpen}
             title={`Ngữ pháp HSK ${levelNum}`}

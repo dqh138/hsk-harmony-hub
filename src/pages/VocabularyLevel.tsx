@@ -45,7 +45,7 @@ const VocabularyLevel = () => {
       <Navbar />
       <section className="pb-6">
         <div className="container mx-auto px-4">
-          <PageHero
+          <PageHero mascot="thumbs"
             eyebrow="Từ vựng"
             icon={Layers}
             title={`Từ vựng HSK ${levelNum}`}

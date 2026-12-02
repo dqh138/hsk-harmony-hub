@@ -241,7 +241,7 @@ const Flashcards = () => {
     <div className="min-h-screen relative z-10">
       <Navbar />
       <div className="container mx-auto px-4 py-8">
-        <PageHero
+        <PageHero mascot="thumbs"
           eyebrow="Ôn từ"
           icon={Layers}
           title="Flashcard"

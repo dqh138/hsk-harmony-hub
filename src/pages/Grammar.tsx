@@ -24,7 +24,7 @@ const Grammar = () => {
       <Navbar />
 
       <div className="container mx-auto px-4">
-        <PageHero eyebrow="Ngữ pháp HSK" icon={BookOpen} title="Ngữ pháp HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ điểm ngữ pháp, có cấu trúc, giải thích và câu ví dụ." />
+        <PageHero mascot="study" eyebrow="Ngữ pháp HSK" icon={BookOpen} title="Ngữ pháp HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ điểm ngữ pháp, có cấu trúc, giải thích và câu ví dụ." />
       </div>
 
       {/* Levels grid */}

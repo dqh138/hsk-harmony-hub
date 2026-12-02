@@ -39,7 +39,7 @@ const MockExamsLevel = () => {
           >
             <ArrowLeft className="h-4 w-4" /> Tất cả cấp độ
           </Link>
-          <PageHero
+          <PageHero mascot="graduate"
             eyebrow="Thi thử"
             icon={FileText}
             title={`Thi thử HSK ${lvl}`}

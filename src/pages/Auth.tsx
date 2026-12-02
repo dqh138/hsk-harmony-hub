@@ -214,12 +214,11 @@ const Auth = () => {
             Dành cho người Việt học tiếng Trung
           </span>
           <img
-            src="/landing/mascot/nanie-mascot-transparent.webp"
+            src="/landing/mascot/poses/nanie-wave.webp"
             alt=""
             aria-hidden="true"
-            width={638}
-            height={639}
-            className="pointer-events-none absolute -right-6 -top-14 hidden h-28 w-28 select-none sm:block"
+            height={480}
+            className="pointer-events-none absolute -right-6 -top-14 hidden h-28 w-auto select-none sm:block"
           />
           <h1 className="mb-1 font-display text-3xl font-extrabold leading-tight text-edge">
             Chào bạn! <span lang="zh-CN" className="font-[ZCOOL_KuaiLe] font-normal text-primary">欢迎</span>

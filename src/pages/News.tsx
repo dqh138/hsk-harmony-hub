@@ -166,7 +166,7 @@ const News = () => {
     <div className="min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 pb-24">
-        <PageHero
+        <PageHero mascot="lantern"
           eyebrow="Luyện đọc"
           icon={Newspaper}
           title="Tin tức Trung Quốc"

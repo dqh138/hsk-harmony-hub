@@ -43,7 +43,7 @@ const ExploreChina = () => {
     <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 py-6">
-        <PageHero
+        <PageHero mascot="lantern"
           eyebrow="Bản đồ"
           icon={Compass}
           title="Khám phá Trung Quốc"

@@ -127,7 +127,7 @@ const PinyinChart = () => {
           </Button>
         </Link>
 
-        <PageHero eyebrow="Phát âm" icon={Type} title="Bảng pinyin" subtitle={<>
+        <PageHero mascot="study" eyebrow="Phát âm" icon={Type} title="Bảng pinyin" subtitle={<>
             Bảng kết hợp {total} âm tiết Pinyin: hàng là thanh mẫu (声母), cột là vận mẫu (韵母). Nhấn vào
             một âm tiết để nghe lần lượt bốn thanh điệu kèm chữ Hán ví dụ.
 </>} />
