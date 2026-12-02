@@ -1,19 +1,7 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  BookOpen,
-  Bookmark,
-  ChevronDown,
-  ClipboardCheck,
-  Compass,
-  Languages,
-  Layers,
-  MessageSquare,
-  Newspaper,
-  PenLine,
-  Type,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { FEATURES, NAV_TOOLS } from "@/data/features";
 import { Button, Card, Illustration, Sticker } from "@/components/nanie";
 import {
   DropdownMenu,
@@ -36,35 +24,6 @@ const NAV_MAIN = [
   { to: "/grammar", label: "Ngữ pháp" },
   { to: "/vocabulary", label: "Từ vựng" },
   { to: "/mock-exams", label: "Thi thử" },
-];
-const NAV_TOOLS: { to: string; label: string; icon: LucideIcon }[] = [
-  { to: "/dictation", label: "Chép chính tả", icon: PenLine },
-  { to: "/news", label: "Tin tức Trung Quốc", icon: Newspaper },
-  { to: "/conversations", label: "Hội thoại", icon: MessageSquare },
-  { to: "/flashcards", label: "Flashcard", icon: Layers },
-  { to: "/pinyin", label: "Bảng pinyin", icon: Type },
-  { to: "/explore-china", label: "Khám phá Trung Quốc", icon: Compass },
-  { to: "/saved-words", label: "Sổ từ vựng", icon: Bookmark },
-];
-
-/** Mỗi khung là một tính năng đã dùng được ngay trong app. */
-const FEATURES: { to: string; title: string; body: string; icon: LucideIcon }[] = [
-  { to: "/grammar", title: "Ngữ pháp HSK 1–6", icon: BookOpen,
-    body: "Tra toàn bộ điểm ngữ pháp theo từng cấp, có cấu trúc, giải thích và câu ví dụ." },
-  { to: "/vocabulary", title: "Từ vựng theo cấp", icon: Languages,
-    body: "Danh sách từ chuẩn HSK từng cấp, kèm pinyin, từ loại, nghĩa và ví dụ." },
-  { to: "/mock-exams", title: "Thi thử HSK", icon: ClipboardCheck,
-    body: "Làm đề đủ Nghe – Đọc – Viết, bấm giờ như thi thật, xem đáp án mẫu." },
-  { to: "/dictation", title: "Chép chính tả", icon: PenLine,
-    body: "Nghe video tiếng Trung, chép lại từng câu rồi so đáp án. Có cả 10 đề nghe HSK 6." },
-  { to: "/news", title: "Đọc tin Trung Quốc", icon: Newspaper,
-    body: "Tin nóng mỗi ngày từ báo và mạng xã hội Trung Quốc. Bôi đen chữ lạ là ra nghĩa." },
-  { to: "/conversations", title: "Luyện hội thoại", icon: MessageSquare,
-    body: "Đọc theo hội thoại kiểu karaoke, AI chấm phát âm từng câu." },
-  { to: "/flashcards", title: "Sổ từ và flashcard", icon: Layers,
-    body: "Lưu từ gặp trong bài, ôn lại bằng flashcard để không quên." },
-  { to: "/pinyin", title: "Bảng pinyin", icon: Type,
-    body: "Bấm một âm tiết để nghe đủ bốn thanh điệu, kèm chữ Hán ví dụ." },
 ];
 
 const FOR_YOU = [
@@ -146,14 +105,20 @@ const Landing = () => {
     };
   }, []);
 
-  // "Bắt đầu học" mở trang chọn công cụ; chỉ cần đăng nhập khi muốn lưu.
-  const startHref = "/hoc";
+  // "Bắt đầu học" cuộn xuống phần các khung tính năng; chỉ cần đăng nhập khi muốn lưu.
+  const startHref = "#tinh-nang";
   const loginHref = user ? "/hoc" : "/auth";
 
   // Link thật (href) cho SEO và mở tab mới; bấm thường thì điều hướng trong SPA.
   const go = (to: string) => (e: MouseEvent<HTMLElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    if (to.startsWith("#")) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(to.slice(1))?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", to);
+      return;
+    }
     navigate(to);
   };
 

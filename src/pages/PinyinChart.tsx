@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Search, Volume2 } from "lucide-react";
+import { ArrowLeft, Search, Volume2, Type } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -126,15 +127,10 @@ const PinyinChart = () => {
           </Button>
         </Link>
 
-        <header className="mb-4">
-          <h1 className="font-serif text-3xl font-black gold-text md:text-4xl">
-            拼音表 · Bảng Pinyin
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <PageHero eyebrow="Phát âm" icon={Type} title="Bảng pinyin" subtitle={<>
             Bảng kết hợp {total} âm tiết Pinyin: hàng là thanh mẫu (声母), cột là vận mẫu (韵母). Nhấn vào
             một âm tiết để nghe lần lượt bốn thanh điệu kèm chữ Hán ví dụ.
-          </p>
-        </header>
+</>} />
 
         <div className="relative mb-4 max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

@@ -1,10 +1,11 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { LEVEL_META, type ConvLevel } from "@/data/conversationTypes";
 import { getConversationsByLevel } from "@/data/conversations";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight, MessageSquare } from "lucide-react";
 
 const ConversationLevel = () => {
   const { level } = useParams<{ level: string }>();
@@ -18,7 +19,7 @@ const ConversationLevel = () => {
   const items = getConversationsByLevel(lvl);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <Link to="/conversations">
@@ -28,12 +29,7 @@ const ConversationLevel = () => {
           </Button>
         </Link>
 
-        <header className="mb-6">
-          <h1 className={`font-serif text-3xl font-bold ${meta.color}`}>
-            {meta.labelZh} · {meta.label}
-          </h1>
-          <p className="mt-2 text-muted-foreground">{meta.description}</p>
-        </header>
+        <PageHero eyebrow="Luyện hội thoại" icon={MessageSquare} title={meta.label} subtitle={meta.description} />
 
         <div className="grid gap-3 md:grid-cols-2">
           {items.map((c) => (

@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { ExternalLink, RefreshCw, Newspaper, Highlighter, AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -164,27 +165,21 @@ const News = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main className="container mx-auto px-4 pb-24 pt-8">
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-xl border-2 border-edge bg-secondary text-edge" aria-hidden="true">
-                <Newspaper className="h-6 w-6" />
-              </span>
-              <h1 className="font-display text-2xl font-extrabold text-edge sm:text-3xl md:text-4xl">Tin tức Trung Quốc</h1>
-            </div>
-            <p className="mt-2 max-w-2xl text-[15px] text-muted-foreground">
-              Tiêu đề tin nóng mỗi ngày từ các trang lớn của Trung Quốc, tự cập nhật mỗi 12 giờ.
-            </p>
-          </div>
-          <p className="flex max-w-md items-start gap-2 rounded-xl border-2 border-border bg-card px-4 py-3 text-sm text-foreground">
+      <main className="container mx-auto px-4 pb-24">
+        <PageHero
+          eyebrow="Luyện đọc"
+          icon={Newspaper}
+          title="Tin tức Trung Quốc"
+          subtitle="Tiêu đề tin nóng mỗi ngày từ các trang lớn của Trung Quốc, tự cập nhật mỗi 12 giờ."
+        >
+          <p className="flex max-w-xl items-start gap-2 rounded-xl bg-muted px-4 py-3 text-sm text-foreground">
             <Highlighter className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
               <strong>Mẹo:</strong> bôi đen chữ lạ trong tiêu đề để xem pinyin, nghĩa và lưu vào sổ từ. Bấm biểu tượng{" "}
               <ExternalLink className="inline h-3.5 w-3.5 align-[-2px]" aria-label="mở bài gốc" /> để đọc bài gốc.
             </span>
           </p>
-        </header>
+        </PageHero>
 
         <Tabs defaultValue={groups[0].key}>
           <TabsList className="mb-6 h-auto max-w-full flex-wrap justify-start">

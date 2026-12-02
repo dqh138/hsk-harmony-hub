@@ -3,6 +3,8 @@ import { useParams, Navigate } from "react-router-dom";
 import { getGrammarByLevel, HSKLevel } from "@/data/grammar";
 import { GrammarCategory, hskLevelTextColors } from "@/data/grammarTypes";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
+import { BookOpen } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import CategoryFilter from "@/components/CategoryFilter";
 import GrammarCard from "@/components/GrammarCard";
@@ -53,15 +55,14 @@ const HSKLevelPage = () => {
   return (
     <div className="min-h-screen relative z-10">
       <Navbar />
-      <section className="border-b border-border/30 py-12">
-
+      <section className="pb-6">
         <div className="container mx-auto px-4">
-          <h1 className={cn("font-serif text-4xl font-black sm:text-5xl", hskLevelTextColors[levelNum])}>
-            HSK {levelNum}
-          </h1>
-          <p className="mt-2 text-muted-foreground">
-            {allPoints.length} điểm ngữ pháp
-          </p>
+          <PageHero
+            eyebrow="Ngữ pháp"
+            icon={BookOpen}
+            title={`Ngữ pháp HSK ${levelNum}`}
+            subtitle={`${allPoints.length} điểm ngữ pháp, mỗi điểm có cấu trúc, giải thích và câu ví dụ.`}
+          />
           <div className="mt-6 max-w-lg">
             <SearchBar value={query} onChange={setQuery} placeholder={`Tìm ngữ pháp HSK ${levelNum}…`} />
           </div>

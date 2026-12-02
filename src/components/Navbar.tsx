@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Menu, X, ChevronDown, ChevronRight, Bookmark, LogIn, LogOut, User, Layers, UserCircle2, MessageSquare, Newspaper, Headphones, GraduationCap, BookOpen, Languages, ClipboardCheck, PenLine, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ThemeToggle";
-import logo from "@/assets/logo.png";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
 import {
@@ -52,11 +51,10 @@ const Navbar = () => {
     (user?.app_metadata as { provider?: string } | undefined)?.provider ?? "email";
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/hoc" className="flex items-center gap-2">
-          <img src={logo} alt="NanieHSK" className="h-11 w-auto" />
-          <span className="font-serif text-2xl font-bold gold-text">NanieHSK</span>
+    <nav className="sticky top-0 z-50 border-b-[3px] border-edge bg-card shadow-[0_4px_0_hsl(var(--edge)/0.12)]">
+      <div className="container mx-auto flex h-[72px] items-center justify-between px-4">
+        <Link to="/" className="flex items-center gap-2" aria-label="NanieHSK, trang chủ">
+          <img src="/landing/brand/logo-nanie-hsk-v2.webp" alt="NanieHSK" width={56} height={56} className="h-14 w-auto" />
         </Link>
 
         {/* Desktop */}
@@ -64,7 +62,7 @@ const Navbar = () => {
           <Link
             to="/grammar"
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-bold transition-colors hover:bg-muted text-foreground",
+              "flex items-center gap-1.5 rounded-xl px-3 py-2 text-[15px] font-bold transition-colors hover:bg-secondary text-edge",
               (location.pathname === "/grammar" || location.pathname.startsWith("/hsk/")) && "bg-muted"
             )}
           >
@@ -75,7 +73,7 @@ const Navbar = () => {
           <Link
             to="/vocabulary"
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-bold transition-colors hover:bg-muted text-foreground",
+              "flex items-center gap-1.5 rounded-xl px-3 py-2 text-[15px] font-bold transition-colors hover:bg-secondary text-edge",
               location.pathname.startsWith("/vocabulary") && "bg-muted"
             )}
           >
@@ -86,7 +84,7 @@ const Navbar = () => {
           <Link
             to="/mock-exams"
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-bold transition-colors hover:bg-muted text-foreground",
+              "flex items-center gap-1.5 rounded-xl px-3 py-2 text-[15px] font-bold transition-colors hover:bg-secondary text-edge",
               (location.pathname.startsWith("/mock-exams") || location.pathname.startsWith("/mock-exam/")) && "bg-muted"
             )}
           >
@@ -98,7 +96,7 @@ const Navbar = () => {
             <DropdownMenuTrigger asChild>
               <button
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-bold transition-colors hover:bg-muted text-foreground",
+                  "flex items-center gap-1.5 rounded-xl px-3 py-2 text-[15px] font-bold transition-colors hover:bg-secondary text-edge",
                   isToolsActive && "bg-muted"
                 )}
               >

@@ -4,6 +4,8 @@ import { useParams, Navigate } from "react-router-dom";
 import { getVocabByLevel } from "@/data/vocab";
 import { HSKLevel, hskLevelTextColors } from "@/data/grammarTypes";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
+import { Layers } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import { cn } from "@/lib/utils";
 import {
@@ -41,12 +43,14 @@ const VocabularyLevel = () => {
   return (
     <div className="min-h-screen relative z-10">
       <Navbar />
-      <section className="border-b border-border/30 py-12">
+      <section className="pb-6">
         <div className="container mx-auto px-4">
-          <h1 className={cn("font-serif text-4xl font-black sm:text-5xl", hskLevelTextColors[levelNum])}>
-            Từ vựng HSK {levelNum}
-          </h1>
-          <p className="mt-2 text-muted-foreground">{all.length} từ vựng</p>
+          <PageHero
+            eyebrow="Từ vựng"
+            icon={Layers}
+            title={`Từ vựng HSK ${levelNum}`}
+            subtitle={`${all.length} từ, kèm pinyin, từ loại, nghĩa tiếng Việt và câu ví dụ. Bôi đen chữ để lưu vào sổ từ.`}
+          />
           <div className="mt-6 max-w-lg">
             <SearchBar
               value={query}

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Layers, LogIn, Cloud, RotateCw, BookmarkPlus, ChevronRight, Sparkles, CheckCircle2, Clock } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -240,13 +241,12 @@ const Flashcards = () => {
     <div className="min-h-screen relative z-10">
       <Navbar />
       <div className="container mx-auto px-4 py-8">
-        <div className="mb-6">
-          <h1 className="font-serif text-3xl font-bold gold-text">Flashcard</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Cloud className="h-3.5 w-3.5" />
-            Lặp lại ngắt quãng (SM-2) · tiến độ đồng bộ trên mọi thiết bị
-          </p>
-        </div>
+        <PageHero
+          eyebrow="Ôn từ"
+          icon={Layers}
+          title="Flashcard"
+          subtitle="Ôn theo lịch lặp lại ngắt quãng: từ nào sắp quên thì gặp lại sớm hơn. Tiến độ lưu trên mọi thiết bị."
+        />
 
         {/* Level picker */}
         <div className="mb-6 flex flex-wrap gap-2">

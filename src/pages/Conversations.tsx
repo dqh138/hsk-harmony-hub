@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LEVEL_META, type ConvLevel } from "@/data/conversationTypes";
 import { getConversationsByLevel } from "@/data/conversations";
@@ -9,15 +10,15 @@ const Conversations = () => {
   const levels: ConvLevel[] = ["beginner", "intermediate", "advanced"];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
-        <header className="mb-8">
-          <h1 className="font-serif text-3xl font-bold gold-text md:text-4xl">对话练习 · Luyện Hội thoại</h1>
-          <p className="mt-2 text-muted-foreground">
-            Luyện nói theo từng câu với chế độ karaoke và chấm điểm phát âm tự động.
-          </p>
-        </header>
+        <PageHero
+          eyebrow="Luyện nói"
+          icon={MessageSquare}
+          title="Luyện hội thoại"
+          subtitle="Luyện nói theo từng câu với chế độ karaoke, AI chấm điểm phát âm tự động."
+        />
 
         <div className="grid gap-4 md:grid-cols-3">
           {levels.map((lvl) => {

@@ -2,6 +2,7 @@
    Inline styles in Landing.tsx hold the approved values; this file only holds what inline styles cannot. */
 
 .nl-page { min-height: 100%; background: #fff; }
+#tinh-nang { scroll-margin-top: 16px; }
 .nl-page a:not(.nl-btn) { color: var(--cherry); text-underline-offset: 4px; }
 .nl-page a:not(.nl-btn):hover { color: var(--red); }
 

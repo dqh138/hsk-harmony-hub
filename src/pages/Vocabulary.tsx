@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { HSKLevel, hskLevelColors, hskLevelTextColors } from "@/data/grammarTypes";
 import { getVocabByLevel } from "@/data/vocab";
 import { cn } from "@/lib/utils";
@@ -21,21 +22,9 @@ const Vocabulary = () => {
     <div className="min-h-screen relative z-10">
       <Navbar />
 
-      <section className="relative overflow-hidden border-b border-border/30">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent" />
-        <div className="container relative mx-auto px-4 py-16 text-center md:py-20">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary">
-            <Layers className="h-3.5 w-3.5" />
-            Từ vựng HSK
-          </div>
-          <h1 className="mt-6 font-serif text-4xl font-black tracking-tight gold-text sm:text-5xl md:text-6xl">
-            Từ vựng HSK 1–6
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Chọn cấp độ để xem toàn bộ từ vựng với pinyin, từ loại, nghĩa và ví dụ.
-          </p>
-        </div>
-      </section>
+      <div className="container mx-auto px-4">
+        <PageHero eyebrow="Từ vựng HSK" icon={Layers} title="Từ vựng HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ từ vựng với pinyin, từ loại, nghĩa và câu ví dụ." />
+      </div>
 
       <section className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

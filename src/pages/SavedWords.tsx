@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Trash2, RotateCw, ChevronLeft, ChevronRight, BookOpen, Layers, LogIn, Cloud } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -91,10 +92,10 @@ const SavedWords = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-serif text-3xl font-bold gold-text">生词本</h1>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <Cloud className="h-3.5 w-3.5" />
-              共 {words.length} 个已保存的词语 · đồng bộ cloud
+            <h1 className="font-display text-3xl font-extrabold text-edge md:text-4xl">Sổ từ vựng</h1>
+            <p className="mt-1 flex items-center gap-1.5 text-[15px] text-muted-foreground">
+              <Cloud className="h-4 w-4" />
+              {words.length} từ đã lưu, đồng bộ trên mọi thiết bị
             </p>
           </div>
           <div className="flex items-center gap-2">

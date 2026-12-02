@@ -1,283 +1,89 @@
 import { Link } from "react-router-dom";
-import { BookOpen, GraduationCap, Bookmark, FileText, ArrowRight, Sparkles, Layers, Search, Newspaper, Headphones, Mic, Languages } from "lucide-react";
+import { ArrowRight, Lock, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
-import { allGrammar } from "@/data/grammar";
-import { allVocab } from "@/data/vocab";
-import { HSKLevel, hskLevelColors, hskLevelTextColors } from "@/data/grammarTypes";
-import { cn } from "@/lib/utils";
+import { FEATURES } from "@/data/features";
+import { HSKLevel } from "@/data/grammarTypes";
 
 const levels: HSKLevel[] = [1, 2, 3, 4, 5, 6];
 
-interface FeatureCard {
-  title: string;
-  chinese: string;
-  description: string;
-  icon: React.ElementType;
-  href: string;
-  cta: string;
-  stat: string;
-  accent: string;
-  iconBg: string;
-}
+/** Trang chọn công cụ (/hoc): vào học ngay, chỉ cần đăng nhập khi muốn lưu. */
+const Index = () => (
+  <div className="relative z-10 min-h-screen">
+    <Navbar />
 
-const Index = () => {
-  const grammarCount = allGrammar.length;
-  const vocabCount = allVocab.length;
+    <main className="container mx-auto px-4 pb-24">
+      <PageHero
+        eyebrow="Bắt đầu học"
+        icon={Sparkles}
+        title="Hôm nay bạn muốn học gì?"
+        subtitle="Chọn một công cụ để vào học ngay, không cần đăng nhập. Chỉ khi muốn lưu từ, lưu điểm thi hay tiến độ flashcard thì mới cần tài khoản."
+      >
+        <Button asChild size="lg" className="gap-2">
+          <Link to="/hsk/1">
+            Bắt đầu với HSK 1 <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </PageHero>
 
-  const features: FeatureCard[] = [
-    {
-      title: "Ngữ pháp",
-      chinese: "语法",
-      description:
-        "Tra cứu toàn bộ ngữ pháp HSK 1–6 với cấu trúc, giải thích và câu ví dụ.",
-      icon: BookOpen,
-      href: "/grammar",
-      cta: "Khám phá ngữ pháp",
-      stat: `${grammarCount}+ điểm ngữ pháp`,
-      accent: "from-hsk1/20 to-hsk2/10",
-      iconBg: "bg-hsk1/15 text-hsk1",
-    },
-    {
-      title: "Từ vựng",
-      chinese: "生词",
-      description:
-        "Danh sách từ vựng chuẩn HSK theo từng cấp độ, kèm pinyin, từ loại, nghĩa và ví dụ thực tế.",
-      icon: Layers,
-      href: "/vocabulary",
-      cta: "Học từ mới",
-      stat: `${vocabCount}+ từ vựng`,
-      accent: "from-hsk3/20 to-hsk4/10",
-      iconBg: "bg-hsk3/15 text-hsk3",
-    },
-    {
-      title: "Hội thoại",
-      chinese: "对话",
-      description:
-        "Luyện nói theo hội thoại karaoke 3 cấp độ — chấm điểm phát âm theo từng câu bằng AI.",
-      icon: Mic,
-      href: "/conversations",
-      cta: "Luyện phát âm",
-      stat: "Karaoke + chấm điểm",
-      accent: "from-hsk2/20 to-hsk3/10",
-      iconBg: "bg-hsk2/15 text-hsk2",
-    },
-    {
-      title: "Chép chính tả",
-      chinese: "听写",
-      description:
-        "Nghe video tiếng Trung, chép lại từng câu rồi so đáp án, có bản dịch tiếng Việt. Có 10 đề nghe HSK 6.",
-      icon: Headphones,
-      href: "/dictation",
-      cta: "Luyện nghe",
-      stat: "Video + đề HSK",
-      accent: "from-hsk3/20 to-hsk5/10",
-      iconBg: "bg-hsk3/15 text-hsk3",
-    },
-    {
-      title: "Bảng pinyin",
-      chinese: "拼音表",
-      description:
-        "Bảng âm tiết Pinyin đầy đủ — nhấn một âm tiết để nghe cả bốn thanh điệu kèm chữ Hán ví dụ.",
-      icon: Languages,
-      href: "/pinyin",
-      cta: "Mở bảng Pinyin",
-      stat: "4 thanh điệu",
-      accent: "from-hsk5/20 to-hsk6/10",
-      iconBg: "bg-hsk5/15 text-hsk5",
-    },
-    {
-      title: "Tin tức Trung Quốc",
-      chinese: "新闻",
-      description:
-        "Tiêu đề tin nóng mỗi ngày từ Weibo, Zhihu, ITHome… Bôi đen chữ lạ để xem pinyin và nghĩa.",
-      icon: Newspaper,
-      href: "/news",
-      cta: "Đọc tin mới",
-      stat: "9 nguồn tin",
-      accent: "from-hsk4/20 to-hsk5/10",
-      iconBg: "bg-hsk4/15 text-hsk4",
-    },
-    {
-      title: "Thi thử HSK",
-      chinese: "模拟考试",
-      description:
-        "Luyện đề thi thử HSK với phần Nghe, Đọc, Viết — bấm giờ và xem đáp án mẫu chuẩn.",
-      icon: FileText,
-      href: "/mock-exams",
-      cta: "Vào phòng thi",
-      stat: "10+ đề HSK 6",
-      accent: "from-hsk6/20 to-hsk1/10",
-      iconBg: "bg-hsk6/15 text-hsk6",
-    },
-    {
-      title: "Sổ từ vựng",
-      chinese: "生词本",
-      description:
-        "Sổ tay từ vựng cá nhân — bôi đen từ bất kỳ trên trang để lưu, ôn lại bằng chế độ flashcard.",
-      icon: Bookmark,
-      href: "/saved-words",
-      cta: "Mở sổ tay",
-      stat: "Đăng nhập để lưu",
-      accent: "from-hsk1/20 to-hsk3/10",
-      iconBg: "bg-hsk1/15 text-hsk1",
-    },
-  ];
-
-  return (
-    <div className="min-h-screen relative z-10">
-      <Navbar />
-
-      {/* Chọn công cụ: vào học ngay, không cần đăng nhập */}
-      <section className="container mx-auto px-4 pb-16 pt-10">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-3xl font-extrabold text-edge md:text-4xl">Hôm nay bạn muốn học gì?</h1>
-            <p className="mt-2 max-w-2xl text-[15px] text-muted-foreground">
-              Chọn một công cụ để vào học ngay, không cần đăng nhập. Chỉ khi muốn lưu từ, lưu điểm thi hay tiến độ flashcard
-              thì mới cần tài khoản.
-            </p>
-          </div>
-          <Button asChild size="lg" className="gap-2">
-            <Link to="/hsk/1">
-              Bắt đầu với HSK 1 <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <Link
-                key={f.title}
-                to={f.href}
-                className={cn(
-                  "group relative overflow-hidden rounded-2xl border border-border/50 bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 md:p-8"
+      {/* Công cụ: cùng bộ khung với trang chủ */}
+      <section aria-labelledby="cong-cu">
+        <h2 id="cong-cu" className="sr-only">Các công cụ học</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f) => (
+            <Link
+              key={f.to}
+              to={f.to}
+              className="group flex flex-col gap-2.5 rounded-xl border-[3px] border-edge bg-card p-5 shadow-[0_5px_0_hsl(var(--edge))] transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-xl border-2 border-edge bg-secondary text-edge" aria-hidden="true">
+                <f.icon className="h-6 w-6" strokeWidth={2.4} />
+              </span>
+              <h3 className="mt-1 font-display text-xl font-extrabold leading-tight text-foreground">{f.title}</h3>
+              <p className="flex-1 text-[15px] leading-relaxed text-muted-foreground">{f.body}</p>
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-[15px] font-extrabold text-primary transition-[letter-spacing] group-hover:tracking-wide">Vào học →</span>
+                {f.needsLogin && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-spark-soft px-2 py-0.5 text-xs font-bold text-foreground">
+                    <Lock className="h-3 w-3" aria-hidden="true" /> Cần đăng nhập
+                  </span>
                 )}
-              >
-                <div className={cn("absolute inset-0 bg-gradient-to-br opacity-40 transition-opacity group-hover:opacity-70", f.accent)} />
-                <div className="relative">
-                  <div className="flex items-start justify-between">
-                    <div className={cn("flex h-14 w-14 items-center justify-center rounded-xl", f.iconBg)}>
-                      <Icon className="h-7 w-7" />
-                    </div>
-                    <span className="rounded-full border border-border/60 bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
-                      {f.stat}
-                    </span>
-                  </div>
-                  <div className="mt-5 flex items-baseline gap-3">
-                    <h3 className="font-serif text-2xl font-black">{f.title}</h3>
-                    <span className="font-serif text-lg text-muted-foreground">{f.chinese}</span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.description}</p>
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all group-hover:gap-2.5">
-                    {f.cta} <ArrowRight className="h-4 w-4" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Quick Level Access */}
-      <section className="relative overflow-hidden border-y border-border/30 bg-muted/20 py-16">
-        <div className="container relative mx-auto px-4">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-serif text-2xl font-black md:text-3xl">
-                Truy cập nhanh theo <span className="gold-text">cấp độ</span>
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">Chọn level — vào thẳng ngữ pháp của cấp đó.</p>
-            </div>
-            <Link to="/hsk/1" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-              Xem tất cả <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {levels.map((level) => {
-              const displayCounts: Record<HSKLevel, number> = { 1: 15, 2: 30, 3: 50, 4: 75, 5: 100, 6: 130 };
-              const count = displayCounts[level];
-              return (
-                <Link
-                  key={level}
-                  to={`/hsk/${level}`}
-                  className="group relative overflow-hidden rounded-xl border border-border/50 bg-card p-5 text-center transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
-                >
-                  <div className={cn("mx-auto mb-2 inline-block rounded px-2 py-0.5 text-[10px] font-bold text-background", hskLevelColors[level])}>
-                    LEVEL {level}
-                  </div>
-                  <div className={cn("font-serif text-3xl font-black", hskLevelTextColors[level])}>HSK {level}</div>
-                  <div className="mt-1 text-xs text-muted-foreground">{count} điểm ngữ pháp</div>
-                </Link>
-              );
-            })}
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-black md:text-4xl">
-            Học theo <span className="gold-text">đúng thứ tự</span>
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">Một vòng lặp đơn giản, hiệu quả từ HSK 1 đến HSK 6.</p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { step: "01", icon: BookOpen, title: "Học ngữ pháp", desc: "Nắm chắc cấu trúc HSK theo từng cấp.", href: "/grammar" },
-            { step: "02", icon: Layers, title: "Mở rộng từ vựng", desc: "Thêm từ mới — lưu vào sổ tay.", href: "/vocabulary" },
-            { step: "03", icon: Mic, title: "Luyện nói", desc: "Karaoke hội thoại + AI chấm phát âm.", href: "/conversations" },
-            { step: "04", icon: FileText, title: "Luyện đề thật", desc: "Bấm giờ, làm đề HSK đầy đủ 3 phần.", href: "/mock-exams" },
-          ].map((s) => {
-            const Icon = s.icon;
-            return (
-              <Link
-                key={s.step}
-                to={s.href}
-                className="group relative rounded-xl border border-border/50 bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+      {/* Vào thẳng theo cấp */}
+      <section className="mt-14" aria-labelledby="theo-cap">
+        <h2 id="theo-cap" className="font-display text-2xl font-extrabold text-edge md:text-3xl">
+          Vào thẳng theo cấp
+        </h2>
+        <p className="mt-1 text-[15px] text-muted-foreground">Chọn cấp HSK để mở ngữ pháp hoặc từ vựng của cấp đó.</p>
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {levels.map((level) => (
+            <div key={level} className="rounded-xl border-2 border-border bg-card p-4 text-center">
+              <span
+                className="inline-flex rounded-full px-3 py-1 font-display text-lg font-extrabold text-white dark:text-background"
+                style={{ background: `hsl(var(--hsk${level}))` }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-serif text-3xl font-black text-muted-foreground/30">{s.step}</span>
-                  <Icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="mt-3 font-serif text-lg font-bold">{s.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{s.desc}</p>
-              </Link>
-            );
-          })}
+                HSK {level}
+              </span>
+              <div className="mt-3 flex flex-col gap-1.5 text-sm font-bold">
+                <Link to={`/hsk/${level}`} className="rounded-lg py-1 text-primary hover:bg-secondary">Ngữ pháp</Link>
+                <Link to={`/vocabulary/${level}`} className="rounded-lg py-1 text-primary hover:bg-secondary">Từ vựng</Link>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
+    </main>
 
-      {/* CTA */}
-      <section className="container mx-auto px-4 pb-20">
-        <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-8 text-center md:p-12">
-          <GraduationCap className="relative mx-auto h-12 w-12 text-primary" />
-          <h2 className="mt-4 font-serif text-3xl font-black md:text-4xl">
-            Sẵn sàng <span className="gold-text">chinh phục HSK</span>?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground md:text-base">
-            Bắt đầu từ ngữ pháp nền tảng hoặc lao thẳng vào phòng thi thử — bạn chọn.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/hsk/1"><BookOpen className="h-4 w-4" /> Học ngữ pháp HSK 1</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="gap-2">
-              <Link to="/vocabulary/1"><Search className="h-4 w-4" /> Duyệt từ vựng</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-border/30 py-8 text-center text-xs text-muted-foreground">
-        <p>NanieHSK · Học tiếng Trung bằng tiếng Việt, từ HSK 1 đến HSK 6</p>
-      </footer>
-    </div>
-  );
-};
+    <footer className="border-t-[3px] border-edge bg-card py-6 text-center font-display text-lg font-extrabold text-edge">
+      <span lang="zh-CN">拿捏 HSK</span> · Nắm chắc từng từ
+    </footer>
+  </div>
+);
 
 export default Index;

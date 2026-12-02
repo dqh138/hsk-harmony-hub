@@ -1,7 +1,8 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { allMockExams } from "@/data/mockExam1";
-import { Headphones, BookOpen, PenTool, ArrowLeft } from "lucide-react";
+import { Headphones, BookOpen, PenTool, ArrowLeft, FileText } from "lucide-react";
 import { HSKLevel, hskLevelTextColors } from "@/data/grammarTypes";
 import { cn } from "@/lib/utils";
 
@@ -30,8 +31,7 @@ const MockExamsLevel = () => {
     <div className="min-h-screen relative z-10">
       <Navbar />
 
-      <section className="relative overflow-hidden border-b border-border/30 py-12">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
+      <section className="pt-6">
         <div className="container relative mx-auto px-4">
           <Link
             to="/mock-exams"
@@ -39,14 +39,14 @@ const MockExamsLevel = () => {
           >
             <ArrowLeft className="h-4 w-4" /> Tất cả cấp độ
           </Link>
-          <h1 className={cn("mt-3 font-serif text-4xl font-black sm:text-5xl", hskLevelTextColors[lvl])}>
-            HSK {lvl} · 模拟考试
-          </h1>
-          <p className="mt-2 text-base text-muted-foreground">
-            {exams.length > 0
+          <PageHero
+            eyebrow="Thi thử"
+            icon={FileText}
+            title={`Thi thử HSK ${lvl}`}
+            subtitle={exams.length > 0
               ? `${exams.length} đề thi thử HSK ${lvl}`
               : `Chưa có đề thi HSK ${lvl} — sắp ra mắt.`}
-          </p>
+          />
         </div>
       </section>
 

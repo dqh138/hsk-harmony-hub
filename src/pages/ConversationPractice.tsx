@@ -155,7 +155,7 @@ const ConversationPractice = () => {
   }, [scores]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto max-w-4xl px-4 py-6">
         <Link to={`/conversations/${lvl}`}>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,8 +21,7 @@ import {
   ArrowLeft,
   Keyboard,
   CheckCircle,
-  Trophy,
-} from "lucide-react";
+  Trophy, PenLine } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -470,15 +470,15 @@ const Dictation = () => {
   }, [levelFilter, categoryFilter]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto max-w-7xl px-4 py-6">
-        <header className="mb-4">
-          <h1 className="font-serif text-2xl font-bold gold-text md:text-3xl">听写 · Chép chính tả từ YouTube</h1>
-          <p className="text-sm text-muted-foreground">
-            Chọn video từ thư viện hoặc dán link YouTube tiếng Trung. App tách thành từng câu để bạn nghe và chép lại.
-          </p>
-        </header>
+        <PageHero
+          eyebrow="Luyện nghe"
+          icon={PenLine}
+          title="Chép chính tả"
+          subtitle="Chọn video trong thư viện hoặc dán link YouTube tiếng Trung. Mỗi câu được tách riêng để bạn nghe và chép lại."
+        />
 
         {!data && (
           <Tabs defaultValue="library" className="mb-4">

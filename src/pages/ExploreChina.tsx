@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 
 import ChinaMap from "@/components/explore/ChinaMap";
 import ProvinceDrawer from "@/components/explore/ProvinceDrawer";
@@ -39,19 +40,15 @@ const ExploreChina = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="relative z-10 min-h-screen">
       <Navbar />
       <main className="container mx-auto px-4 py-6">
-        <header className="mb-6">
-          <div className="flex items-center gap-2">
-            <Compass className="h-6 w-6 text-primary" />
-            <h1 className="text-2xl font-bold">探索中国 · Khám phá Trung Quốc</h1>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Bản đồ tương tác 34 đơn vị hành chính cấp tỉnh. Click để mở phần
-            giới thiệu chi tiết kèm bài đọc hiểu.
-          </p>
-        </header>
+        <PageHero
+          eyebrow="Bản đồ"
+          icon={Compass}
+          title="Khám phá Trung Quốc"
+          subtitle="Bản đồ tương tác 34 đơn vị hành chính cấp tỉnh. Bấm vào một tỉnh để xem giới thiệu chi tiết."
+        />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* Sidebar */}
