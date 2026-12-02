@@ -69,7 +69,7 @@ const Navbar = () => {
             )}
           >
             <BookOpen className="h-4 w-4" />
-            语法
+            Ngữ pháp
           </Link>
 
           <Link
@@ -80,7 +80,7 @@ const Navbar = () => {
             )}
           >
             <Languages className="h-4 w-4" />
-            生词
+            Từ vựng
           </Link>
 
           <Link
@@ -91,7 +91,7 @@ const Navbar = () => {
             )}
           >
             <ClipboardCheck className="h-4 w-4" />
-            模拟考试
+            Thi thử
           </Link>
 
           <DropdownMenu>
@@ -103,7 +103,7 @@ const Navbar = () => {
                 )}
               >
                 <GraduationCap className="h-4 w-4" />
-                学习工具
+                Công cụ học
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </button>
             </DropdownMenuTrigger>
@@ -111,43 +111,43 @@ const Navbar = () => {
               <DropdownMenuItem asChild>
                 <Link to="/conversations" className="cursor-pointer">
                   <MessageSquare className="mr-2 h-4 w-4" />
-                  对话 Hội thoại
+                  Hội thoại
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/news" className="cursor-pointer">
                   <Newspaper className="mr-2 h-4 w-4" />
-                  新闻 Tin Trung Quốc
+                  Tin tức Trung Quốc
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/dictation" className="cursor-pointer">
                   <PenLine className="mr-2 h-4 w-4" />
-                  听写 Chép chính tả
+                  Chép chính tả
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/flashcards" className="cursor-pointer">
                   <Layers className="mr-2 h-4 w-4" />
-                  抽认卡 Flashcards
+                  Flashcard
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/pinyin" className="cursor-pointer">
                   <Languages className="mr-2 h-4 w-4" />
-                  拼音表 Bảng Pinyin
+                  Bảng pinyin
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/explore-china" className="cursor-pointer">
                   <Compass className="mr-2 h-4 w-4" />
-                  探索中国 Khám phá TQ
+                  Khám phá Trung Quốc
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/saved-words" className="cursor-pointer">
                   <Bookmark className="mr-2 h-4 w-4" />
-                  生词本 Sổ từ vựng
+                  Sổ từ vựng
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -195,7 +195,7 @@ const Navbar = () => {
                 <DropdownMenuItem asChild>
                   <Link to="/auth" className="cursor-pointer">
                     <LogIn className="mr-2 h-4 w-4" />
-                    登录 Đăng nhập
+                    Đăng nhập
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -226,7 +226,7 @@ const Navbar = () => {
             className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
           >
             <BookOpen className="h-4 w-4" />
-            语法
+            Ngữ pháp
           </Link>
 
           <Link
@@ -235,7 +235,7 @@ const Navbar = () => {
             className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
           >
             <Languages className="h-4 w-4" />
-            生词
+            Từ vựng
           </Link>
 
           <Link
@@ -244,7 +244,7 @@ const Navbar = () => {
             className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
           >
             <ClipboardCheck className="h-4 w-4" />
-            模拟考试
+            Thi thử
           </Link>
 
           <button
@@ -252,7 +252,7 @@ const Navbar = () => {
             className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
           >
             <GraduationCap className="h-4 w-4" />
-            学习工具 Công cụ học tập
+            Công cụ học
             <ChevronRight className={cn("ml-auto h-4 w-4 transition-transform", toolsOpen && "rotate-90")} />
           </button>
           {toolsOpen && (
@@ -263,7 +263,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <MessageSquare className="h-4 w-4" />
-                对话 Hội thoại
+                Hội thoại
               </Link>
               <Link
                 to="/news"
@@ -271,7 +271,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <Newspaper className="h-4 w-4" />
-                新闻 Tin Trung Quốc
+                Tin tức Trung Quốc
               </Link>
               <Link
                 to="/dictation"
@@ -279,7 +279,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <PenLine className="h-4 w-4" />
-                听写 Chép chính tả
+                Chép chính tả
               </Link>
               <Link
                 to="/flashcards"
@@ -287,7 +287,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <Layers className="h-4 w-4" />
-                抽认卡 Flashcards
+                Flashcard
               </Link>
               <Link
                 to="/pinyin"
@@ -295,7 +295,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <Languages className="h-4 w-4" />
-                拼音表 Bảng Pinyin
+                Bảng pinyin
               </Link>
               <Link
                 to="/explore-china"
@@ -303,7 +303,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <Compass className="h-4 w-4" />
-                探索中国 Khám phá TQ
+                Khám phá Trung Quốc
               </Link>
               <Link
                 to="/saved-words"
@@ -311,7 +311,7 @@ const Navbar = () => {
                 className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-bold text-foreground transition-colors hover:bg-muted"
               >
                 <Bookmark className="h-4 w-4" />
-                生词本 Sổ từ vựng
+                Sổ từ vựng
               </Link>
             </div>
           )}

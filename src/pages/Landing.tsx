@@ -1,17 +1,26 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Button,
-  Card,
-  ChoiceTile,
-  FeedbackBanner,
-  HanziBlock,
-  Illustration,
-  StampRow,
-  Sticker,
-  WordCard,
-  type StampKey,
-} from "@/components/nanie";
+  BookOpen,
+  Bookmark,
+  ChevronDown,
+  ClipboardCheck,
+  Compass,
+  Languages,
+  Layers,
+  MessageSquare,
+  Newspaper,
+  PenLine,
+  Type,
+  type LucideIcon,
+} from "lucide-react";
+import { Button, Card, Illustration, Sticker } from "@/components/nanie";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
 import "@/styles/nanie.css";
 import "@/styles/landing.css";
@@ -21,21 +30,50 @@ import "@/styles/landing.css";
   (bản chốt 2026-12-02). Câu chữ giữ nguyên văn; style inline là giá trị đã chốt.
 */
 
-const INTRO_KEY = "nanie:landing-intro-seen";
+const INTRO_KEY = "nanie:landing-intro-at";
+const INTRO_EVERY_MS = 24 * 60 * 60 * 1000; // hiệu ứng mở đầu tối đa một lần mỗi ngày
 
-const ALL_STAMPS: StampKey[] = ["recognize", "listen", "speak", "root", "retain"];
-const SOME_STAMPS: StampKey[] = ["recognize", "listen", "root"];
+/** Menu giống thanh menu của app (Navbar), nhãn tiếng Việt. */
+const NAV_MAIN = [
+  { to: "/grammar", label: "Ngữ pháp" },
+  { to: "/vocabulary", label: "Từ vựng" },
+  { to: "/mock-exams", label: "Thi thử" },
+];
+const NAV_TOOLS: { to: string; label: string; icon: LucideIcon }[] = [
+  { to: "/dictation", label: "Chép chính tả", icon: PenLine },
+  { to: "/news", label: "Tin tức Trung Quốc", icon: Newspaper },
+  { to: "/conversations", label: "Hội thoại", icon: MessageSquare },
+  { to: "/flashcards", label: "Flashcard", icon: Layers },
+  { to: "/pinyin", label: "Bảng pinyin", icon: Type },
+  { to: "/explore-china", label: "Khám phá Trung Quốc", icon: Compass },
+  { to: "/saved-words", label: "Sổ từ vựng", icon: Bookmark },
+];
+
+/** Mỗi khung là một tính năng đã dùng được ngay trong app. */
+const FEATURES: { to: string; title: string; body: string; icon: LucideIcon }[] = [
+  { to: "/grammar", title: "Ngữ pháp HSK 1–6", icon: BookOpen,
+    body: "Tra toàn bộ điểm ngữ pháp theo từng cấp, có cấu trúc, giải thích và câu ví dụ." },
+  { to: "/vocabulary", title: "Từ vựng theo cấp", icon: Languages,
+    body: "Danh sách từ chuẩn HSK từng cấp, kèm pinyin, từ loại, nghĩa và ví dụ." },
+  { to: "/mock-exams", title: "Thi thử HSK", icon: ClipboardCheck,
+    body: "Làm đề đủ Nghe – Đọc – Viết, bấm giờ như thi thật, xem đáp án mẫu." },
+  { to: "/dictation", title: "Chép chính tả", icon: PenLine,
+    body: "Nghe video tiếng Trung, chép lại từng câu rồi so đáp án. Có cả 10 đề nghe HSK 6." },
+  { to: "/news", title: "Đọc tin Trung Quốc", icon: Newspaper,
+    body: "Tin nóng mỗi ngày từ báo và mạng xã hội Trung Quốc. Bôi đen chữ lạ là ra nghĩa." },
+  { to: "/conversations", title: "Luyện hội thoại", icon: MessageSquare,
+    body: "Đọc theo hội thoại kiểu karaoke, AI chấm phát âm từng câu." },
+  { to: "/flashcards", title: "Sổ từ và flashcard", icon: Layers,
+    body: "Lưu từ gặp trong bài, ôn lại bằng flashcard để không quên." },
+  { to: "/pinyin", title: "Bảng pinyin", icon: Type,
+    body: "Bấm một âm tiết để nghe đủ bốn thanh điệu, kèm chữ Hán ví dụ." },
+];
 
 const FOR_YOU = [
   "Bạn đã bắt đầu học tiếng Trung vài lần, và muốn lần này học cho chắc.",
   "Bạn mệt vì app nào cũng dạy qua tiếng Anh, phải dịch hai lần mới hiểu.",
   "Bạn nhớ mặt chữ hôm nay rồi mai lại quên, không biết từ nào thật sự đã thuộc.",
   "Bạn sắp thi HSK và cần đề thi thử bấm giờ như thi thật.",
-];
-
-const COLLOCATIONS = [
-  { phrase: "受到约束", meaning: "bị ràng buộc", share: 42 },
-  { phrase: "自我约束", meaning: "tự kiềm chế", share: 23 },
 ];
 
 const DIFFS = [
@@ -46,8 +84,8 @@ const DIFFS = [
   },
   {
     ic: "chua",
-    title: "Biết chắc từ nào đã thuộc",
-    body: "Không chỉ đếm số bài đã học. Đủ 5 dấu (nhận ra, nghe được, nói được, hiểu gốc, nhớ lâu) mới tính là nắm chắc.",
+    title: "Học từ nội dung thật",
+    body: "Nghe video tiếng Trung thật, đọc tin Trung Quốc mỗi ngày. Gặp chữ lạ, bôi đen là ra nghĩa và lưu vào sổ từ.",
   },
   {
     ic: "nui",
@@ -60,9 +98,6 @@ const DIFFS = [
     body: "Nói với hội thoại chấm phát âm từng câu, nghe với chép chính tả, đọc tin Trung Quốc mỗi ngày, ôn với flashcard lặp lại ngắt quãng.",
   },
 ] as const;
-
-const CHOICES = ["nâng cao", "áp dụng, thực hiện", "kinh nghiệm", "ràng buộc"];
-const CORRECT = 1;
 
 const sectionTitle = (size: number, color = "var(--cherry)") => ({
   margin: 0,
@@ -91,21 +126,25 @@ const Landing = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Hiệu ứng vào khung (menu → khung giới thiệu → Nanie → bóng chat) chỉ chạy lần đầu mỗi phiên.
+  // Hiệu ứng mở đầu (cảnh chạy trước, rồi khung, Nanie, bóng chat) chỉ khi mới vào trang:
+  // không chạy khi bấm F5, và tối đa một lần mỗi ngày.
   const [intro] = useState(() => {
     try {
-      return sessionStorage.getItem(INTRO_KEY) !== "1";
+      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (nav?.type === "reload") return false;
+      return Date.now() - Number(localStorage.getItem(INTRO_KEY) || 0) > INTRO_EVERY_MS;
     } catch {
       return false;
     }
   });
   useEffect(() => {
+    if (!intro) return;
     try {
-      sessionStorage.setItem(INTRO_KEY, "1");
+      localStorage.setItem(INTRO_KEY, String(Date.now()));
     } catch {
-      /* private mode: chạy hiệu ứng mỗi lần cũng được */
+      /* trình duyệt chặn lưu: lần sau chạy lại hiệu ứng cũng không sao */
     }
-  }, []);
+  }, [intro]);
 
   // Nền động (video lặp 4 giây vẽ từ ảnh 21:9): chỉ trên màn rộng hơn ảnh gốc, nơi ảnh tĩnh đang là bản 21:9,
   // nên video khớp khung với ảnh tĩnh bên dưới. Bỏ qua khi bật giảm chuyển động hoặc tiết kiệm dữ liệu.
@@ -124,8 +163,6 @@ const Landing = () => {
       calm.removeEventListener("change", update);
     };
   }, []);
-
-  const [picked, setPicked] = useState<number | null>(null);
 
   const startHref = user ? "/hoc" : "/auth?tab=signup";
   const loginHref = user ? "/hoc" : "/auth";
@@ -192,10 +229,23 @@ const Landing = () => {
             />
           </a>
           <nav aria-label="Chính" style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap", fontWeight: 700, fontSize: 15 }}>
-            <span className="nl-navlinks" style={{ display: "flex", gap: 24 }}>
-              <a href="#phuong-phap" style={{ textDecoration: "none" }}>Phương pháp</a>
-              <a href="#hoc-thu" style={{ textDecoration: "none" }}>Học thử</a>
-              <a href="#khac-biet" style={{ textDecoration: "none" }}>Khác biệt</a>
+            <span className="nl-navlinks" style={{ display: "flex", gap: 22, alignItems: "center" }}>
+              {NAV_MAIN.map((n) => (
+                <a key={n.to} href={n.to} onClick={go(n.to)} style={{ textDecoration: "none" }}>{n.label}</a>
+              ))}
+              <DropdownMenu>
+                <DropdownMenuTrigger className="nl-navmenu">
+                  Công cụ học <ChevronDown aria-hidden="true" size={16} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-[220px]">
+                  {NAV_TOOLS.map((t) => (
+                    <DropdownMenuItem key={t.to} onSelect={() => navigate(t.to)} className="cursor-pointer gap-2 font-semibold">
+                      <t.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                      {t.label}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </span>
             <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
               <Button className="nl-btn" variant="secondary" size="sm" href={loginHref} onClick={go(loginHref)}>
@@ -240,7 +290,7 @@ const Landing = () => {
                 Học tiếng Trung bằng tiếng Việt, từ HSK 1 đến HSK 6.
               </p>
               <p style={{ margin: "8px 0 0", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-                Mỗi từ có nghĩa tiếng Việt và âm Hán Việt. Gặp lại từ trong bài nghe, bài đọc, hội thoại là thêm một dấu. Đủ 5 dấu là bạn đã nắm chắc.
+                Ngữ pháp, từ vựng, đề thi thử, luyện nghe chép chính tả và đọc tin Trung Quốc mỗi ngày, gom về một chỗ. Chọn một mục là học được ngay.
               </p>
               <div style={{ marginTop: 22, display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <Button className="nl-btn" size="lg" href={startHref} onClick={go(startHref)}>
@@ -295,61 +345,25 @@ const Landing = () => {
           </div>
         </section>
 
-        <section id="phuong-phap" style={{ borderTop: "3px solid var(--cherry)", background: "#fff" }}>
-          <div
-            className="nl-two"
-            style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 420px)", gap: 48, alignItems: "center" }}
-          >
-            <div>
-              <h2 className="nl-sectitle" style={{ ...sectionTitle(52), lineHeight: 1.05 }}>
-                5 con dấu
-                <br />
-                cho mỗi từ
-              </h2>
-              <p style={{ margin: "14px 0 0", maxWidth: 480, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-                Nhận ra, nghe được, nói được, hiểu gốc, nhớ lâu. Mỗi lần gặp lại từ là thêm một dấu, nên bạn luôn biết từ nào đã chắc, từ nào cần ôn.
-              </p>
-              <div style={{ marginTop: 28 }}>
-                <StampRow earned={ALL_STAMPS} size="lg" showLabels style={{ flexWrap: "wrap" }} />
-              </div>
-            </div>
-            <WordCard
-              hanzi="约束"
-              pinyin="yuēshù"
-              hanViet="ước thúc"
-              meaning="ràng buộc, kiềm chế"
-              level={5}
-              earned={SOME_STAMPS}
-              collocations={COLLOCATIONS}
-            />
-          </div>
-        </section>
-
-        <section id="hoc-thu" style={{ background: "var(--sunken)", borderTop: "2px solid var(--line)", borderBottom: "3px solid var(--cherry)" }}>
-          <div
-            className="nl-two"
-            style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px", boxSizing: "border-box", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 48, alignItems: "start" }}
-          >
-            <div>
-              <h2 className="nl-sectitle" style={sectionTitle(44, "var(--ink)")}>Thử ngay một câu</h2>
-              <p style={{ margin: "12px 0 24px", maxWidth: 460, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-                Nhìn chữ, chọn nghĩa, bấm Kiểm tra. Đúng là có thêm dấu. Bài học nào cũng ngắn gọn như thế này.
-              </p>
-              <HanziBlock hanzi="采取" pinyin="cǎiqǔ" hanViet="thải thủ" size="word" />
-            </div>
-            <div role="group" aria-label="Chọn nghĩa của 采取" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {CHOICES.map((c, i) => {
-                const state = picked === null ? "idle" : i === CORRECT ? "correct" : i === picked ? "wrong" : "idle";
-                return (
-                  <ChoiceTile key={c} index={i + 1} state={state} onClick={() => setPicked(i)}>
-                    {c}
-                  </ChoiceTile>
-                );
-              })}
-              <div style={{ marginTop: 12, minHeight: 68 }} aria-live="polite">
-                {picked === CORRECT && <FeedbackBanner kind="correct">Được thêm dấu 认 Nhận.</FeedbackBanner>}
-                {picked !== null && picked !== CORRECT && <FeedbackBanner kind="wrong">Đáp án: áp dụng, thực hiện. Bấm lại để thử tiếp.</FeedbackBanner>}
-              </div>
+        <section id="tinh-nang" style={{ borderTop: "3px solid var(--cherry)", background: "#fff" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px", boxSizing: "border-box" }}>
+            <h2 className="nl-sectitle" style={sectionTitle(48)}>Học gì trên NanieHSK?</h2>
+            <p style={{ margin: "12px 0 0", maxWidth: 620, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
+              Mỗi khung là một phần đã dùng được ngay. Bấm vào để bắt đầu.
+            </p>
+            <div className="nl-features" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 20 }}>
+              {FEATURES.map((f) => (
+                <a key={f.to} href={f.to} onClick={go(f.to)} className="nl-feature">
+                  <Card variant="sticker" padding={22} style={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 10 }}>
+                    <span className="nl-feature-icon" aria-hidden="true">
+                      <f.icon size={26} strokeWidth={2.4} />
+                    </span>
+                    <h3 style={{ margin: "4px 0 0", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 22, lineHeight: 1.2, color: "var(--ink)" }}>{f.title}</h3>
+                    <p style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: "var(--ink-soft)", flex: 1 }}>{f.body}</p>
+                    <span className="nl-feature-go">Vào học →</span>
+                  </Card>
+                </a>
+              ))}
             </div>
           </div>
         </section>
@@ -377,7 +391,7 @@ const Landing = () => {
             <div style={{ marginTop: 48, textAlign: "center" }}>
               <h2 className="nl-sectitle" style={sectionTitle(44)}>Bài học đầu tiên đang chờ bạn</h2>
               <p style={{ margin: "10px auto 22px", maxWidth: 520, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-                Bắt đầu hôm nay, lấy con dấu đầu tiên cho từ đầu tiên.
+                Bắt đầu hôm nay với bài ngữ pháp và từ vựng HSK 1 đầu tiên.
               </p>
               <Button className="nl-btn" size="lg" href="/hsk/1" onClick={go("/hsk/1")}>
                 Bắt đầu với HSK 1

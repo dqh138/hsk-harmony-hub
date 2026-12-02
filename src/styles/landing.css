@@ -5,6 +5,18 @@
 .nl-page a:not(.nl-btn) { color: var(--cherry); text-underline-offset: 4px; }
 .nl-page a:not(.nl-btn):hover { color: var(--red); }
 
+/* menu: "Công cụ học" dropdown looks like the other text links */
+.nl-navmenu { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--cherry); cursor: pointer; }
+.nl-navmenu:hover, .nl-navmenu[data-state="open"] { color: var(--red); }
+
+/* feature cards: the whole card is the link */
+.nl-feature { display: block; text-decoration: none; color: inherit !important; border-radius: 12px; transition: transform .15s var(--ease-out); }
+.nl-feature:hover { transform: translateY(-3px); }
+.nl-feature-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: var(--pink-soft); color: var(--cherry); border: 2px solid var(--cherry); }
+.nl-feature-go { font-weight: 800; font-size: 15px; color: var(--red); }
+@media (max-width: 1100px) { .nl-features { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 520px) { .nl-features { grid-template-columns: minmax(0, 1fr) !important; } }
+
 /* Hero: the whole picture is always visible (no zoom, no camera move), like the first slide of a deck.
    The picture is its own layer so it can carry role="img" without hiding the menu and buttons. */
 /* Desktop: the whole picture always fits the screen (contain, never cropped or zoomed): the hero is as tall
@@ -119,7 +131,7 @@
 @media (min-width: 1180px) {
   .nl-heroframe {
     left: 0 !important; right: 0; margin-inline: auto;
-    top: max(112px, calc(50% - 250px)) !important;
+    top: max(150px, calc(50% - 250px)) !important; /* below the menu, so the tilted label is never covered */
     width: min(960px, 100% - 64px);
   }
   .nl-intro .nl-in-left { animation: nanie-in-up .6s var(--ease-out) 3.5s both; }
