@@ -74,7 +74,7 @@ const SavedWords = () => {
               Đăng nhập để lưu từ vựng và đồng bộ trên mọi thiết bị.
             </p>
             <Button asChild className="w-full">
-              <Link to="/auth">
+              <Link to="/auth?next=/saved-words">
                 <LogIn className="mr-2 h-4 w-4" />
                 Đăng nhập / Đăng ký
               </Link>

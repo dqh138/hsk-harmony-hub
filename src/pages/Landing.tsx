@@ -146,7 +146,8 @@ const Landing = () => {
     };
   }, []);
 
-  const startHref = user ? "/hoc" : "/auth?tab=signup";
+  // "Bắt đầu học" mở trang chọn công cụ; chỉ cần đăng nhập khi muốn lưu.
+  const startHref = "/hoc";
   const loginHref = user ? "/hoc" : "/auth";
 
   // Link thật (href) cho SEO và mở tab mới; bấm thường thì điều hướng trong SPA.

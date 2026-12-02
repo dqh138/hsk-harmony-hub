@@ -63,6 +63,18 @@ const Index = () => {
       iconBg: "bg-hsk2/15 text-hsk2",
     },
     {
+      title: "Chép chính tả",
+      chinese: "听写",
+      description:
+        "Nghe video tiếng Trung, chép lại từng câu rồi so đáp án, có bản dịch tiếng Việt. Có 10 đề nghe HSK 6.",
+      icon: Headphones,
+      href: "/dictation",
+      cta: "Luyện nghe",
+      stat: "Video + đề HSK",
+      accent: "from-hsk3/20 to-hsk5/10",
+      iconBg: "bg-hsk3/15 text-hsk3",
+    },
+    {
       title: "Bảng pinyin",
       chinese: "拼音表",
       description:
@@ -78,11 +90,11 @@ const Index = () => {
       title: "Tin tức Trung Quốc",
       chinese: "新闻",
       description:
-        "Theo dõi tiêu đề nóng hàng ngày từ Weibo, Baidu, Zhihu, ITHome — cập nhật 2 lần mỗi ngày.",
+        "Tiêu đề tin nóng mỗi ngày từ Weibo, Zhihu, ITHome… Bôi đen chữ lạ để xem pinyin và nghĩa.",
       icon: Newspaper,
       href: "/news",
       cta: "Đọc tin mới",
-      stat: "8 nguồn lớn",
+      stat: "9 nguồn tin",
       accent: "from-hsk4/20 to-hsk5/10",
       iconBg: "bg-hsk4/15 text-hsk4",
     },
@@ -106,7 +118,7 @@ const Index = () => {
       icon: Bookmark,
       href: "/saved-words",
       cta: "Mở sổ tay",
-      stat: "Flashcard & ghi chú",
+      stat: "Đăng nhập để lưu",
       accent: "from-hsk1/20 to-hsk3/10",
       iconBg: "bg-hsk1/15 text-hsk1",
     },
@@ -116,64 +128,21 @@ const Index = () => {
     <div className="min-h-screen relative z-10">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border/30">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-primary/5 to-transparent" />
-        <div className="absolute inset-0 opacity-[0.03] [background-image:radial-gradient(hsl(var(--primary))_1px,transparent_1px)] [background-size:24px_24px]" />
-        
-        <div className="container relative mx-auto px-4 py-20 text-center md:py-28">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary">
-            <Sparkles className="h-3.5 w-3.5" />
-            学中文 · Học tiếng Trung từ HSK 1 đến HSK 6
+      {/* Chọn công cụ: vào học ngay, không cần đăng nhập */}
+      <section className="container mx-auto px-4 pb-16 pt-10">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="font-display text-3xl font-extrabold text-edge md:text-4xl">Hôm nay bạn muốn học gì?</h1>
+            <p className="mt-2 max-w-2xl text-[15px] text-muted-foreground">
+              Chọn một công cụ để vào học ngay, không cần đăng nhập. Chỉ khi muốn lưu từ, lưu điểm thi hay tiến độ flashcard
+              thì mới cần tài khoản.
+            </p>
           </div>
-          <h1 className="mt-6 font-serif text-5xl font-black tracking-tight gold-text sm:text-6xl md:text-7xl">
-            NanieHSK
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Một nơi duy nhất để <span className="font-semibold text-foreground">tra ngữ pháp</span>,{" "}
-            <span className="font-semibold text-foreground">học từ vựng</span>,{" "}
-            <span className="font-semibold text-foreground">luyện từ mới</span> và{" "}
-            <span className="font-semibold text-foreground">ôn đề thi HSK</span>. Miễn phí, không quảng cáo.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/hsk/1">
-                Bắt đầu với HSK 1 <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="gap-2">
-              <Link to="/mock-exams">
-                <FileText className="h-4 w-4" /> Thử đề HSK 6
-              </Link>
-            </Button>
-          </div>
-
-          {/* Stats */}
-          <div className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-4">
-            {[
-              { value: `${grammarCount}+`, label: "Ngữ pháp" },
-              { value: `${vocabCount}+`, label: "Từ vựng" },
-              { value: "6", label: "Cấp HSK" },
-            ].map((s) => (
-              <div key={s.label} className="rounded-xl border border-border/50 bg-card/50 px-4 py-4 backdrop-blur">
-                <div className="font-serif text-2xl font-black gold-text md:text-3xl">{s.value}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-black md:text-4xl">
-            <span className="text-primary">Đồng hành</span> và{" "}
-            <span className="gold-text">chinh phục HSK</span>
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground md:text-base">
-            Từ ngữ pháp nền tảng đến phòng thi thử, mọi thứ bạn cần đều ở đây.
-          </p>
+          <Button asChild size="lg" className="gap-2">
+            <Link to="/hsk/1">
+              Bắt đầu với HSK 1 <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

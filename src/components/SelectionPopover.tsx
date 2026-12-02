@@ -92,7 +92,7 @@ const SelectionPopover = () => {
     setState(null);
     setLookup(null);
     window.getSelection()?.removeAllRanges();
-    navigate("/auth");
+    navigate(`/auth?next=${encodeURIComponent(location.pathname + location.search)}`);
     return false;
   };
 

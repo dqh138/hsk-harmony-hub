@@ -221,7 +221,7 @@ const Flashcards = () => {
               Đăng nhập để học từ vựng theo phương pháp lặp lại ngắt quãng (SRS).
             </p>
             <Button asChild className="w-full">
-              <Link to="/auth">
+              <Link to="/auth?next=/flashcards">
                 <LogIn className="mr-2 h-4 w-4" />
                 Đăng nhập / Đăng ký
               </Link>
