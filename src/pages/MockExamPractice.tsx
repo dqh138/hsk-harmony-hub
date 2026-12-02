@@ -355,7 +355,7 @@ const MockExamPractice = () => {
       <section className="border-b border-border/30 py-8">
         <div className="container mx-auto px-4">
           <Link to="/mock-exams" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-            <ChevronLeft className="h-4 w-4" /> Back to exams
+            <ChevronLeft className="h-4 w-4" /> Về danh sách đề
           </Link>
           <h1 className="font-serif text-3xl font-black text-hsk6 sm:text-4xl">{exam.titleZh}</h1>
           <p className="mt-1 text-muted-foreground">{exam.title}</p>
@@ -402,7 +402,7 @@ const MockExamPractice = () => {
               </div>
               {revealed && (
                 <div className="mt-4 rounded-lg border border-hsk3/30 bg-hsk3/10 p-4">
-                  <p className="text-lg font-bold text-hsk3">Score: {score}/{totalQuestions} ({Math.round((score / totalQuestions) * 100)}%)</p>
+                  <p className="text-lg font-bold text-hsk3">Điểm: {score}/{totalQuestions} ({Math.round((score / totalQuestions) * 100)}%)</p>
                 </div>
               )}
             </>
@@ -500,10 +500,10 @@ const MockExamPractice = () => {
         {activeSection !== "writing" && activeParts.length > 1 && (
           <div className="mt-8 flex items-center justify-between">
             <Button variant="ghost" onClick={() => setCurrentPart((p) => Math.max(0, p - 1))} disabled={currentPart === 0}>
-              <ChevronLeft className="mr-1 h-4 w-4" /> Previous
+              <ChevronLeft className="mr-1 h-4 w-4" /> Câu trước
             </Button>
             <Button variant="ghost" onClick={() => setCurrentPart((p) => Math.min(activeParts.length - 1, p + 1))} disabled={currentPart === activeParts.length - 1}>
-              Next <ChevronRight className="ml-1 h-4 w-4" />
+              Câu tiếp <ChevronRight className="ml-1 h-4 w-4" />
             </Button>
           </div>
         )}

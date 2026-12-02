@@ -29,7 +29,7 @@ const Grammar = () => {
         <div className="container relative mx-auto px-4 py-16 text-center md:py-20">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary">
             <BookOpen className="h-3.5 w-3.5" />
-            语法 · Grammar Reference
+            Ngữ pháp HSK
           </div>
           <h1 className="mt-6 font-serif text-4xl font-black tracking-tight gold-text sm:text-5xl md:text-6xl">
             Ngữ pháp HSK 1–6

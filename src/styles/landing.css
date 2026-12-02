@@ -126,7 +126,7 @@
 }
 
 /* Desktop (picture fills the hero): the intro frame sits in the middle, larger, like a title slide.
-   On the first visit the scene plays alone for ~3.5s, then the frame, Nanie and the bubble come in. */
+   On every visit the scene plays alone for ~2.5s, then the frame, Nanie and the bubble come in. */
 @keyframes nanie-in-up { 0% { opacity: 0; transform: translateY(28px) scale(.97); } 100% { opacity: 1; transform: none; } }
 @media (min-width: 1180px) {
   .nl-heroframe {
@@ -134,10 +134,10 @@
     top: max(150px, calc(50% - 250px)) !important; /* below the menu, so the tilted label is never covered */
     width: min(960px, 100% - 64px);
   }
-  .nl-intro .nl-in-left { animation: nanie-in-up .6s var(--ease-out) 3.5s both; }
-  .nl-intro .nl-in-pop { animation-delay: 3.9s; }
-  .nl-intro .nl-in-pop2 { animation-delay: 4.2s; }
-  .nl-intro .nl-float { animation-delay: 4.5s; }
+  .nl-intro .nl-in-left { animation: nanie-in-up .6s var(--ease-out) 2.5s both; }
+  .nl-intro .nl-in-pop { animation-delay: 2.9s; }
+  .nl-intro .nl-in-pop2 { animation-delay: 3.2s; }
+  .nl-intro .nl-float { animation-delay: 3.5s; }
 }
 /* the larger frame only where the hero is tall enough to hold it */
 @media (min-width: 1360px) and (min-height: 780px) {

@@ -89,12 +89,12 @@ const ExamTimer = ({ durationMinutes, label, onTimeUp, onStart, onElapsedChange 
       <span className="hidden text-xs text-muted-foreground sm:inline">{label}</span>
       {!running && !isDone && secondsLeft === totalSeconds && (
         <Button onClick={handleStart} size="sm" variant="outline" className="h-7 border-hsk6/50 text-hsk6 hover:bg-hsk6/10">
-          <Play className="mr-1 h-3 w-3" /> Start
+          <Play className="mr-1 h-3 w-3" /> Bắt đầu
         </Button>
       )}
       {!running && secondsLeft > 0 && secondsLeft < totalSeconds && (
         <Button onClick={handleStart} size="sm" variant="outline" className="h-7 border-hsk6/50 text-hsk6 hover:bg-hsk6/10">
-          <Play className="mr-1 h-3 w-3" /> Resume
+          <Play className="mr-1 h-3 w-3" /> Tiếp tục
         </Button>
       )}
       {(running || isDone || (secondsLeft > 0 && secondsLeft < totalSeconds)) && (

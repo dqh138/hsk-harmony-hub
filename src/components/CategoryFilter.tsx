@@ -30,7 +30,7 @@ const CategoryFilter = ({ selected, onChange, availableCategories }: CategoryFil
             : "bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
         )}
       >
-        All
+        Tất cả
       </button>
       {cats.map((cat) => (
         <button

@@ -48,13 +48,13 @@ const GrammarCard = ({ point }: GrammarCardProps) => {
         <div className="border-t border-border/50 px-4 pb-4 pt-3">
           <p className="mb-3 text-sm text-muted-foreground">{point.explanation}</p>
           <div className="mb-4 rounded-md bg-muted/50 p-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Structure</span>
+            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Cấu trúc</span>
             <p className={cn("mt-1 font-serif text-base font-semibold", hskLevelTextColors[point.level])}>
               {point.structure}
             </p>
           </div>
           <div className="space-y-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Examples</span>
+            <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Ví dụ</span>
             {point.examples.map((ex, i) => (
               <div key={i} className="rounded-md border border-border/30 bg-muted/30 p-3">
                 <p className="font-serif text-lg text-foreground">{ex.chinese}</p>

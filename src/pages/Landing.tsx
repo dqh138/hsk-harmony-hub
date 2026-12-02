@@ -30,8 +30,6 @@ import "@/styles/landing.css";
   (bản chốt 2026-12-02). Câu chữ giữ nguyên văn; style inline là giá trị đã chốt.
 */
 
-const INTRO_KEY = "nanie:landing-intro-at";
-const INTRO_EVERY_MS = 24 * 60 * 60 * 1000; // hiệu ứng mở đầu tối đa một lần mỗi ngày
 
 /** Menu giống thanh menu của app (Navbar), nhãn tiếng Việt. */
 const NAV_MAIN = [
@@ -126,25 +124,9 @@ const Landing = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Hiệu ứng mở đầu (cảnh chạy trước, rồi khung, Nanie, bóng chat) chỉ khi mới vào trang:
-  // không chạy khi bấm F5, và tối đa một lần mỗi ngày.
-  const [intro] = useState(() => {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      if (nav?.type === "reload") return false;
-      return Date.now() - Number(localStorage.getItem(INTRO_KEY) || 0) > INTRO_EVERY_MS;
-    } catch {
-      return false;
-    }
-  });
-  useEffect(() => {
-    if (!intro) return;
-    try {
-      localStorage.setItem(INTRO_KEY, String(Date.now()));
-    } catch {
-      /* trình duyệt chặn lưu: lần sau chạy lại hiệu ứng cũng không sao */
-    }
-  }, [intro]);
+  // Hiệu ứng mở đầu chạy mỗi lần mở trang (kể cả F5): cảnh nền chạy trước khoảng 2,5 giây,
+  // rồi khung, Nanie, bóng chat lần lượt hiện. Máy bật giảm chuyển động thì hiện ngay (nanie.css).
+  const intro = true;
 
   // Nền động (video lặp 4 giây vẽ từ ảnh 21:9): chỉ trên màn rộng hơn ảnh gốc, nơi ảnh tĩnh đang là bản 21:9,
   // nên video khớp khung với ảnh tĩnh bên dưới. Bỏ qua khi bật giảm chuyển động hoặc tiết kiệm dữ liệu.

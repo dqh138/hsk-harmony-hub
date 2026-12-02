@@ -27,10 +27,10 @@ const Index = () => {
 
   const features: FeatureCard[] = [
     {
-      title: "Grammar Reference",
+      title: "Ngữ pháp",
       chinese: "语法",
       description:
-        "Tra cứu toàn bộ ngữ pháp HSK 1–6 với cấu trúc, giải thích và ví dụ song ngữ Hán–Anh chi tiết.",
+        "Tra cứu toàn bộ ngữ pháp HSK 1–6 với cấu trúc, giải thích và câu ví dụ.",
       icon: BookOpen,
       href: "/grammar",
       cta: "Khám phá ngữ pháp",
@@ -39,7 +39,7 @@ const Index = () => {
       iconBg: "bg-hsk1/15 text-hsk1",
     },
     {
-      title: "Vocabulary",
+      title: "Từ vựng",
       chinese: "生词",
       description:
         "Danh sách từ vựng chuẩn HSK theo từng cấp độ, kèm pinyin, từ loại, nghĩa và ví dụ thực tế.",
@@ -51,7 +51,7 @@ const Index = () => {
       iconBg: "bg-hsk3/15 text-hsk3",
     },
     {
-      title: "Conversations",
+      title: "Hội thoại",
       chinese: "对话",
       description:
         "Luyện nói theo hội thoại karaoke 3 cấp độ — chấm điểm phát âm theo từng câu bằng AI.",
@@ -63,7 +63,7 @@ const Index = () => {
       iconBg: "bg-hsk2/15 text-hsk2",
     },
     {
-      title: "Pinyin Chart",
+      title: "Bảng pinyin",
       chinese: "拼音表",
       description:
         "Bảng âm tiết Pinyin đầy đủ — nhấn một âm tiết để nghe cả bốn thanh điệu kèm chữ Hán ví dụ.",
@@ -75,7 +75,7 @@ const Index = () => {
       iconBg: "bg-hsk5/15 text-hsk5",
     },
     {
-      title: "China News",
+      title: "Tin tức Trung Quốc",
       chinese: "新闻",
       description:
         "Theo dõi tiêu đề nóng hàng ngày từ Weibo, Baidu, Zhihu, ITHome — cập nhật 2 lần mỗi ngày.",
@@ -87,7 +87,7 @@ const Index = () => {
       iconBg: "bg-hsk4/15 text-hsk4",
     },
     {
-      title: "Mock Exams",
+      title: "Thi thử HSK",
       chinese: "模拟考试",
       description:
         "Luyện đề thi thử HSK với phần Nghe, Đọc, Viết — bấm giờ và xem đáp án mẫu chuẩn.",
@@ -99,7 +99,7 @@ const Index = () => {
       iconBg: "bg-hsk6/15 text-hsk6",
     },
     {
-      title: "Saved Words",
+      title: "Sổ từ vựng",
       chinese: "生词本",
       description:
         "Sổ tay từ vựng cá nhân — bôi đen từ bất kỳ trên trang để lưu, ôn lại bằng chế độ flashcard.",
@@ -133,7 +133,7 @@ const Index = () => {
             Một nơi duy nhất để <span className="font-semibold text-foreground">tra ngữ pháp</span>,{" "}
             <span className="font-semibold text-foreground">học từ vựng</span>,{" "}
             <span className="font-semibold text-foreground">luyện từ mới</span> và{" "}
-            <span className="font-semibold text-foreground">ôn đề thi HSK</span>. Tất cả song ngữ Hán–Anh, miễn phí, không quảng cáo.
+            <span className="font-semibold text-foreground">ôn đề thi HSK</span>. Miễn phí, không quảng cáo.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" className="gap-2">
@@ -259,7 +259,7 @@ const Index = () => {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { step: "01", icon: BookOpen, title: "Học ngữ pháp", desc: "Nắm chắc cấu trúc HSK theo level.", href: "/grammar" },
+            { step: "01", icon: BookOpen, title: "Học ngữ pháp", desc: "Nắm chắc cấu trúc HSK theo từng cấp.", href: "/grammar" },
             { step: "02", icon: Layers, title: "Mở rộng từ vựng", desc: "Thêm từ mới — lưu vào sổ tay.", href: "/vocabulary" },
             { step: "03", icon: Mic, title: "Luyện nói", desc: "Karaoke hội thoại + AI chấm phát âm.", href: "/conversations" },
             { step: "04", icon: FileText, title: "Luyện đề thật", desc: "Bấm giờ, làm đề HSK đầy đủ 3 phần.", href: "/mock-exams" },
@@ -305,7 +305,7 @@ const Index = () => {
       </section>
 
       <footer className="border-t border-border/30 py-8 text-center text-xs text-muted-foreground">
-        <p>中文语法 — HSK Grammar & Vocabulary Reference for Chinese Learners</p>
+        <p>NanieHSK · Học tiếng Trung bằng tiếng Việt, từ HSK 1 đến HSK 6</p>
       </footer>
     </div>
   );

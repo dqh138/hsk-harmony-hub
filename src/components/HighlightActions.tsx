@@ -92,10 +92,10 @@ const HighlightActions = () => {
         onMouseDown={(e) => e.preventDefault()}
         onClick={handleRemove}
         className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-destructive/10 hover:text-destructive"
-        title="取消高亮"
+        title="Bỏ tô sáng"
       >
         <Highlighter className="h-3.5 w-3.5" />
-        <span>取消高亮</span>
+        <span>Bỏ tô sáng</span>
       </button>
       <button
         type="button"
@@ -105,7 +105,7 @@ const HighlightActions = () => {
           setState(null);
         }}
         className="rounded-md p-1.5 transition-colors hover:bg-muted"
-        title="关闭"
+        title="Đóng" aria-label="Đóng"
       >
         <X className="h-3.5 w-3.5" />
       </button>

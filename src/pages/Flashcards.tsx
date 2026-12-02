@@ -215,7 +215,7 @@ const Flashcards = () => {
         <div className="container mx-auto px-4 py-12">
           <Card className="mx-auto max-w-md p-8 text-center">
             <Layers className="mx-auto mb-3 h-10 w-10 text-primary" />
-            <h1 className="mb-2 font-serif text-2xl font-bold gold-text">抽认卡 · Flashcards</h1>
+            <h1 className="mb-2 font-serif text-2xl font-bold gold-text">Flashcard</h1>
             <p className="mb-6 text-sm text-muted-foreground">
               Đăng nhập để học từ vựng theo phương pháp lặp lại ngắt quãng (SRS).
             </p>
@@ -240,7 +240,7 @@ const Flashcards = () => {
       <Navbar />
       <div className="container mx-auto px-4 py-8">
         <div className="mb-6">
-          <h1 className="font-serif text-3xl font-bold gold-text">抽认卡 · Flashcards</h1>
+          <h1 className="font-serif text-3xl font-bold gold-text">Flashcard</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Cloud className="h-3.5 w-3.5" />
             Lặp lại ngắt quãng (SM-2) · tiến độ đồng bộ trên mọi thiết bị

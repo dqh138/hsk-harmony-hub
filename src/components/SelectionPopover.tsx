@@ -184,14 +184,14 @@ const SelectionPopover = () => {
   const handleSave = async () => {
     if (!requireAuth("lưu từ")) return;
     await saveWord(text, lookup ? `${lookup.pinyin} – ${lookup.meaning}` : undefined);
-    toast({ title: "已保存", description: `"${text}" 已加入生词本` });
+    toast({ title: "Đã lưu", description: `"${text}" đã vào sổ từ vựng` });
     close();
   };
 
   const handleSaveLater = async () => {
     if (!requireAuth("lưu từ")) return;
-    await saveWord(text, "稍后查询");
-    toast({ title: "已加入待查列表", description: `"${text}"` });
+    await saveWord(text, "Tra sau");
+    toast({ title: "Đã thêm vào danh sách tra sau", description: `"${text}"` });
     close();
   };
 
@@ -289,10 +289,10 @@ const SelectionPopover = () => {
         <button
           onClick={handleHighlight}
           className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          title="高亮"
+          title="Tô sáng đoạn này"
         >
           <Highlighter className="h-3.5 w-3.5" />
-          <span>高亮</span>
+          <span>Tô sáng</span>
         </button>
         {hasHan && (
           <button
@@ -306,29 +306,29 @@ const SelectionPopover = () => {
             ) : (
               <Languages className="h-3.5 w-3.5" />
             )}
-            <span>拼音</span>
+            <span>Pinyin, nghĩa</span>
           </button>
         )}
         <button
           onClick={handleSave}
           className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          title="加入生词本"
+          title="Lưu vào sổ từ vựng"
         >
           <BookmarkPlus className="h-3.5 w-3.5" />
-          <span>保存</span>
+          <span>Lưu</span>
         </button>
         <button
           onClick={handleSaveLater}
           className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          title="稍后查询"
+          title="Lưu lại để tra sau"
         >
           <Clock className="h-3.5 w-3.5" />
-          <span>稍后查</span>
+          <span>Tra sau</span>
         </button>
         <button
           onClick={handleGoogle}
           className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
-          title="Google 翻译"
+          title="Dịch bằng Google"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           <span>Google</span>
@@ -336,7 +336,7 @@ const SelectionPopover = () => {
         <button
           onClick={close}
           className="rounded-md p-1.5 transition-colors hover:bg-muted"
-          title="关闭"
+          title="Đóng" aria-label="Đóng"
         >
           <X className="h-3.5 w-3.5" />
         </button>
