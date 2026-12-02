@@ -99,7 +99,7 @@ const MockExamsLevel = () => {
                       <div className="flex items-center gap-2 rounded-lg border border-dashed border-border/30 px-3 py-2 text-sm text-muted-foreground opacity-50">
                         <Headphones className="h-4 w-4" />
                         <span>听力</span>
-                        <span className="ml-auto text-xs">Coming soon</span>
+                        <span className="ml-auto text-xs">Sắp có</span>
                       </div>
                     )}
 
@@ -125,7 +125,7 @@ const MockExamsLevel = () => {
                       <div className="flex items-center gap-2 rounded-lg border border-dashed border-border/30 px-3 py-2 text-sm text-muted-foreground opacity-50">
                         <BookOpen className="h-4 w-4" />
                         <span>阅读</span>
-                        <span className="ml-auto text-xs">Coming soon</span>
+                        <span className="ml-auto text-xs">Sắp có</span>
                       </div>
                     )}
 
@@ -141,7 +141,7 @@ const MockExamsLevel = () => {
                       <div className="flex items-center gap-2 rounded-lg border border-dashed border-border/30 px-3 py-2 text-sm text-muted-foreground opacity-50">
                         <PenTool className="h-4 w-4" />
                         <span>书写</span>
-                        <span className="ml-auto text-xs">Coming soon</span>
+                        <span className="ml-auto text-xs">Sắp có</span>
                       </div>
                     )}
                   </div>

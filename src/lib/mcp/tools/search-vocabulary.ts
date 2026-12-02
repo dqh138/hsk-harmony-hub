@@ -41,7 +41,7 @@ export default defineTool({
             rows.length === 0
               ? "No matching vocabulary found."
               : rows
-                  .map((r) => `HSK${r.level} ${r.hanzi} (${r.pinyin}) [${r.pos}] — ${r.meaning}\n  例: ${r.example.chinese} — ${r.example.english}`)
+                  .map((r) => `HSK${r.level} ${r.hanzi} (${r.pinyin}) [${r.pos}] — ${r.meaning}\n  例: ${r.example.chinese} — ${r.example.vi}`)
                   .join("\n"),
         },
       ],

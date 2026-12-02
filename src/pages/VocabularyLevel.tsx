@@ -1,3 +1,4 @@
+import { posVi } from "@/lib/posVi";
 import { useMemo, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { getVocabByLevel } from "@/data/vocab";
@@ -31,7 +32,7 @@ const VocabularyLevel = () => {
         w.pinyin.toLowerCase().includes(q) ||
         w.meaning.toLowerCase().includes(q) ||
         w.example.chinese.includes(q) ||
-        w.example.english.toLowerCase().includes(q)
+        w.example.vi.toLowerCase().includes(q)
     );
   }, [query, all]);
 
@@ -43,7 +44,7 @@ const VocabularyLevel = () => {
       <section className="border-b border-border/30 py-12">
         <div className="container mx-auto px-4">
           <h1 className={cn("font-serif text-4xl font-black sm:text-5xl", hskLevelTextColors[levelNum])}>
-            生词 · HSK {levelNum}
+            Từ vựng HSK {levelNum}
           </h1>
           <p className="mt-2 text-muted-foreground">{all.length} từ vựng</p>
           <div className="mt-6 max-w-lg">
@@ -71,9 +72,9 @@ const VocabularyLevel = () => {
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-12">#</TableHead>
-                  <TableHead className="w-24">汉字</TableHead>
+                  <TableHead className="w-24">Chữ Hán</TableHead>
                   <TableHead className="w-32">Pinyin</TableHead>
-                  <TableHead className="w-20">POS</TableHead>
+                  <TableHead className="w-28">Từ loại</TableHead>
                   <TableHead>Nghĩa</TableHead>
                   <TableHead>Ví dụ</TableHead>
                 </TableRow>
@@ -86,11 +87,11 @@ const VocabularyLevel = () => {
                       {w.hanzi}
                     </TableCell>
                     <TableCell className="italic text-muted-foreground">{w.pinyin}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{w.pos}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{posVi(w.pos)}</TableCell>
                     <TableCell>{w.meaning}</TableCell>
                     <TableCell>
                       <div className="text-sm">{w.example.chinese}</div>
-                      <div className="text-xs text-muted-foreground">{w.example.english}</div>
+                      <div className="text-xs text-muted-foreground">{w.example.vi}</div>
                     </TableCell>
                   </TableRow>
                 ))}

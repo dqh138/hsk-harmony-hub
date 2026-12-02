@@ -59,7 +59,7 @@ const GrammarCard = ({ point }: GrammarCardProps) => {
               <div key={i} className="rounded-md border border-border/30 bg-muted/30 p-3">
                 <p className="font-serif text-lg text-foreground">{ex.chinese}</p>
                 <p className="mt-1 text-sm italic text-secondary">{ex.pinyin}</p>
-                <p className="mt-0.5 text-sm text-muted-foreground">{ex.english}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{ex.vi}</p>
               </div>
             ))}
           </div>

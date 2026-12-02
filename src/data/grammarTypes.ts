@@ -25,7 +25,8 @@ export type GrammarCategory =
 export interface Example {
   chinese: string;
   pinyin: string;
-  english: string;
+  /** bản dịch tiếng Việt */
+  vi: string;
 }
 
 export interface GrammarPoint {

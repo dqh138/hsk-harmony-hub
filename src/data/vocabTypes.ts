@@ -9,6 +9,7 @@ export interface VocabWord {
   meaning: string;
   example: {
     chinese: string;
-    english: string;
+    /** bản dịch tiếng Việt */
+    vi: string;
   };
 }

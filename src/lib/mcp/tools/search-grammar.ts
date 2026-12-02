@@ -49,7 +49,7 @@ export default defineTool({
                   .map(
                     (r) =>
                       `HSK${r.level} ${r.pattern} — ${r.name}\n  Structure: ${r.structure}\n  ${r.explanation}\n` +
-                      r.examples.map((e) => `  例: ${e.chinese} (${e.pinyin}) — ${e.english}`).join("\n")
+                      r.examples.map((e) => `  例: ${e.chinese} (${e.pinyin}) — ${e.vi}`).join("\n")
                   )
                   .join("\n\n"),
         },

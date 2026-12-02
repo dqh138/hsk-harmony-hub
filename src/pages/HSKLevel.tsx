@@ -36,7 +36,7 @@ const HSKLevelPage = () => {
             (e) =>
               e.chinese.includes(q) ||
               e.pinyin.toLowerCase().includes(q) ||
-              e.english.toLowerCase().includes(q)
+              e.vi.toLowerCase().includes(q)
           )
       );
     }
@@ -60,10 +60,10 @@ const HSKLevelPage = () => {
             HSK {levelNum}
           </h1>
           <p className="mt-2 text-muted-foreground">
-            {allPoints.length} grammar points
+            {allPoints.length} điểm ngữ pháp
           </p>
           <div className="mt-6 max-w-lg">
-            <SearchBar value={query} onChange={setQuery} placeholder={`Search HSK ${levelNum} grammar...`} />
+            <SearchBar value={query} onChange={setQuery} placeholder={`Tìm ngữ pháp HSK ${levelNum}…`} />
           </div>
           <div className="mt-4">
             <CategoryFilter
@@ -83,7 +83,7 @@ const HSKLevelPage = () => {
         </div>
         {filtered.length === 0 && (
           <p className="py-12 text-center text-muted-foreground">
-            No matching grammar points found.
+            Không có điểm ngữ pháp nào khớp.
           </p>
         )}
       </section>

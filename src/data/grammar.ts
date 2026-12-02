@@ -31,7 +31,7 @@ export const searchGrammar = (query: string): GrammarPoint[] => {
         (e) =>
           e.chinese.includes(q) ||
           e.pinyin.toLowerCase().includes(q) ||
-          e.english.toLowerCase().includes(q)
+          e.vi.toLowerCase().includes(q)
       )
   );
 };

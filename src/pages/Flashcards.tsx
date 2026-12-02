@@ -1,3 +1,4 @@
+import { posVi } from "@/lib/posVi";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Layers, LogIn, Cloud, RotateCw, BookmarkPlus, ChevronRight, Sparkles, CheckCircle2, Clock } from "lucide-react";
@@ -349,12 +350,12 @@ const Flashcards = () => {
                     <HanziStrokeAnimation text={current.word.hanzi} size={110} replayKey={`${current.word.id}-back`} />
                   </div>
                   <div className="text-xl text-primary">{current.word.pinyin}</div>
-                  <div className="text-sm text-muted-foreground">{current.word.pos}</div>
+                  <div className="text-sm text-muted-foreground">{posVi(current.word.pos)}</div>
                   <div className="text-lg font-medium">{current.word.meaning}</div>
                   {current.word.example && (
                     <div className="mt-4 rounded-md bg-muted/50 p-3 text-left">
                       <div className="font-serif text-base">{current.word.example.chinese}</div>
-                      <div className="mt-1 text-xs text-muted-foreground">{current.word.example.english}</div>
+                      <div className="mt-1 text-xs text-muted-foreground">{current.word.example.vi}</div>
                     </div>
                   )}
                 </div>
