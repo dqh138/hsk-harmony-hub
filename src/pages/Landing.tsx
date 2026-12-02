@@ -107,6 +107,24 @@ const Landing = () => {
     }
   }, []);
 
+  // Nền động (video lặp 4 giây vẽ từ ảnh 21:9): chỉ trên màn rộng hơn ảnh gốc, nơi ảnh tĩnh đang là bản 21:9,
+  // nên video khớp khung với ảnh tĩnh bên dưới. Bỏ qua khi bật giảm chuyển động hoặc tiết kiệm dữ liệu.
+  const [motion, setMotion] = useState(false);
+  const [videoOn, setVideoOn] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1180px) and (min-aspect-ratio: 2752/1536)");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const update = () => setMotion(wide.matches && !calm.matches && !saveData);
+    update();
+    wide.addEventListener("change", update);
+    calm.addEventListener("change", update);
+    return () => {
+      wide.removeEventListener("change", update);
+      calm.removeEventListener("change", update);
+    };
+  }, []);
+
   const [picked, setPicked] = useState<number | null>(null);
 
   const startHref = user ? "/hoc" : "/auth?tab=signup";
@@ -127,6 +145,22 @@ const Landing = () => {
           role="img"
           aria-label="Làng quê Bắc Bộ bên trái, qua sông và cây cầu là khu đô thị với tháp Minh Châu Phương Đông, tháp Thượng Hải và tháp CITIC"
         />
+        {motion && (
+          <video
+            className={`nl-scene-video${videoOn ? " is-on" : ""}`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlaying={() => setVideoOn(true)}
+          >
+            <source src="/landing/hero/village-city-wide-loop.webm" type="video/webm" />
+            <source src="/landing/hero/village-city-wide-loop.mp4" type="video/mp4" />
+          </video>
+        )}
 
         <header
           className="nl-in-nav"
