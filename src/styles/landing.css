@@ -28,6 +28,19 @@
 @media (min-width: 1601px) {
   .nl-scene-bg { background-image: url(/landing/hero/village-city-2752.webp); }
 }
+/* Screens wider than the picture (e.g. 1892×862): switch to the 21:9 version, whose extra village and city
+   at the sides were painted on (docs/design/assets/city/village-city-wide-21x9.jpg). Cover only trims those
+   painted-on sides; past 21:9 it goes back to contain + blurred bands. */
+@media (min-width: 1180px) and (min-aspect-ratio: 2752/1536) {
+  .nl-scene-bg { background-image: url(/landing/hero/village-city-wide-2400.webp); background-size: cover; }
+  .nl-scene::before { background-image: url(/landing/hero/village-city-wide-2400.webp); }
+}
+@media (min-width: 2401px) and (min-aspect-ratio: 2752/1536) {
+  .nl-scene-bg { background-image: url(/landing/hero/village-city-wide-3584.webp); }
+}
+@media (min-width: 1180px) and (min-aspect-ratio: 21/9) {
+  .nl-scene-bg { background-size: contain; }
+}
 .nl-lineart { background: #FEFBF6 url(/landing/backgrounds/village-lineart.webp) center bottom / 100% auto no-repeat; }
 
 @keyframes nanie-in-l { 0% { opacity: 0; transform: translateX(-48px); } 100% { opacity: 1; transform: none; } }
