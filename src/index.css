@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Baloo+2:wght@600;700;800&family=Noto+Sans:wght@400;500;600;700&family=ZCOOL+KuaiLe&display=swap');
+/* NanieHSK design system: LXGW WenKai for Hanzi learning text (see src/styles/nanie.css) */
+@import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css');
 
 @tailwind base;
 @tailwind components;
@@ -132,6 +134,115 @@
     --sidebar-accent-foreground: 45 40% 92%;
     --sidebar-border: 30 10% 20%;
     --sidebar-ring: 176 38% 42%;
+  }
+}
+
+/*
+  NanieHSK theme ("Sticker pop"), from the 拿捏 logo. See docs/design/brand-nanie.md.
+  Scoped to .theme-nanie until it is approved, then it replaces :root / .dark.
+  Text colours are checked against WCAG AA (≥ 4.5:1) on --background and --card.
+  Glyph coverage checked: Baloo 2 and Noto Sans include Vietnamese and all pinyin tone marks.
+*/
+@layer base {
+  .theme-nanie {
+    --background: 32 100% 96%;         /* kem   #FFF6EC */
+    --foreground: 6 57% 15%;           /* ink   #3A1410, 15.3:1 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 6 57% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 6 57% 15%;
+
+    --primary: 357 78% 47%;            /* #D41A24, white text 5.3:1 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 7 100% 94%;           /* blush soft */
+    --secondary-foreground: 6 57% 15%;
+    --muted: 29 63% 92%;
+    --muted-foreground: 9 22% 34%;     /* #6B4A44, 7.3:1 */
+    --accent: 48 100% 89%;             /* spark soft */
+    --accent-foreground: 6 57% 15%;
+
+    /* "Sai" is orange, never the brand red, so the brand never reads as an error. */
+    --destructive: 17 88% 40%;         /* #C2410C, 5.2:1 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 49% 85%;
+    --input: 25 49% 85%;
+    --ring: 357 78% 47%;
+    --radius: 0.75rem;
+
+    --brand: 0 100% 61%;               /* logo red #FF3838: large shapes only (3.6:1) */
+    --edge: 5 92% 25%;                 /* sticker outline #7A0E05 */
+    --blush: 359 95% 78%;
+    --blush-soft: 7 100% 94%;
+    --spark: 48 98% 65%;               /* reward yellow; put --foreground text on it */
+    --spark-soft: 48 100% 89%;
+    --success: 149 66% 30%;            /* #1A7F4B, 5.0:1 */
+    --success-soft: 145 44% 92%;
+    --error: 17 88% 40%;
+    --error-soft: 34 100% 92%;
+
+    --hsk1: 149 66% 30%;
+    --hsk2: 207 70% 41%;
+    --hsk3: 258 50% 52%;
+    --hsk4: 26 90% 37%;
+    --hsk5: 357 78% 47%;
+    --hsk6: 5 92% 25%;
+
+    --sticker-shadow: 0 4px 0 hsl(5 92% 25% / 0.18);
+
+    font-family: 'Noto Sans', 'Noto Sans SC', sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  .dark .theme-nanie,
+  .theme-nanie.dark {
+    --background: 9 33% 8%;            /* #1C100E */
+    --foreground: 25 52% 91%;          /* 15.2:1 */
+    --card: 9 33% 12%;
+    --card-foreground: 25 52% 91%;
+    --popover: 9 33% 12%;
+    --popover-foreground: 25 52% 91%;
+
+    --primary: 2 100% 67%;             /* #FF5A55, 5.5:1 on card */
+    --primary-foreground: 9 33% 8%;
+    --secondary: 6 35% 17%;
+    --secondary-foreground: 25 52% 91%;
+    --muted: 6 25% 17%;
+    --muted-foreground: 15 22% 64%;    /* 7.1:1 */
+    --accent: 45 53% 15%;
+    --accent-foreground: 25 52% 91%;
+    --destructive: 27 96% 61%;
+    --destructive-foreground: 9 33% 8%;
+    --border: 10 26% 23%;
+    --input: 10 26% 23%;
+    --ring: 2 100% 67%;
+
+    --edge: 6 74% 77%;
+    --blush-soft: 6 35% 17%;
+    --spark-soft: 45 53% 15%;
+    --success: 142 69% 58%;
+    --success-soft: 145 44% 15%;
+    --error: 27 96% 61%;
+    --error-soft: 25 58% 15%;
+
+    --hsk1: 142 69% 58%;
+    --hsk2: 213 94% 68%;
+    --hsk3: 255 92% 76%;
+    --hsk4: 43 96% 56%;
+    --hsk5: 2 100% 67%;
+    --hsk6: 6 74% 77%;
+
+    --sticker-shadow: 0 4px 0 hsl(0 0% 0% / 0.45);
+  }
+
+  .theme-nanie h1,
+  .theme-nanie h2,
+  .theme-nanie h3,
+  .theme-nanie h4 {
+    font-family: 'Baloo 2', 'Noto Sans SC', sans-serif;
+    letter-spacing: 0;
   }
 }
 

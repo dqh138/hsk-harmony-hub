@@ -24,6 +24,8 @@ import Dictation from "./pages/Dictation";
 import ExploreChina from "./pages/ExploreChina";
 import OAuthConsent from "./pages/OAuthConsent";
 import PinyinChart from "./pages/PinyinChart";
+import StyleGuide from "./pages/StyleGuide";
+import Landing from "./pages/Landing";
 
 
 
@@ -79,6 +81,23 @@ const PreviewTokenBridge = () => {
   return null;
 };
 
+const SITE_ORIGIN = "https://naniehsk.com";
+
+/** Canonical URL per route on the production domain (one SPA index.html serves every path). */
+const CanonicalLink = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = SITE_ORIGIN + (pathname === "/" ? "/" : pathname.replace(/\/+$/, ""));
+  }, [pathname]);
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -88,10 +107,12 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <PreviewTokenBridge />
+          <CanonicalLink />
           <SavedWordsBootstrap />
           <StudyToolsLayer />
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<Landing />} />
+            <Route path="/hoc" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/hsk/:level" element={<HSKLevel />} />
@@ -110,6 +131,7 @@ const App = () => (
             <Route path="/dictation" element={<Dictation />} />
             <Route path="/explore-china" element={<ExploreChina />} />
             <Route path="/pinyin" element={<PinyinChart />} />
+            <Route path="/design" element={<StyleGuide />} />
 
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 

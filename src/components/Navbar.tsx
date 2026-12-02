@@ -54,7 +54,7 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/hoc" className="flex items-center gap-2">
           <img src={logo} alt="NanieHSK" className="h-11 w-auto" />
           <span className="font-serif text-2xl font-bold gold-text">NanieHSK</span>
         </Link>

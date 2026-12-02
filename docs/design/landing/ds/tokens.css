@@ -1,0 +1,151 @@
+/* NanieHSK Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --logo-red: #FF3838;
+  --logo-pink: #FC9496;
+  --logo-yellow: #FDDA4C;
+  --logo-cream: #FFF1E3;
+  --cherry: #B00E2F;
+  --cherry-deep: #7E0A21;
+  --red: #E01E2B;
+  --red-hover: #EA3440;
+  --red-logo: #FF3838;
+  --cream: #FFFAF3;
+  --paper: #FFFFFF;
+  --white: #FFFFFF;
+  --sunken: #FBF3EA;
+  --line: #F1E2D3;
+  --line-strong: #E3C2A4;
+  --ink: #3A1215;
+  --ink-soft: #7A5A55;
+  --ink-faint: #A88B84;
+  --pink: #FC9496;
+  --pink-soft: #FFE1DC;
+  --yellow: #FDDA4C;
+  --yellow-soft: #FFF3C4;
+  --green: #1A7F35;
+  --green-bright: #3DAE3A;
+  --green-soft: #DFF5D6;
+  --green-lip: #11592A;
+  --orange: #C2410C;
+  --orange-soft: #FFE6D2;
+  --orange-lip: #8F2F08;
+  --background: var(--paper);
+  --background-festive: var(--cream);
+  --foreground: var(--ink);
+  --text-body: var(--ink-soft);
+  --text-muted: var(--ink-soft);
+  --text-faint: var(--ink-faint);
+  --text-headline-festive: var(--cherry);
+  --text-link: var(--red);
+  --card: var(--white);
+  --surface-sunken: var(--sunken);
+  --primary: var(--red);
+  --primary-hover: var(--red-hover);
+  --primary-foreground: #FFFFFF;
+  --primary-lip: var(--cherry);
+  --brand: var(--red-logo);
+  --edge: var(--cherry);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --accent-soft: var(--pink-soft);
+  --spark: var(--yellow);
+  --spark-soft: var(--yellow-soft);
+  --focus-ring: var(--cherry);
+  --success: var(--green);
+  --success-bright: var(--green-bright);
+  --success-soft: var(--green-soft);
+  --success-lip: var(--green-lip);
+  --error: var(--orange);
+  --error-soft: var(--orange-soft);
+  --error-lip: var(--orange-lip);
+  --close: var(--yellow);
+  --close-soft: var(--yellow-soft);
+  --hsk1: #1A7F35;
+  --hsk2: #1F6FB2;
+  --hsk3: #6B46C1;
+  --hsk4: #B45309;
+  --hsk5: #E01E2B;
+  --hsk6: #7E0A21;
+  --lip-primary: 0 4px 0 #B00E2F;
+  --lip-tile: 0 4px 0 #E3C2A4;
+  --lip-success: 0 4px 0 #11592A;
+  --lip-error: 0 4px 0 #8F2F08;
+  --lip-sticker: 0 5px 0 #B00E2F;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --gap-element: 12px;
+  --pad-card: 20px;
+  --gap-section: 64px;
+  --gutter-mobile: 16px;
+  --lip-height: 4px;
+  --radius: 12px;
+  --radius-pill: 999px;
+  --max-w-learn: 1056px;
+  --max-w-lesson: 640px;
+  --max-w-home: 1200px;
+  --sidebar-width: 248px;
+  --topbar-height: 72px;
+  --border-width: 2px;
+  --border-sticker: 3px;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  --dur-press: 80ms;
+  --dur-fast: 150ms;
+  --dur-stamp: 320ms;
+  --dur-celebrate: 700ms;
+  --text-mega: 112px;
+  --text-hero: 72px;
+  --text-h1: 36px;
+  --text-h2: 28px;
+  --text-h3: 20px;
+  --text-body-size: 17px;
+  --text-small: 15px;
+  --text-caption: 13px;
+  --text-button: 16px;
+  --hanzi-sentence: 26px;
+  --hanzi-word: 44px;
+  --hanzi-hero: 96px;
+  --lh-mega: 0.95;
+  --lh-hero: 1.0;
+  --lh-h1: 1.15;
+  --lh-h2: 1.2;
+  --lh-h3: 1.3;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+  --lh-caption: 1.4;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --font-display: 'Baloo 2','ZCOOL KuaiLe','Noto Sans SC',sans-serif;
+  --font-body: 'Noto Sans','Noto Sans SC',sans-serif;
+  --font-hanzi: 'LXGW WenKai','Noto Sans SC',serif;
+  --font-hanzi-display: 'ZCOOL KuaiLe','Noto Sans SC',sans-serif;
+  --font-hanzi-ui: 'Noto Sans SC',sans-serif;
+  --font-mono: ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.mega { font-family: var(--font-display); font-size: 112px; line-height: 0.95; font-weight: 800; }
+.hero { font-family: var(--font-display); font-size: 72px; line-height: 1; font-weight: 800; }
+.h1 { font-family: var(--font-display); font-size: 36px; line-height: 1.15; font-weight: 800; }
+.h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 800; }
+.h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.3; font-weight: 700; }
+.body { font-family: var(--font-body); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.small { font-family: var(--font-body); font-size: 15px; line-height: 1.5; font-weight: 400; }
+.button { font-family: var(--font-body); font-size: 16px; line-height: 1.2; font-weight: 700; }
+.caption { font-family: var(--font-body); font-size: 13px; line-height: 1.4; font-weight: 600; }
+.hanzi-hero { font-family: var(--font-hanzi); font-size: 96px; line-height: 1.1; font-weight: 400; }
+.hanzi-word { font-family: var(--font-hanzi); font-size: 44px; line-height: 1.1; font-weight: 400; }
+.hanzi-sentence { font-family: var(--font-hanzi); font-size: 26px; line-height: 1.5; font-weight: 400; }
+@font-face { font-family: 'Baloo 2'; src: url('fonts/Baloo2-Variable.ttf') format('truetype'); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans'; src: url('fonts/NotoSans-Variable.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }

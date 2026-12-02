@@ -56,12 +56,26 @@ Thương hiệu đã là màu đỏ, nên **"sai" không được dùng cùng m�
 | Vai trò | Đề xuất | Ghi chú |
 |---|---|---|
 | Tiêu đề, logo chữ | Font tròn, đậm (ví dụ Baloo 2) | Khớp chữ bong bóng của logo |
-| Chữ thường tiếng Việt | Be Vietnam Pro | Thiết kế cho tiếng Việt, dễ đọc lâu |
+| Chữ thường tiếng Việt | ~~Be Vietnam Pro~~ → Noto Sans | Be Vietnam Pro thiếu dấu thanh 3 của pinyin (xem bảng dưới) |
 | Chữ Hán giao diện | Noto Sans SC | |
 | Chữ Hán để học (cỡ lớn) | LXGW WenKai (霞鹜文楷) hoặc Noto Serif SC | Nét rõ, gần chữ viết tay, dễ nhìn cấu tạo |
 | Pinyin | Cùng font chữ thường | |
 
-Cần kiểm tra trước khi chốt: từng font có đủ dấu tiếng Việt và dấu thanh pinyin (ǎ, ǐ, ǚ, ǜ) không.
+**Đã kiểm tra (2026-12-01)** bằng cách đọc bảng glyph trong file font của Google Fonts:
+
+| Font | Dấu tiếng Việt | Dấu thanh pinyin |
+|---|---|---|
+| Baloo 2 | đủ | đủ |
+| Noto Sans | đủ | đủ |
+| Inter | đủ | đủ |
+| Source Sans 3 | đủ | đủ |
+| Be Vietnam Pro | đủ | **thiếu ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ** |
+| Plus Jakarta Sans | đủ | thiếu ǎ ǐ ǒ ǔ ǖ ǘ ǚ ǜ |
+| Nunito / Nunito Sans / Mulish | đủ | thiếu ǐ ǒ ǖ ǘ ǚ ǜ |
+| Lexend / Quicksand | đủ | thiếu ǖ ǘ ǚ ǜ |
+| Fredoka | thiếu nhiều | thiếu nhiều |
+
+**Chốt:** tiêu đề **Baloo 2**, chữ thường và pinyin **Noto Sans** (đi cặp với Noto Sans SC nên dòng chữ trộn Hán–Việt đều nhau), chữ Hán để học **Noto Serif SC** (đã có sẵn; LXGW WenKai bản giản thể không có trên Google Fonts, để sau).
 
 Cỡ chữ: chữ Hán học tối thiểu 24px trong câu, 48–72px khi đứng riêng; chữ thường 16px; dòng 1.6.
 
@@ -70,6 +84,23 @@ Cỡ chữ: chữ Hán học tối thiểu 24px trong câu, 48–72px khi đứn
 - Viền: 2px `--outline` cho thẻ kiểu sticker; 1px viền nhạt cho khối nội dung học.
 - Đổ bóng "sticker": bóng cứng lệch xuống, ví dụ `0 4px 0 rgb(122 14 5 / .18)`, thay cho bóng mờ.
 - Chuyển động: nảy nhẹ khi nhận dấu, lấp lánh khi đủ 5 dấu; tắt khi người dùng chọn giảm chuyển động.
+
+## Kiểm kê UI hiện tại (Epic 2.1, 2026-12-01)
+- **Chữ thường đang dùng font chữ Hán** (Noto Sans SC) cho cả tiếng Việt; tiêu đề dùng Cormorant Garamond (serif cổ điển), lệch hẳn với logo sticker.
+- **9 token màu "Trung Hoa truyền thống"** (zhu-hong, song-lv…) được khai báo nhưng **không chỗ nào dùng**.
+- `--secondary` là xanh ngọc, `--ring` cũng xanh ngọc: không thuộc bảng màu logo.
+- **`--destructive` trùng đúng màu đỏ `--primary`**: nút chính và báo lỗi cùng một màu.
+- **49 chỗ dùng màu Tailwind thô** (amber, red, emerald…), tập trung ở Dictation (17) và ConversationPractice (8), chủ yếu cho phản hồi đúng/sai. Cần chuyển sang token success / error.
+- **25 chỗ chữ 9–11px** (`text-[10px]`…): quá nhỏ cho app học, nhất là với dấu tiếng Việt.
+- 23 chỗ dùng chữ gradient `gold-text`, 57 chỗ `font-serif`: sẽ thay bằng font tiêu đề mới.
+- 6 kiểu bo góc khác nhau (rounded, -md, -lg, -xl, -2xl, -full).
+- Vài mã màu hex viết cứng trong component.
+
+## Cách triển khai
+- Theme mới nằm trong lớp `.theme-nanie` (src/index.css) + màu/font/bóng trong tailwind.config.ts. Hiện chỉ trang mẫu `/design` dùng lớp này, các trang khác chưa đổi.
+- Thành phần học: `src/components/learn/` (StampRow, WordCard, HanziBlock, FeedbackBanner, HskBadge, DialogueBubble).
+- Khi duyệt xong: chuyển token của `.theme-nanie` lên `:root` / `.dark`, rồi sửa dần từng trang (Epic 2.6).
+- Lưu ý: popup/menu của Radix được gắn ra ngoài cây trang, nên trên trang mẫu chúng vẫn theo theme cũ; sẽ hết khi token lên `:root`.
 
 ## Thành phần riêng cho app học
 1. **Thẻ từ** có hàng 5 con dấu (认 听 说 拆 记): dấu đỏ khi đạt, viền rỗng khi chưa.

@@ -119,7 +119,7 @@ const PinyinChart = () => {
       <Navbar />
 
       <main className="mx-auto w-full max-w-[1800px] px-3 py-6">
-        <Link to="/">
+        <Link to="/hoc">
           <Button variant="ghost" size="sm" className="mb-3 gap-1">
             <ArrowLeft className="h-4 w-4" />
             Trang chủ

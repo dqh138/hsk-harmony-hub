@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>NanieHSK — Landing (mobile)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/naniehsk/tokens.css">
+<link rel="stylesheet" href="ds/naniehsk/components/bundle.css">
+<script src="ds/naniehsk/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font-body)}
+::selection{background:var(--pink-soft);color:var(--ink)}
+a{color:var(--cherry);text-underline-offset:4px}a:hover{color:var(--red)}
+a:focus-visible{outline:3px solid var(--cherry);outline-offset:3px;border-radius:6px}
+.scene{position:relative;aspect-ratio:2752/1536;min-height:720px;overflow:hidden;background:#FDEBD6 url(/_blob/2186c305f52f1cb7eb3602f944145eaf) 50% 50%/cover no-repeat;animation:nanie-pan 3.6s cubic-bezier(.65,0,.35,1) both}
+.lineart{background:#FEFBF6 url(ds/naniehsk/assets/backgrounds/village-lineart.jpg) center bottom/100% auto no-repeat}
+@keyframes nanie-pan{0%{background-size:165% auto;background-position:0% 62%}55%{background-size:165% auto;background-position:100% 58%}100%{background-size:100% auto;background-position:50% 50%}}
+@keyframes nanie-in-l{0%{opacity:0;transform:translateX(-48px)}100%{opacity:1;transform:none}}
+@keyframes nanie-in-d{0%{opacity:0;transform:translateY(-16px)}100%{opacity:1;transform:none}}
+@keyframes nanie-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.in-nav{animation:nanie-in-d .5s var(--ease-out) 3.3s both}
+.in-left{animation:nanie-in-l .6s var(--ease-out) 3.6s both}
+.in-pop{animation:nanie-pop .5s var(--ease-bounce) 4s both}
+.in-pop2{animation:nanie-pop .5s var(--ease-bounce) 4.4s both}
+.float{animation:nanie-float 3.2s ease-in-out 4.6s infinite}
+@media (max-width:760px){
+.scene{aspect-ratio:auto;min-height:0;background-size:100% auto;background-position:50% 150px;padding-top:calc(56.2vw + 150px);animation:none}
+.navlinks{display:none!important}
+.heroframe{position:static!important;width:auto!important;margin:16px!important}
+.herotitle{font-size:52px!important}
+.framegrid{grid-template-columns:minmax(0,1fr)!important}
+.mascot{order:-1;width:170px!important;margin:0 auto}
+.mascot .in-pop{width:170px!important}
+.bubble{margin:0 0 -10px 0!important}
+.two,.diffs{grid-template-columns:minmax(0,1fr)!important}
+.sectitle{font-size:36px!important}
+.diffrow{flex-direction:column}
+.lineart{background-size:200% auto}
+}
+</style>
+</helmet>
+<div style="min-height: 100%; background: #fff;">
+
+<div class="scene" role="img" aria-label="Làng quê Bắc Bộ bên trái, qua sông và cây cầu là khu đô thị với tháp Minh Châu Phương Đông, tháp Thượng Hải và tháp CITIC">
+  <header class="in-nav" style="position: absolute; top: 16px; left: 16px; right: 16px; z-index: 3; max-width: 1232px; margin: 0 auto; background: #fff; border: 3px solid var(--cherry); border-radius: 12px; box-shadow: var(--lip-sticker); padding: 6px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <a href="#top" style="display: flex;" aria-label="NanieHSK — trang chủ"><img src="ds/naniehsk/assets/logo-nanie-hsk-v2.png" alt="NanieHSK" style="height: 64px; width: auto; display: block;"></a>
+    <nav aria-label="Chính" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-weight: 700; font-size: 15px;">
+      <span class="navlinks" style="display: flex; gap: 24px;"><a href="#phuong-phap" style="text-decoration: none;">Phương pháp</a><a href="#hoc-thu" style="text-decoration: none;">Học thử</a><a href="#khac-biet" style="text-decoration: none;">Khác biệt</a></span>
+      <span style="display: flex; gap: 10px; align-items: center;">
+        <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Button" variant="secondary" size="sm">Đăng nhập</x-import>
+        <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Button" size="sm">Bắt đầu học</x-import>
+      </span>
+    </nav>
+  </header>
+
+  <div class="heroframe in-left" style="position: absolute; left: max(32px, calc(50% - 640px)); top: 150px; z-index: 2; width: 844px; box-sizing: border-box; background: #fff; border: 3px solid var(--cherry); border-radius: 12px; box-shadow: var(--lip-sticker); padding: 34px 32px 28px;">
+    <span style="position: absolute; top: -20px; left: 28px;"><x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Sticker" variant="tilt" rotate="{{tiltRotate}}">Dành cho người Việt học tiếng Trung</x-import></span>
+    <div class="framegrid" style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: end;">
+      <div>
+        <h1 class="herotitle" style="margin: 8px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 0.95; color: var(--cherry); text-wrap: balance;">Nắm chắc<br>từng từ.</h1>
+        <p lang="zh-CN" style="margin: 10px 0 0; font-family: var(--font-hanzi-display); font-size: 32px; line-height: 1.2; color: var(--red);">拿捏 HSK!!</p>
+        <p style="margin: 14px 0 0; font-size: 19px; line-height: 1.45; font-weight: 700; color: var(--ink);">Học tiếng Trung bằng tiếng Việt, từ HSK 1 đến HSK 6.</p>
+        <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-soft);">Mỗi từ có nghĩa tiếng Việt và âm Hán Việt. Gặp lại từ trong bài nghe, bài đọc, hội thoại là thêm một dấu. Đủ 5 dấu là bạn đã nắm chắc.</p>
+        <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Button" size="lg">Bắt đầu học</x-import>
+          <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Button" size="lg" variant="secondary">Tôi đã có tài khoản</x-import>
+        </div>
+      </div>
+      <div class="mascot" style="position: relative; width: 340px; display: flex; flex-direction: column; align-items: center;">
+        <span class="bubble in-pop2" style="position: relative; z-index: 3; margin: -6px 0 -14px 70px; white-space: nowrap;"><x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Sticker" variant="bubble" rotate="{{bubbleRotate}}"><span lang="zh-CN" style="display: block; font-family: var(--font-hanzi-display); font-size: 24px; line-height: 1.25;">拿捏HSK，跟上时代</span><span style="display: block; margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 1.4;">Nắm chắc HSK, nắm chắc cơ hội</span></x-import></span>
+        <div class="in-pop" style="width: 340px;"><div class="float"><img src="ds/naniehsk/assets/mascot/nanie-mascot-transparent.png" alt="Nanie, linh vật NanieHSK" style="display: block; width: 100%; height: auto;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="background: var(--cream); border-top: 3px solid var(--cherry);">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box;">
+    <h2 class="sectitle" style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.1; color: var(--cherry);">NanieHSK dành cho bạn nếu…</h2>
+    <div class="diffs" style="margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px;">
+      <sc-for list="{{forYou}}" as="item" hint-placeholder-count="4">
+        <p style="margin: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: var(--ink);"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;"><circle cx="12" cy="12" r="11" fill="#E01E2B"></circle><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{item}}</span></p>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="phuong-phap" style="border-top: 3px solid var(--cherry); background: #fff;">
+  <div class="two" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: center;">
+    <div>
+      <h2 class="sectitle" style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 52px; line-height: 1.05; color: var(--cherry);">5 con dấu<br>cho mỗi từ</h2>
+      <p style="margin: 14px 0 0; max-width: 480px; font-size: 17px; line-height: 1.6; color: var(--ink-soft);">Nhận ra, nghe được, nói được, hiểu gốc, nhớ lâu. Mỗi lần gặp lại từ là thêm một dấu, nên bạn luôn biết từ nào đã chắc, từ nào cần ôn.</p>
+      <div style="margin-top: 28px;">
+        <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.StampRow" earned="{{allStamps}}" size="lg" show-labels="{{yes}}"></x-import>
+      </div>
+    </div>
+    <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.WordCard" hanzi="约束" pinyin="yuēshù" han-viet="ước thúc" meaning="ràng buộc, kiềm chế" level="{{five}}" earned="{{someStamps}}" collocations="{{collocations}}"></x-import>
+  </div>
+</section>
+
+<section id="hoc-thu" style="background: var(--sunken); border-top: 2px solid var(--line); border-bottom: 3px solid var(--cherry);">
+  <div class="two" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start;">
+    <div>
+      <h2 class="sectitle" style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.1; color: var(--ink);">Thử ngay một câu</h2>
+      <p style="margin: 12px 0 24px; max-width: 460px; font-size: 17px; line-height: 1.6; color: var(--ink-soft);">Nhìn chữ, chọn nghĩa, bấm Kiểm tra. Đúng là có thêm dấu. Bài học nào cũng ngắn gọn như thế này.</p>
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.HanziBlock" hanzi="采取" pinyin="cǎiqǔ" han-viet="thải thủ" size="word"></x-import>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.ChoiceTile" index="{{one}}">nâng cao</x-import>
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.ChoiceTile" index="{{two}}" state="correct">áp dụng, thực hiện</x-import>
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.ChoiceTile" index="{{three}}">kinh nghiệm</x-import>
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.ChoiceTile" index="{{four}}">ràng buộc</x-import>
+      <div style="margin-top: 12px;">
+        <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.FeedbackBanner" kind="correct">Được thêm dấu 认 Nhận.</x-import>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lineart">
+  <section id="khac-biet" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 300px; box-sizing: border-box;">
+    <h2 class="sectitle" style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1.1; color: var(--cherry); text-wrap: balance;">Khác gì các app học tiếng Trung khác?</h2>
+    <div class="diffs" style="margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;">
+      <sc-for list="{{diffs}}" as="item" hint-placeholder-count="4">
+        <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Card" variant="sticker" padding="{{pad}}">
+          <div class="diffrow" style="display: flex; gap: 18px; align-items: flex-start;">
+            <span style="display: grid; place-items: center; width: 88px; height: 88px; flex-shrink: 0;">
+              <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Illustration" name="{{item.ic}}" size="{{illoSize}}" base="ds/naniehsk/assets/village/"></x-import>
+            </span>
+            <div>
+              <h3 style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.2; color: var(--ink);">{{item.title}}</h3>
+              <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft);">{{item.body}}</p>
+            </div>
+          </div>
+        </x-import>
+      </sc-for>
+    </div>
+    <div style="margin-top: 48px; text-align: center;">
+      <h2 class="sectitle" style="margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1.1; color: var(--cherry);">Bài học đầu tiên đang chờ bạn</h2>
+      <p style="margin: 10px auto 22px; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--ink-soft);">Bắt đầu hôm nay, lấy con dấu đầu tiên cho từ đầu tiên.</p>
+      <x-import component-from-global-scope="NanieHSKDesignSystem_cebbc9.Button" size="lg">Bắt đầu với HSK 1</x-import>
+    </div>
+  </section>
+</div>
+
+<footer style="border-top: 3px solid var(--cherry); padding: 28px 24px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--cherry);">拿捏 HSK · Nắm chắc từng từ</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true, one: 1, two: 2, three: 3, four: 4, five: 5,
+      tiltRotate: -4,
+      bubbleRotate: -3,
+      pad: 24,
+      illoSize: 76,
+      allStamps: ['recognize', 'listen', 'speak', 'root', 'retain'],
+      forYou: [
+        'Bạn đã bắt đầu học tiếng Trung vài lần, và muốn lần này học cho chắc.',
+        'Bạn mệt vì app nào cũng dạy qua tiếng Anh, phải dịch hai lần mới hiểu.',
+        'Bạn nhớ mặt chữ hôm nay rồi mai lại quên, không biết từ nào thật sự đã thuộc.',
+        'Bạn sắp thi HSK và cần đề thi thử bấm giờ như thi thật.'
+      ],
+      someStamps: ['recognize', 'listen', 'root'],
+      collocations: [
+        { phrase: '受到约束', meaning: 'bị ràng buộc', share: 42 },
+        { phrase: '自我约束', meaning: 'tự kiềm chế', share: 23 }
+      ],
+      diffs: [
+        { ic: 'dinh', title: 'Hiểu thẳng bằng tiếng Việt', body: 'Không phải dịch qua tiếng Anh. Mỗi từ có nghĩa tiếng Việt và âm Hán Việt (约束 → ước thúc), nên bạn đoán nghĩa từ mới nhanh hơn hẳn.' },
+        { ic: 'chua', title: 'Biết chắc từ nào đã thuộc', body: 'Không chỉ đếm số bài đã học. Đủ 5 dấu (nhận ra, nghe được, nói được, hiểu gốc, nhớ lâu) mới tính là nắm chắc.' },
+        { ic: 'nui', title: 'Đi trọn HSK 1–6, có thi thử', body: 'Từ vựng, ngữ pháp từ HSK 1 đến HSK 6, kèm đề thi thử đủ Nghe – Đọc – Viết, bấm giờ như thi thật.' },
+        { ic: 'song', title: 'Bốn kỹ năng, một chỗ', body: 'Nói với hội thoại chấm phát âm từng câu, nghe với chép chính tả, đọc tin Trung Quốc mỗi ngày, ôn với flashcard lặp lại ngắt quãng.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

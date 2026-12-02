@@ -35,7 +35,7 @@ const VocabularyLevel = () => {
     );
   }, [query, all]);
 
-  if (!isValid) return <Navigate to="/" replace />;
+  if (!isValid) return <Navigate to="/hoc" replace />;
 
   return (
     <div className="min-h-screen relative z-10">

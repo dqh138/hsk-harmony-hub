@@ -17,6 +17,11 @@ export default {
         serif: ["Cormorant Garamond", "Noto Serif SC", "serif"],
         sans: ["Noto Sans SC", "sans-serif"],
         hanzi: ["Noto Serif SC", "serif"],
+        display: ["Baloo 2", "Noto Sans SC", "sans-serif"],
+        body: ["Noto Sans", "Noto Sans SC", "sans-serif"],
+      },
+      boxShadow: {
+        sticker: "var(--sticker-shadow)",
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,6 +56,24 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        brand: "hsl(var(--brand))",
+        edge: "hsl(var(--edge))",
+        blush: {
+          DEFAULT: "hsl(var(--blush))",
+          soft: "hsl(var(--blush-soft))",
+        },
+        spark: {
+          DEFAULT: "hsl(var(--spark))",
+          soft: "hsl(var(--spark-soft))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          soft: "hsl(var(--success-soft))",
+        },
+        error: {
+          DEFAULT: "hsl(var(--error))",
+          soft: "hsl(var(--error-soft))",
         },
         hsk1: "hsl(var(--hsk1))",
         hsk2: "hsl(var(--hsk2))",

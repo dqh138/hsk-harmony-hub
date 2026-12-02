@@ -1,0 +1,76 @@
+/* NanieHSK landing (/) — responsive + motion rules from docs/design/landing/design/landing-desktop.dc.html.
+   Inline styles in Landing.tsx hold the approved values; this file only holds what inline styles cannot. */
+
+.nl-page { min-height: 100%; background: #fff; }
+.nl-page a:not(.nl-btn) { color: var(--cherry); text-underline-offset: 4px; }
+.nl-page a:not(.nl-btn):hover { color: var(--red); }
+
+/* Hero: the picture is its own layer so it can carry role="img" without hiding the menu and buttons. */
+/* min-width: 0 stops min-height from being transferred through aspect-ratio into a 1290px min width. */
+.nl-scene { position: relative; width: 100%; min-width: 0; aspect-ratio: 2752 / 1536; min-height: 720px; overflow: hidden; }
+.nl-scene-bg {
+  position: absolute; inset: 0;
+  /* = cover for this box (height is max(width / 1.79, 720px)), but interpolable with the pan keyframes */
+  background: #FDEBD6 url(/landing/hero/village-city-1600.webp) 50% 50% / max(100%, 1290px) auto no-repeat;
+}
+@media (min-width: 1601px) {
+  .nl-scene-bg { background-image: url(/landing/hero/village-city-2752.webp); }
+}
+.nl-lineart { background: #FEFBF6 url(/landing/backgrounds/village-lineart.webp) center bottom / 100% auto no-repeat; }
+
+@keyframes nanie-pan {
+  0% { background-size: 165% auto; background-position: 0% 62%; }
+  55% { background-size: 165% auto; background-position: 100% 58%; }
+  100% { background-size: max(100%, 1290px) auto; background-position: 50% 50%; }
+}
+@keyframes nanie-in-l { 0% { opacity: 0; transform: translateX(-48px); } 100% { opacity: 1; transform: none; } }
+@keyframes nanie-in-d { 0% { opacity: 0; transform: translateY(-16px); } 100% { opacity: 1; transform: none; } }
+@keyframes nanie-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* Opening sequence: only on the first visit of the session (.nl-intro), desktop only. */
+.nl-intro .nl-scene-bg { animation: nanie-pan 3.6s cubic-bezier(.65, 0, .35, 1) both; }
+.nl-intro .nl-in-nav { animation: nanie-in-d .5s var(--ease-out) 3.3s both; }
+.nl-intro .nl-in-left { animation: nanie-in-l .6s var(--ease-out) 3.6s both; }
+.nl-intro .nl-in-pop { animation: nanie-pop .5s var(--ease-bounce) 4s both; }
+.nl-intro .nl-in-pop2 { animation: nanie-pop .5s var(--ease-bounce) 4.4s both; }
+.nl-float { animation: nanie-float 3.2s ease-in-out infinite; }
+.nl-intro .nl-float { animation-delay: 4.6s; }
+
+/* 761–1380px: keep the 844px intro frame inside the viewport. */
+.nl-heroframe { width: min(844px, 100% - 64px); }
+@media (max-width: 1100px) {
+  .nl-framegrid { grid-template-columns: minmax(0, 1fr) 260px !important; }
+  .nl-mascot, .nl-mascot .nl-in-pop { width: 260px !important; }
+  .nl-bubble { margin-left: 20px !important; }
+}
+
+@media (max-width: 760px) {
+  .nl-scene { aspect-ratio: auto; min-height: 0; padding-top: calc(56.2vw + 150px); }
+  .nl-scene-bg {
+    background-image: url(/landing/hero/village-city-960.webp);
+    background-size: 100% auto; background-position: 50% 150px;
+  }
+  /* No camera pan on mobile; short entrance so the page is never blank for 3s. */
+  .nl-intro .nl-scene-bg { animation: none; }
+  .nl-intro .nl-in-nav { animation-delay: 0s; }
+  .nl-intro .nl-in-left { animation-delay: .15s; }
+  .nl-intro .nl-in-pop { animation-delay: .35s; }
+  .nl-intro .nl-in-pop2 { animation-delay: .6s; }
+  .nl-intro .nl-float { animation-delay: .9s; }
+  .nl-navlinks { display: none !important; }
+  .nl-heroframe { position: static !important; width: auto !important; margin: 16px !important; }
+  .nl-herotitle { font-size: 52px !important; }
+  .nl-framegrid { grid-template-columns: minmax(0, 1fr) !important; }
+  .nl-mascot { order: -1; width: 170px !important; margin: 0 auto; }
+  .nl-mascot .nl-in-pop { width: 170px !important; }
+  .nl-bubble { margin: 0 0 -10px 0 !important; }
+  .nl-two, .nl-diffs { grid-template-columns: minmax(0, 1fr) !important; }
+  .nl-sectitle { font-size: 36px !important; }
+  .nl-diffrow { flex-direction: column; }
+  .nl-lineart { background-size: 200% auto; }
+}
+
+@media (max-width: 420px) {
+  .nl-logo { height: 48px !important; }
+  .nl-bubble { white-space: normal !important; }
+}

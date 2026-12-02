@@ -121,7 +121,7 @@ const Auth = () => {
   }, []);
 
   useEffect(() => {
-    if (!loading && session) navigate(getNextPath() ?? "/", { replace: true });
+    if (!loading && session) navigate(getNextPath() ?? "/hoc", { replace: true });
   }, [session, loading, navigate]);
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -140,7 +140,7 @@ const Auth = () => {
       if (error) throw error;
       applyRememberPreference(remember);
       toast({ title: "Đăng nhập thành công" });
-      navigate(getNextPath() ?? "/", { replace: true });
+      navigate(getNextPath() ?? "/hoc", { replace: true });
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Đăng nhập thất bại";
       toast({ title: "Lỗi", description: msg, variant: "destructive" });
@@ -169,7 +169,7 @@ const Auth = () => {
       if (error) throw error;
       applyRememberPreference(remember);
       toast({ title: "Tạo tài khoản thành công", description: "Đang đăng nhập..." });
-      navigate(getNextPath() ?? "/", { replace: true });
+      navigate(getNextPath() ?? "/hoc", { replace: true });
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Đăng ký thất bại";
       toast({ title: "Lỗi", description: msg, variant: "destructive" });
@@ -249,7 +249,7 @@ const Auth = () => {
             </div>
           </div>
 
-          <Tabs defaultValue="signin">
+          <Tabs defaultValue={new URLSearchParams(window.location.search).get("tab") === "signup" ? "signup" : "signin"}>
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="signin">Đăng nhập</TabsTrigger>
               <TabsTrigger value="signup">Đăng ký</TabsTrigger>

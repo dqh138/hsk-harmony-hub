@@ -47,7 +47,7 @@ const HSKLevelPage = () => {
   }, [query, category, levelNum]);
 
   if (!isValid) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/hoc" replace />;
   }
 
   return (

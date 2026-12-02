@@ -21,15 +21,16 @@ Báo cáo: `docs/research/epic1-dinh-vi.md`
   - [~] Phương pháp "5 con dấu" mỗi từ (认 听 说 拆 记), con dấu đỏ hợp logo. Chốt chi tiết khi làm Epic 3
   - Đối thủ gần nhất: The Mandarin Lab (thành phố 3D, ghép bộ thủ, HSK 3.0), xem báo cáo
 
-## Epic 2. Design system cho web giáo dục  `[ ]`  ← BƯỚC TIẾP THEO
-Đề xuất ban đầu: `docs/design/brand-nanie.md` (phong cách "Sticker pop", token màu từ logo, font, màu ngữ nghĩa)
-- [ ] 2.1 Kiểm kê UI hiện tại: màu, font, spacing, component đang dùng lệch nhau
-- [~] 2.2 Chốt nguyên tắc: font chữ Hán / pinyin / tiếng Việt, cỡ chữ đọc lâu, độ tương phản (đã có đề xuất)
+## Epic 2. Design system cho web giáo dục  `[~]`  ← ĐANG LÀM
+Tài liệu: `docs/design/brand-nanie.md` · Trang mẫu: `/design`
+- [x] 2.1 Kiểm kê UI hiện tại (font chữ Hán cho tiếng Việt, 9 token không dùng, đỏ lỗi trùng đỏ nút, 49 màu thô, 25 chỗ chữ 9–11px…)
+- [x] 2.2 Font: Baloo 2 (tiêu đề), Noto Sans (chữ thường + pinyin), Noto Serif SC (chữ Hán học). Đã kiểm tra glyph; loại Be Vietnam Pro vì thiếu dấu thanh 3
 - [ ] 2.2b Chốt đồ họa bản đồ: 2D sticker (đề xuất) hay pixel
-- [ ] 2.3 Bộ token (màu, typo, spacing, radius, shadow) + dark mode
-- [ ] 2.4 Component học tập dùng chung: thẻ từ, khối hội thoại, thanh tiến độ, huy hiệu cấp HSK, phản hồi đúng/sai
-- [ ] 2.5 Trang mẫu (style guide) để duyệt
-- [ ] 2.6 Áp dụng dần vào các trang hiện có
+- [x] 2.3 Token màu sáng/tối (đạt AA), bóng sticker, bo góc; đặt trong `.theme-nanie`
+- [x] 2.4 Component học: StampRow, WordCard, HanziBlock, FeedbackBanner, HskBadge, DialogueBubble (`src/components/learn/`)
+- [~] 2.5 Trang mẫu `/design` (sáng/tối, đã xem trên máy tính và điện thoại). **Chờ chủ dự án duyệt**
+- [x] 2.5b Trang chủ mới (landing) theo `docs/design/landing/HANDOFF.md`: `/` = landing, trang tính năng cũ chuyển sang `/hoc`; component DS ở `src/components/nanie/`, token giới hạn trong `.nanie-ds`; meta/canonical/sitemap theo naniehsk.com (chưa push)
+- [ ] 2.6 Áp dụng: đưa token lên toàn app, thay font/gradient cũ, chuyển màu thô sang token, bỏ chữ < 12px
 
 ## Epic 3. Ghép từ (word-building) đưa vào app  `[ ]`
 Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại).
