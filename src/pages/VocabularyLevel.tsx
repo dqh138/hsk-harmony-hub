@@ -71,7 +71,7 @@ const VocabularyLevel = () => {
             .
           </p>
         ) : (
-          <div className="rounded-lg border border-border/50">
+          <div className="overflow-hidden rounded-xl border-2 border-border bg-card">
             <Table>
               <TableHeader>
                 <TableRow>

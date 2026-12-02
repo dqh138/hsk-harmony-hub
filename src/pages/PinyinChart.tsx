@@ -152,8 +152,8 @@ const PinyinChart = () => {
             Không tìm thấy âm tiết nào phù hợp.
           </p>
         ) : (
-          <div className="w-full rounded-lg border border-border/60">
-            <table className="w-full table-fixed border-collapse text-[11px] leading-none">
+          <div className="w-full overflow-hidden rounded-xl border-2 border-border bg-card">
+            <table className="w-full table-fixed border-collapse text-xs leading-none">
               <thead>
                 <tr className="bg-muted/40">
                   <th className="w-[5.5rem] border-b border-r border-border/60 bg-muted/60 px-1 py-1 text-left font-serif text-[10px]">

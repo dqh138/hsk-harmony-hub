@@ -21,7 +21,7 @@ export const ChineseDecorBackdrop = () => {
         alt=""
         width={2048}
         height={1143}
-        className="absolute bottom-0 left-1/2 w-[max(100vw,1100px)] max-w-none -translate-x-1/2 select-none opacity-90 dark:opacity-[0.07]"
+        className="absolute bottom-0 left-1/2 w-[max(100vw,1100px)] max-w-none -translate-x-1/2 select-none opacity-[0.45] [mask-image:linear-gradient(to_top,black_45%,transparent_95%)] dark:opacity-[0.06]"
       />
     </div>
   );
