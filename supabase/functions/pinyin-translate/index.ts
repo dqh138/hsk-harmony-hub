@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
+        model: "claude-haiku-5-5",
         max_tokens: 256,
         system: "Bạn là chuyên gia tiếng Trung. Chỉ trả về JSON, không giải thích thêm.",
         messages: [

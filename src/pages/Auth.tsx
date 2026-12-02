@@ -208,11 +208,24 @@ const Auth = () => {
   return (
     <div className="min-h-screen relative z-10">
       <Navbar />
-      <div className="container mx-auto flex items-center justify-center px-4 py-12">
-        <Card className="w-full max-w-md p-6">
-          <h1 className="mb-1 font-serif text-2xl font-bold gold-text">欢迎</h1>
-          <p className="mb-6 text-sm text-muted-foreground">
-            Đăng nhập để đồng bộ 生词本 trên mọi thiết bị.
+      <div className="container mx-auto flex items-center justify-center px-4 pb-24 pt-14">
+        <Card className="relative w-full max-w-md border-[3px] border-edge p-6 pt-8 shadow-[0_5px_0_hsl(var(--edge))]">
+          <span className="absolute -top-4 left-6 -rotate-3 rounded-full border-2 border-edge bg-blush px-4 py-0.5 font-display text-sm font-extrabold text-edge">
+            Dành cho người Việt học tiếng Trung
+          </span>
+          <img
+            src="/landing/mascot/nanie-mascot-transparent.webp"
+            alt=""
+            aria-hidden="true"
+            width={638}
+            height={639}
+            className="pointer-events-none absolute -right-6 -top-14 hidden h-28 w-28 select-none sm:block"
+          />
+          <h1 className="mb-1 font-display text-3xl font-extrabold leading-tight text-edge">
+            Chào bạn! <span lang="zh-CN" className="font-[ZCOOL_KuaiLe] font-normal text-primary">欢迎</span>
+          </h1>
+          <p className="mb-6 text-[15px] text-muted-foreground">
+            Đăng nhập để lưu từ đã học và con dấu của bạn trên mọi thiết bị.
           </p>
 
           <label className="mb-3 flex cursor-pointer select-none items-center gap-2 text-sm text-foreground">

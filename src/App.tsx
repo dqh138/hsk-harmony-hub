@@ -103,8 +103,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <ChineseDecorBackdrop />
       <BrowserRouter>
+        <ChineseDecorBackdrop />
         <AuthProvider>
           <PreviewTokenBridge />
           <CanonicalLink />

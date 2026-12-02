@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ["Cormorant Garamond", "Noto Serif SC", "serif"],
-        sans: ["Noto Sans SC", "sans-serif"],
-        hanzi: ["Noto Serif SC", "serif"],
+        serif: ["Baloo 2", "Noto Sans SC", "sans-serif"], // headings (class name kept from the old theme)
+        sans: ["Noto Sans", "Noto Sans SC", "sans-serif"],
+        hanzi: ["LXGW WenKai", "Noto Serif SC", "serif"],
         display: ["Baloo 2", "Noto Sans SC", "sans-serif"],
         body: ["Noto Sans", "Noto Sans SC", "sans-serif"],
       },

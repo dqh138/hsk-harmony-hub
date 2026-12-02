@@ -91,7 +91,7 @@ const Landing = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  // Đoạn lia máy chỉ chạy lần đầu mỗi phiên.
+  // Hiệu ứng vào khung (menu → khung giới thiệu → Nanie → bóng chat) chỉ chạy lần đầu mỗi phiên.
   const [intro] = useState(() => {
     try {
       return sessionStorage.getItem(INTRO_KEY) !== "1";

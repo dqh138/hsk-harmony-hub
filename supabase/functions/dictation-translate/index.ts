@@ -1,4 +1,4 @@
-// Edge function: dịch 1 câu tiếng Trung sang tiếng Việt bằng Lovable AI Gateway (Gemini).
+// Edge function: dịch 1 câu tiếng Trung sang tiếng Việt bằng Claude Haiku (Anthropic API).
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -24,28 +24,28 @@ Deno.serve(async (req) => {
       });
     }
 
-    const apiKey = Deno.env.get("LOVABLE_API_KEY");
-    if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
+    const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
+    if (!apiKey) throw new Error("ANTHROPIC_API_KEY not configured");
 
-    const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: {
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+      },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
-        messages: [
-          {
-            role: "system",
-            content:
-              "Bạn là dịch giả Trung-Việt. Chỉ trả về câu dịch tiếng Việt tự nhiên, ngắn gọn, không thêm giải thích, không kèm pinyin.",
-          },
-          { role: "user", content: text },
-        ],
+        model: "claude-haiku-5-5",
+        max_tokens: 400,
+        system:
+          "Bạn là dịch giả Trung-Việt. Chỉ trả về câu dịch tiếng Việt tự nhiên, ngắn gọn, không thêm giải thích, không kèm pinyin.",
+        messages: [{ role: "user", content: text }],
       }),
     });
 
     if (!resp.ok) {
       const t = await resp.text();
-      console.error("Gateway error", resp.status, t);
+      console.error("Anthropic API error", resp.status, t);
       return new Response(JSON.stringify({ error: "AI error" }), {
         status: 502,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -53,7 +53,11 @@ Deno.serve(async (req) => {
     }
 
     const data = await resp.json();
-    const translation = data.choices?.[0]?.message?.content?.trim() ?? "";
+    const translation = (data.content ?? [])
+      .filter((b: { type: string }) => b.type === "text")
+      .map((b: { text: string }) => b.text)
+      .join("")
+      .trim();
     return new Response(JSON.stringify({ translation }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

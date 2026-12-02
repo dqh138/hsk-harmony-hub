@@ -1,5 +1,6 @@
 # Roadmap NanieHSK (bản làm việc)
 
+Bảng theo dõi trực quan: artifact "NanieHSK Roadmap" (đồng bộ với file này).
 Cách dùng: làm lần lượt từng epic. Khi chủ dự án báo "xong", đánh dấu và chuyển epic kế.
 Trạng thái: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong
 
@@ -10,7 +11,7 @@ Báo cáo: `docs/research/epic1-dinh-vi.md`
 - [x] 1.3 Nghiên cứu đối thủ: tính năng nào đã có trên thị trường, tính năng nào hiếm
 - [x] 1.4 Người dùng mục tiêu: người Việt 18–30 ôn HSK 3–6, ngợp vì khối lượng từ
 - [x] 1.5 Định vị: "nắm chắc từ vựng HSK" (拿捏). Mọi tính năng là một cách nắm từ
-- [x] 1.6 Tên: **NanieHSK** (拿捏). Logo + màu chủ đạo đỏ/nâu mực/kem/vàng đã chốt; đã thay logo, favicon, tên trong app (chưa push)
+- [x] 1.6 Tên: **NanieHSK** (拿捏). Logo + màu chủ đạo đỏ/nâu mực/kem/vàng đã chốt; đã thay logo, favicon, tên trong app
 - [ ] 1.6b Kiểm tra trùng tên trên App Store/CH Play, tên miền, nhãn hiệu
 - [~] 1.7 Chốt định hướng: giữ / gộp / bỏ tính năng nào, thứ tự ưu tiên
   - [x] Gộp Từ vựng + Sổ tay từ + Flashcard vào một chỗ ("Từ của tôi" có ôn tập)
@@ -29,13 +30,18 @@ Tài liệu: `docs/design/brand-nanie.md` · Trang mẫu: `/design`
 - [x] 2.3 Token màu sáng/tối (đạt AA), bóng sticker, bo góc; đặt trong `.theme-nanie`
 - [x] 2.4 Component học: StampRow, WordCard, HanziBlock, FeedbackBanner, HskBadge, DialogueBubble (`src/components/learn/`)
 - [~] 2.5 Trang mẫu `/design` (sáng/tối, đã xem trên máy tính và điện thoại). **Chờ chủ dự án duyệt**
-- [x] 2.5b Trang chủ mới (landing) theo `docs/design/landing/HANDOFF.md`: `/` = landing, trang tính năng cũ chuyển sang `/hoc`; component DS ở `src/components/nanie/`, token giới hạn trong `.nanie-ds`; meta/canonical/sitemap theo naniehsk.com (chưa push)
-- [ ] 2.6 Áp dụng: đưa token lên toàn app, thay font/gradient cũ, chuyển màu thô sang token, bỏ chữ < 12px
+- [x] 2.5b Trang chủ mới (landing) theo `docs/design/landing/HANDOFF.md`: `/` = landing, trang tính năng cũ chuyển sang `/hoc`; component DS ở `src/components/nanie/`, token giới hạn trong `.nanie-ds`; meta/canonical/sitemap theo naniehsk.com (đã push 7fba5e5)
+- [~] 2.6 Áp dụng: đưa token lên toàn app, thay font/gradient cũ, chuyển màu thô sang token, bỏ chữ < 12px
+  - [x] Token NanieHSK lên `:root`/`.dark`, font Baloo 2 + Noto Sans + LXGW WenKai, bỏ Cormorant và chữ gradient
+  - [x] Nút, thẻ, ô nhập, tab dùng chung kiểu sticker (bo 12px, gờ nổi); nền mực tàu cũ thay bằng nền nét mảnh làng/thành phố
+  - [x] Trang Auth làm lại (thẻ viền cherry, Nanie, nền thành phố); nền nét mảnh thành phố mới `public/landing/backgrounds/city-lineart.*`
+  - [ ] Chuyển 49 màu Tailwind thô (Dictation, ConversationPractice…) sang success/error
+  - [ ] Bỏ 25 chỗ chữ 9–11px; soát lại từng trang (/hoc, từ vựng, hội thoại, thi thử, tin tức)
 
 ## Epic 3. Ghép từ (word-building) đưa vào app  `[ ]`
 Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại).
 - [ ] 3.1 Chốt trải nghiệm: tra cứu (khám phá) hay luyện tập (trò chơi ghép), hay cả hai
-- [ ] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh
+- [ ] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
 - [ ] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
 - [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
 - [ ] 3.5 Chế độ luyện tập (nếu chọn)
@@ -54,3 +60,17 @@ Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần
 - [ ] 5.2 Chống Supabase free bị tạm dừng (ping định kỳ hoặc nâng gói)
 - [ ] 5.3 Tách bundle (dữ liệu dictation ~2MB đang nằm trong bundle chính)
 - [ ] 5.4 README thật cho dự án
+- [~] 5.6 Gắn tên miền naniehsk.com: DNS ở Spaceship (A @ 216.198.79.1, CNAME www), Vercel đặt naniehsk.com là chính, thêm vào Redirect URLs của Supabase
+- [x] 5.5 Bỏ AI của Lovable: dictation-translate chuyển từ cổng Lovable (Gemini) sang Anthropic Claude Haiku; pinyin-translate lên claude-haiku-5-5. Cần đặt secret ANTHROPIC_API_KEY trên Supabase và deploy lại 2 function
+
+## Epic 6. Chuyển hạ tầng sang Cloudflare (Workers + D1 + Better Auth)  `[ ]`
+Mục tiêu: gom web, API, dữ liệu về Cloudflare, được dùng thương mại, chi phí 0–5 USD/tháng (thay cho Supabase Pro 25 USD + Vercel Pro 20 USD).
+Làm theo giai đoạn, Supabase chạy song song đến khi chuyển xong. Nên làm trước khi có nhiều người dùng. Tra từ ghép (Epic 3) không phụ thuộc epic này.
+- [ ] 6.1 Hạ tầng: project Workers (Hono) phát web tĩnh + API; wrangler, môi trường dev/prod; tên miền naniehsk.com trỏ sang Workers (½ ngày)
+- [ ] 6.2 Schema D1: chuyển 6 migration Postgres sang SQLite (uuid → text, timestamptz → text/integer, jsonb → text) cho 5 bảng saved_words, highlights, flashcard_progress, flashcard_reviews, exam_results
+- [ ] 6.3 API: chuyển 7 edge function (article-content, chinese-news, fetch-article, dictation-translate, pinyin-translate, soniox-token, youtube-captions) sang route Workers; secret ANTHROPIC/SONIOX/JINA (½–1 ngày). Rủi ro: YouTube có thể chặn IP Cloudflare
+- [ ] 6.4 Đăng nhập Better Auth: email/mật khẩu, Google, email xác nhận + quên mật khẩu (Resend hoặc tương đương); viết lại Auth.tsx, AuthContext (1 ngày). Gói Workers 5 USD để băm mật khẩu không vượt giới hạn CPU
+- [ ] 6.5 Lớp dữ liệu: 22 policy RLS → kiểm tra quyền phía server; viết lại savedWords.ts, examResults.ts, Flashcards, highlights (SelectionPopover, ConversationPractice) gọi API mới (1–1½ ngày)
+- [ ] 6.6 Chuyển người dùng: xuất bảng + auth.users từ Supabase, nhập D1; giữ hash bcrypt (verify tùy biến), tài khoản Google nối lại theo email; kiểm thử rồi chuyển hẳn (½ ngày + test)
+- [ ] 6.7 MCP: quyết định tạm bỏ hay dựng lại (OAuth qua Better Auth + MCP server trên Workers); gỡ @lovable.dev/mcp-js, @lovable.dev/cloud-auth-js
+- [ ] 6.8 Dọn dẹp: gỡ client Supabase, vercel.json, Lovable preview bridge; tắt project Supabase sau khi sao lưu

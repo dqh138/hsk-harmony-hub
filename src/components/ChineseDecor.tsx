@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import mountainPavilion from "@/assets/decor-mountain-pavilion.png";
 import clouds from "@/assets/decor-clouds.png";
 import bamboo from "@/assets/decor-bamboo.png";
@@ -6,44 +7,21 @@ import house from "@/assets/decor-house.png";
 import { cn } from "@/lib/utils";
 
 /**
- * Fixed, page-wide subtle illustration backdrop.
- * Inspired by the Chinese Color Atlas sample: airy cream canvas with
- * auspicious cloud swirls (祥云) framing the top corners and a delicate
- * ink-wash mountain + pavilion nestled in the bottom-left.
+ * Fixed, page-wide backdrop: the pale line-art village (or city) along the bottom of the screen,
+ * the same artwork the landing page uses. Hidden on the landing page, which has its own scenes.
  */
 export const ChineseDecorBackdrop = () => {
+  const { pathname } = useLocation();
+  if (pathname === "/") return null;
+  const art = pathname.startsWith("/auth") ? "city" : "village";
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-    >
-      {/* Top-left auspicious clouds */}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <img
-        src={clouds}
+        src={`/landing/backgrounds/${art}-lineart.webp`}
         alt=""
-        loading="lazy"
-        width={1024}
-        height={512}
-        className="absolute -left-24 -top-16 w-[60vw] max-w-[720px] opacity-[0.35] dark:opacity-[0.18] select-none"
-      />
-      {/* Top-right mirrored clouds, smaller and fainter */}
-      <img
-        src={clouds}
-        alt=""
-        loading="lazy"
-        width={1024}
-        height={512}
-        className="absolute -right-32 -top-24 w-[45vw] max-w-[560px] -scale-x-100 opacity-[0.22] dark:opacity-[0.12] select-none"
-      />
-
-      {/* Bottom-left ink-wash mountain with pavilion */}
-      <img
-        src={mountainPavilion}
-        alt=""
-        loading="lazy"
-        width={1280}
-        height={1024}
-        className="absolute -bottom-8 -left-8 w-[55vw] max-w-[820px] opacity-[0.38] dark:opacity-[0.22] select-none"
+        width={2048}
+        height={1143}
+        className="absolute bottom-0 left-1/2 w-[max(100vw,1100px)] max-w-none -translate-x-1/2 select-none opacity-90 dark:opacity-[0.07]"
       />
     </div>
   );
