@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  */
 export const ChineseDecorBackdrop = () => {
   const { pathname } = useLocation();
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname.startsWith("/demo/")) return null;
   const art = pathname.startsWith("/auth") ? "city" : "village";
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">

@@ -1,0 +1,149 @@
+/* Bản thử mở đầu kiểu Karl trên nền đỏ kiểu Hatch (/demo/karl). */
+.kr-page {
+  --red: #D31E2A;
+  --deep: #B00E2F;
+  --paper: #FFF4E6;
+  --ink: #3A1215;
+  --yellow: #FDDA4C;
+  --p: 0;
+  --a: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans", "Noto Sans SC", sans-serif;
+}
+.kr-page h1, .kr-page h2, .kr-page h3, .kr-footer {
+  font-family: "Fraunces", "Baloo 2", Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.02em;
+}
+
+/* Thanh menu viên thuốc */
+.kr-nav {
+  position: absolute; z-index: 20; top: 16px; left: 16px; right: 16px; margin: 0 auto; max-width: 1180px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 8px 4px 18px;
+}
+.kr-nav img { height: 52px; width: auto; display: block; }
+.kr-links { display: flex; gap: 22px; font-weight: 700; font-size: 15px; }
+.kr-links a { color: var(--ink); text-decoration: none; }
+.kr-links a:hover { color: var(--red); }
+.kr-btn { display: inline-block; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.kr-btn-red { background: var(--red); color: #fff; }
+.kr-btn-red:hover { background: var(--deep); }
+.kr-btn-line { border: 2px solid var(--ink); color: var(--ink); }
+.kr-btn:focus-visible, .kr-links a:focus-visible, .kr-card:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+/* Cảnh mở đầu: dài 260vh, phần nhìn thấy dính lại 100svh trong lúc cuộn */
+.kr-scene { position: relative; height: 260vh; background: var(--red); }
+.kr-sticky {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: var(--red) url(/landing/backgrounds/village-lineart-red.webp) center bottom / 100% auto no-repeat;
+}
+.kr-sticky::after {
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -14vh; height: 30vh;
+  background: var(--paper); border-radius: 50% 50% 0 0 / 60% 60% 0 0; z-index: 1;
+}
+.kr-side { position: absolute; bottom: 0; width: 48vw; height: 92svh; z-index: 2; transition: transform .1s linear; }
+.kr-left { left: 0; transform: translateX(calc(var(--p) * -46%)); }
+.kr-right { right: 0; transform: translateX(calc(var(--p) * 46%)); }
+/* Mỗi bên một ảnh cảnh dọc (làng / phố), bám mép ngoài, chân ảnh chạm đồi kem */
+.kr-island {
+  position: absolute; bottom: 1svh; height: auto; width: auto;
+  max-height: 90svh; max-width: min(40vw, calc(50vw - 290px));
+  user-select: none; pointer-events: none;
+  filter: drop-shadow(0 10px 0 rgb(122 14 5 / 0.28));
+}
+.kr-left .kr-island { left: 1.5vw; }
+.kr-right .kr-island { right: 1.5vw; }
+.kr-bob-0 { animation: kr-bob 5s ease-in-out infinite; }
+.kr-bob-1 { animation: kr-bob 6s ease-in-out -2s infinite; }
+.kr-bob-2 { animation: kr-bob 5.5s ease-in-out -4s infinite; }
+@keyframes kr-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* Tiêu đề ở giữa, mờ dần khi cuộn */
+.kr-title {
+  position: absolute; z-index: 3; left: 50%; top: 18svh; width: min(560px, 90vw);
+  transform: translate(-50%, calc(var(--p) * -90px));
+  opacity: calc(1 - var(--p) * 2.6);
+  text-align: center; color: var(--paper);
+}
+.kr-tag {
+  display: inline-block; transform: rotate(-3deg); background: var(--yellow); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 14px; font-weight: 800; font-size: 14px;
+}
+.kr-title h1 { margin: 14px 0 0; font-size: clamp(52px, 7.4vw, 104px); line-height: 0.9; font-weight: 900; }
+.kr-zh { margin: 10px 0 0; font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: clamp(24px, 2.6vw, 34px); color: var(--yellow); }
+.kr-lead { margin: 12px 0 0; font-size: 17px; color: #FFE9E3; }
+.kr-hint { margin: 26px 0 0; font-size: 14px; font-weight: 700; color: #FFD3CC; animation: kr-bob 2.4s ease-in-out infinite; }
+
+/* Nanie và bài học đầu tiên: hiện lên khi cuộn */
+.kr-nanie {
+  position: absolute; z-index: 4; left: 50%; bottom: 13svh; width: min(900px, 94vw);
+  display: flex; align-items: flex-end; justify-content: center; gap: 18px;
+  transform: translate(-50%, calc((1 - var(--a)) * 140px)) scale(calc(0.86 + var(--a) * 0.14));
+  opacity: var(--a);
+  pointer-events: none;
+}
+.kr-scene.kr-ready .kr-nanie { pointer-events: auto; }
+.kr-mascot {
+  height: min(56svh, 440px); width: auto; flex-shrink: 0;
+  filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
+          drop-shadow(0 8px 0 rgb(122 14 5 / 0.3));
+}
+.kr-lesson {
+  position: relative; margin-bottom: 9svh; background: var(--paper); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 22px; padding: 22px 26px 24px; max-width: 460px;
+}
+.kr-lesson::before {
+  content: ""; position: absolute; left: -11px; bottom: 34px; width: 20px; height: 20px;
+  background: var(--paper); border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg);
+}
+.kr-lesson-eyebrow { font-size: 13px; font-weight: 800; color: var(--red); }
+.kr-lesson-zh { margin: 4px 0 0; font-family: "LXGW WenKai", "Noto Serif SC", serif; font-size: 64px; line-height: 1.1; }
+.kr-lesson-py { margin: 0; font-size: 16px; font-weight: 600; color: #7A5A55; }
+.kr-lesson-vi { margin: 0; font-size: 18px; font-weight: 800; color: var(--red); }
+.kr-lesson-note { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #7A5A55; }
+.kr-lesson-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Các khung tính năng */
+.kr-features { background: var(--paper); padding: 72px 0 80px; }
+.kr-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.kr-features h2 { margin: 0; font-size: clamp(36px, 4vw, 48px); font-weight: 900; color: var(--deep); }
+.kr-sub { margin: 10px 0 0; font-size: 17px; color: #7A5A55; }
+.kr-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.kr-card {
+  display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px;
+  padding: 20px; color: var(--ink); text-decoration: none; transition: transform .15s ease;
+}
+.kr-card:hover { transform: translateY(-3px) rotate(-0.6deg); }
+.kr-card-icon { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: var(--red); color: var(--paper); }
+.kr-card h3 { margin: 4px 0 0; font-size: 22px; font-weight: 800; }
+.kr-card p { margin: 0; flex: 1; font-size: 15px; line-height: 1.55; color: #7A5A55; }
+.kr-card-go { font-weight: 800; color: var(--red); font-size: 15px; }
+.kr-footer { background: var(--deep); color: var(--paper); text-align: center; padding: 26px 16px; font-size: 18px; font-weight: 800; }
+
+/* Giảm chuyển động: không mở màn, hiện tiêu đề và bài học cùng lúc */
+.kr-scene.kr-static { height: auto; }
+.kr-scene.kr-static .kr-sticky { position: relative; height: auto; min-height: 100svh; padding-bottom: 40px; }
+.kr-scene.kr-static .kr-title { position: relative; left: auto; top: auto; transform: none; opacity: 1; margin: 120px auto 0; }
+.kr-scene.kr-static .kr-nanie { position: relative; left: auto; bottom: auto; transform: none; opacity: 1; pointer-events: auto; margin: 24px auto 0; }
+.kr-scene.kr-static .kr-side { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .kr-page * { animation: none !important; } }
+
+/* Màn nhỏ */
+@media (max-width: 1100px) { .kr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .kr-links { display: none; }
+  .kr-nav img { height: 42px; }
+  .kr-side { width: 50vw; height: 50svh; }
+  .kr-island { max-width: 48vw; max-height: 46svh; bottom: 2svh; }
+  .kr-left .kr-island { left: 0; }
+  .kr-right .kr-island { right: 0; }
+  .kr-title { top: 13svh; }
+  .kr-nanie { flex-direction: column; align-items: center; gap: 0; bottom: 4svh; }
+  .kr-mascot { height: 24svh; }
+  .kr-lesson { margin-bottom: 0; padding: 14px 16px 16px; }
+  .kr-lesson::before { left: 50%; top: -11px; bottom: auto; transform: translateX(-50%) rotate(135deg); }
+  .kr-lesson-zh { font-size: 40px; }
+}
+@media (max-width: 520px) { .kr-grid { grid-template-columns: minmax(0, 1fr); } }

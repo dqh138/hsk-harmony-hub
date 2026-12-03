@@ -26,6 +26,7 @@ import OAuthConsent from "./pages/OAuthConsent";
 import PinyinChart from "./pages/PinyinChart";
 import StyleGuide from "./pages/StyleGuide";
 import Landing from "./pages/Landing";
+import DemoKarl from "./pages/DemoKarl";
 
 
 
@@ -113,6 +114,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/demo/hatch" element={<Landing variant="hatch" />} />
+            <Route path="/demo/karl" element={<DemoKarl />} />
             <Route path="/hoc" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/grammar" element={<Grammar />} />

@@ -118,3 +118,16 @@
   .nl-hatch .nl-featsec::after { display: none; }
   .nl-hatch .nl-lineart { background-size: 200% auto !important; }
 }
+
+/* Nanie trên nền đỏ: thêm viền trắng dày như sticker dán, để nhân vật tách khỏi nền */
+.nl-hatch .nl-mascot img,
+.nl-hatch .nl-foryou::after,
+.nl-hatch .nl-featsec::after {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+          drop-shadow(0 6px 0 rgb(122 14 5 / 0.25));
+}
+
+/* chừa chỗ cho Nanie cầm đèn lồng, không đè lên chữ */
+@media (min-width: 761px) {
+  .nl-hatch .nl-foryou > div { padding-right: 220px !important; }
+}
