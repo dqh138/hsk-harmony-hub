@@ -68,27 +68,37 @@
 .kr-bob-2 { animation: kr-bob 5.5s ease-in-out -4s infinite; }
 @keyframes kr-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
-/* Nước chuyển động nhẹ: gợn tròn trên ao, ánh lấp lánh trên sông, đài phun nước */
-.kr-ripple, .kr-glint, .kr-fountain { position: absolute; pointer-events: none; }
+/* Nước chuyển động nhẹ: gợn tròn trên ao, sóng trôi trên sông, đài phun nước */
+.kr-ripple, .kr-fountain { position: absolute; pointer-events: none; }
 .kr-ripple {
-  width: 9%; aspect-ratio: 2.4; translate: -50% -50%;
-  border: 2px solid rgb(255 255 255 / 0.85); border-radius: 50%;
-  animation: kr-ripple 3.2s ease-out infinite;
+  width: 4.5%; aspect-ratio: 2.4; translate: -50% -50%;
+  border: 1.5px solid rgb(255 255 255 / 0.8); border-radius: 50%;
+  animation: kr-ripple 4s ease-out infinite;
 }
 @keyframes kr-ripple {
   0% { scale: 0.25; opacity: 0; }
   15% { opacity: 0.9; }
-  100% { scale: 1.25; opacity: 0; }
+  100% { scale: 1; opacity: 0; }
 }
-.kr-glint {
-  width: 5%; height: 0.5%; min-height: 3px; translate: -50% -50%;
-  background: #fff; border-radius: 99px;
-  animation: kr-glint 2.6s ease-in-out infinite;
+/* Dòng sông chảy: chính các nét trắng vẽ sẵn trên sông trôi nhẹ theo dòng rồi mờ đi;
+   lớp thứ hai chạy lệch nửa nhịp nên dòng chảy không bị ngắt. Cắt theo hình lòng sông. */
+.kr-marks {
+  position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat;
+  mask: var(--m) center / 100% 100% no-repeat;
 }
-@keyframes kr-glint {
-  0%, 100% { opacity: 0; transform: translateX(-30%) scaleX(0.4); }
-  45% { opacity: 0.9; transform: translateX(0) scaleX(1); }
-  70% { opacity: 0; transform: translateX(30%) scaleX(0.6); }
+.kr-marks i {
+  position: absolute; inset: 0;
+  background: var(--s) center / 100% 100% no-repeat;
+  animation: kr-drift 4s linear infinite;
+}
+.kr-marks-late i { animation-delay: -2s; }
+.kr-marks-lang { --s: url(/landing/scene/lang-song.png); --m: url(/landing/scene/lang-nuoc.png); --dx: -4.5%; --dy: 4%; }
+.kr-marks-pho { --s: url(/landing/scene/pho-song.png); --m: url(/landing/scene/pho-nuoc.png); --dx: 6%; --dy: 2.4%; }
+@keyframes kr-drift {
+  0% { transform: translate(calc(var(--dx) * -1), calc(var(--dy) * -1)); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
 }
 .kr-fountain { width: 0; height: 0; }
 .kr-fountain i {
