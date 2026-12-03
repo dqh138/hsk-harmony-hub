@@ -89,8 +89,15 @@ for c in chars:
     cands = cands[:MAX_WORDS]
     total = sum(10 ** x[0] for x in cands) or 1
     ce = cedict.get(c, {})
+    # Âm đọc của chữ: âm hay gặp nhất của chữ đó trong các từ ghép (CC-CEDICT có thể để âm hiếm lên đầu, vd 打 dá).
+    votes = {}
+    for z, w, e in cands:
+        sy = e['py'].split()
+        if len(sy) == len(w):
+            r = sy[w.index(c)]
+            if r.islower(): votes[r] = votes.get(r, 0) + 10 ** z
     out[c] = {
-        'char': c, 'py': ce.get('py', ''), 'hv': hv.get(c, []), 'en': ce.get('en', [])[:6],
+        'char': c, 'py': max(votes, key=votes.get) if votes else ce.get('py', ''), 'hv': hv.get(c, []), 'en': ce.get('en', [])[:6],
         'hsk': char_lv.get(c), 'zipf': round(zipf.get(c, 0), 2),
         'words': [{'w': w, 'py': e['py'], 'en': e['en'][:4], 'hv': ' '.join((hv.get(ch) or ['?'])[0] for ch in w),
                    'zipf': round(z, 2), 'pct': round(100 * 10 ** z / total, 1), 'hsk': hsk.get(w)} for z, w, e in cands],

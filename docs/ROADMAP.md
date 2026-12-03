@@ -45,7 +45,8 @@ Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần
 - [~] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
   - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,3 MB; tạm bỏ âm Hán Việt)
   - [ ] Chạy HSK 3–6 (cần bổ sung danh sách từ HSK 5–6 đang trống)
-- [ ] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
+- [~] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
+  - [x] Trang `/ghep-tu`: chọn/gõ chữ, Sankey chữ → nhóm nghĩa → từ (chữ Hán + pinyin + %), bảng từ, bấm để nghe; có trong menu Công cụ học, /hoc và sitemap
 - [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
 - [-] 3.5 Chế độ luyện tập: bỏ (3.1 chọn chỉ tra cứu)
 - [ ] 3.6 Cụm kết hợp song ngữ (搭配: 受到约束, 遵守规则, 提高水平): pipeline offline phân tích cú pháp + chấm điểm + dịch Haiku + Hán Việt, hiển thị mục "Hay đi với" trên thẻ từ. Chỉ dữ liệu, không chấm người dùng
