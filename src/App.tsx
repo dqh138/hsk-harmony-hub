@@ -24,7 +24,6 @@ import Dictation from "./pages/Dictation";
 import ExploreChina from "./pages/ExploreChina";
 import OAuthConsent from "./pages/OAuthConsent";
 import PinyinChart from "./pages/PinyinChart";
-import StyleGuide from "./pages/StyleGuide";
 import Landing from "./pages/Landing";
 import DemoKarl from "./pages/DemoKarl";
 
@@ -135,7 +134,6 @@ const App = () => (
             <Route path="/dictation" element={<Dictation />} />
             <Route path="/explore-china" element={<ExploreChina />} />
             <Route path="/pinyin" element={<PinyinChart />} />
-            <Route path="/design" element={<StyleGuide />} />
 
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 

@@ -22,14 +22,15 @@ Báo cáo: `docs/research/epic1-dinh-vi.md`
   - [~] Phương pháp "5 con dấu" mỗi từ (认 听 说 拆 记), con dấu đỏ hợp logo. Chốt chi tiết khi làm Epic 3
   - Đối thủ gần nhất: The Mandarin Lab (thành phố 3D, ghép bộ thủ, HSK 3.0), xem báo cáo
 
-## Epic 2. Design system cho web giáo dục  `[~]`  ← ĐANG LÀM
-Tài liệu: `docs/design/brand-nanie.md` · Trang mẫu: `/design`
+## Epic 2. Design system cho web giáo dục  `[~]`
+Tài liệu: `docs/design/brand-nanie.md` · Chuẩn thiết kế: artifact "NanieHSK Design System"
 - [x] 2.1 Kiểm kê UI hiện tại (font chữ Hán cho tiếng Việt, 9 token không dùng, đỏ lỗi trùng đỏ nút, 49 màu thô, 25 chỗ chữ 9–11px…)
 - [x] 2.2 Font: Baloo 2 (tiêu đề), Noto Sans (chữ thường + pinyin), Noto Serif SC (chữ Hán học). Đã kiểm tra glyph; loại Be Vietnam Pro vì thiếu dấu thanh 3
 - [ ] 2.2b Chốt đồ họa bản đồ: 2D sticker (đề xuất) hay pixel
 - [x] 2.3 Token màu sáng/tối (đạt AA), bóng sticker, bo góc; đặt trong `.theme-nanie`
 - [x] 2.4 Component học: StampRow, WordCard, HanziBlock, FeedbackBanner, HskBadge, DialogueBubble (`src/components/learn/`)
-- [~] 2.5 Trang mẫu `/design` (sáng/tối, đã xem trên máy tính và điện thoại). **Chờ chủ dự án duyệt**
+- [x] 2.5 Trang mẫu `/design`: bỏ, vì đã lệch kiểu mới; artifact "NanieHSK Design System" là chuẩn duy nhất
+- [x] 2.5c Trang chủ bản Karl (làng quê + thành phố mở màn, Nanie giới thiệu bài đầu) thay landing cũ trên `/`; landing cũ ở `/demo/cu`. Design system dạng artifact "NanieHSK Design System" (màu, chữ, component, câu chữ trang chủ để sửa)
 - [x] 2.5b Trang chủ mới (landing) theo `docs/design/landing/HANDOFF.md`: `/` = landing, trang tính năng cũ chuyển sang `/hoc`; component DS ở `src/components/nanie/`, token giới hạn trong `.nanie-ds`; meta/canonical/sitemap theo naniehsk.com (đã push 7fba5e5)
 - [~] 2.6 Áp dụng: đưa token lên toàn app, thay font/gradient cũ, chuyển màu thô sang token, bỏ chữ < 12px
   - [x] Token NanieHSK lên `:root`/`.dark`, font Baloo 2 + Noto Sans + LXGW WenKai, bỏ Cormorant và chữ gradient
@@ -38,13 +39,15 @@ Tài liệu: `docs/design/brand-nanie.md` · Trang mẫu: `/design`
   - [ ] Chuyển 49 màu Tailwind thô (Dictation, ConversationPractice…) sang success/error
   - [ ] Bỏ 25 chỗ chữ 9–11px; soát lại từng trang (/hoc, từ vựng, hội thoại, thi thử, tin tức)
 
-## Epic 3. Ghép từ (word-building) đưa vào app  `[ ]`
-Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại).
-- [ ] 3.1 Chốt trải nghiệm: tra cứu (khám phá) hay luyện tập (trò chơi ghép), hay cả hai
-- [ ] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
+## Epic 3. Ghép từ (word-building) đưa vào app  `[~]`  ← ĐANG LÀM
+Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại). Đã đổi sang phong cách NanieHSK, nhãn từ ghép = chữ Hán + pinyin + %.
+- [x] 3.1 Chốt trải nghiệm: **chỉ tra cứu (khám phá)**, không làm trò chơi ghép
+- [~] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
+  - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,3 MB; tạm bỏ âm Hán Việt)
+  - [ ] Chạy HSK 3–6 (cần bổ sung danh sách từ HSK 5–6 đang trống)
 - [ ] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
 - [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
-- [ ] 3.5 Chế độ luyện tập (nếu chọn)
+- [-] 3.5 Chế độ luyện tập: bỏ (3.1 chọn chỉ tra cứu)
 - [ ] 3.6 Cụm kết hợp song ngữ (搭配: 受到约束, 遵守规则, 提高水平): pipeline offline phân tích cú pháp + chấm điểm + dịch Haiku + Hán Việt, hiển thị mục "Hay đi với" trên thẻ từ. Chỉ dữ liệu, không chấm người dùng
 
 ## Epic 4. Du lịch nhập vai trên bản đồ  `[ ]`
@@ -56,12 +59,12 @@ Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần
 - [ ] 4.6 Mở rộng nội dung cho các thành phố khác
 
 ## Epic 5. Hạ tầng & nợ kỹ thuật  `[ ]`
-- [ ] 5.1 Deploy các edge function còn thiếu (dictation-translate, youtube-captions, mcp)
+- [x] 5.1 Deploy các edge function còn thiếu: dictation-translate, youtube-captions đã lên Supabase hskhub (dumybqgvyiovvqqnyepa), đã gọi thử. mcp bỏ qua (không trang nào dùng)
 - [ ] 5.2 Chống Supabase free bị tạm dừng (ping định kỳ hoặc nâng gói)
 - [ ] 5.3 Tách bundle (dữ liệu dictation ~2MB đang nằm trong bundle chính)
 - [ ] 5.4 README thật cho dự án
-- [~] 5.6 Gắn tên miền naniehsk.com: DNS ở Spaceship (A @ 216.198.79.1, CNAME www), Vercel đặt naniehsk.com là chính, thêm vào Redirect URLs của Supabase
-- [x] 5.5 Bỏ AI của Lovable: dictation-translate chuyển từ cổng Lovable (Gemini) sang Anthropic Claude Haiku; pinyin-translate lên claude-haiku-5-5. Cần đặt secret ANTHROPIC_API_KEY trên Supabase và deploy lại 2 function
+- [x] 5.6 Gắn tên miền naniehsk.com: DNS ở Spaceship (A @ 216.198.79.1, CNAME www), Vercel đặt naniehsk.com là chính, thêm vào Redirect URLs của Supabase
+- [x] 5.5 Bỏ AI của Lovable: dictation-translate chuyển từ cổng Lovable (Gemini) sang Anthropic Claude Haiku; pinyin-translate lên claude-haiku-5-5. Secret ANTHROPIC_API_KEY đã có trên Supabase hskhub, pinyin-translate và dictation-translate đã chạy bằng Claude
 
 ## Epic 6. Chuyển hạ tầng sang Cloudflare (Workers + D1 + Better Auth)  `[ ]`
 Mục tiêu: gom web, API, dữ liệu về Cloudflare, được dùng thương mại, chi phí 0–5 USD/tháng (thay cho Supabase Pro 25 USD + Vercel Pro 20 USD).
