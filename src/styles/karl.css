@@ -80,26 +80,26 @@
   15% { opacity: 0.9; }
   100% { scale: 1; opacity: 0; }
 }
-/* Dòng sông chảy: chính các nét trắng vẽ sẵn trên sông trôi nhẹ theo dòng rồi mờ đi;
-   lớp thứ hai chạy lệch nửa nhịp nên dòng chảy không bị ngắt. Cắt theo hình lòng sông. */
-.kr-marks {
-  position: absolute; inset: 0; pointer-events: none;
+/* Dòng sông chảy: nét trắng gạch ngắn chạy liên tục dọc đường giữa lòng sông
+   (stroke-dashoffset), cắt theo khuôn vùng nước nên không lấn sang cầu, bờ. */
+.kr-river {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   -webkit-mask: var(--m) center / 100% 100% no-repeat;
   mask: var(--m) center / 100% 100% no-repeat;
 }
-.kr-marks i {
-  position: absolute; inset: 0;
-  background: var(--s) center / 100% 100% no-repeat;
-  animation: kr-drift 4s linear infinite;
+.kr-river-lang { --m: url(/landing/scene/lang-nuoc.png); }
+.kr-river-pho { --m: url(/landing/scene/pho-nuoc.png); }
+.kr-river path {
+  fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 30 70 14 86; opacity: 0.7;
+  animation: kr-river 4s linear infinite;
 }
-.kr-marks-late i { animation-delay: -2s; }
-.kr-marks-lang { --s: url(/landing/scene/lang-song.png); --m: url(/landing/scene/lang-nuoc.png); --dx: -4.5%; --dy: 4%; }
-.kr-marks-pho { --s: url(/landing/scene/pho-song.png); --m: url(/landing/scene/pho-nuoc.png); --dx: 6%; --dy: 2.4%; }
-@keyframes kr-drift {
-  0% { transform: translate(calc(var(--dx) * -1), calc(var(--dy) * -1)); opacity: 0; }
-  20%, 80% { opacity: 1; }
-  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+.kr-river .kr-river-b {
+  stroke-width: 3.5; stroke-dasharray: 18 96 10 76; opacity: 0.5;
+  animation: kr-river-b 4.6s linear infinite;
 }
+@keyframes kr-river { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -200; } }
+@keyframes kr-river-b { from { stroke-dashoffset: 90; } to { stroke-dashoffset: -110; } }
 .kr-fountain { width: 0; height: 0; }
 .kr-fountain i {
   position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;

@@ -71,9 +71,11 @@ const DemoKarl = () => {
                 height={1400}
                 draggable={false}
               />
-              {/* Các nét trắng vẽ sẵn trên sông trôi nhẹ theo dòng; hai lớp so le để chảy liên tục */}
-              <span className="kr-marks kr-marks-lang"><i /></span>
-              <span className="kr-marks kr-marks-lang kr-marks-late"><i /></span>
+              {/* Dòng sông chảy: các nét trắng chạy dọc theo lòng sông, cắt theo khuôn nước */}
+              <svg className="kr-river kr-river-lang" viewBox="0 0 899 1400" aria-hidden="true">
+                <path d="M706 840 L706 868 L679 896 L679 924 L710 952 L751 980 L800 1008 L827 1036 L827 1064 L814 1092 L787 1120 L755 1155 L683 1183 L611 1204 L607 1232 L571 1260 L539 1288 L503 1316 L472 1344 L427 1372 L378 1400" />
+                <path className="kr-river-b" d="M683 846 L683 874 L656 902 L656 930 L688 958 L728 986 L778 1014 L805 1042 L805 1070 L791 1098 L764 1126 L733 1161 L661 1189 L589 1210 L584 1238 L548 1266 L517 1294 L481 1322 L450 1350 L405 1378 L355 1406" />
+              </svg>
               <span className="kr-ripple" style={{ left: "33%", top: "67.2%" }} />
               <span className="kr-ripple" style={{ left: "26%", top: "77%", animationDelay: "-2s" }} />
             </div>
@@ -87,8 +89,10 @@ const DemoKarl = () => {
                 height={1400}
                 draggable={false}
               />
-              <span className="kr-marks kr-marks-pho"><i /></span>
-              <span className="kr-marks kr-marks-pho kr-marks-late"><i /></span>
+              <svg className="kr-river kr-river-pho" viewBox="0 0 1039 1400" aria-hidden="true">
+                <path d="M0 1029 L42 1036 L83 1032 L125 1050 L156 1057 L197 1106 L239 1155 L281 1130 L322 1128 L364 1158 L405 1156 L436 1169 L478 1197 L520 1193 L561 1204 L603 1267 L644 1274 L686 1281 L717 1274 L758 1264 L810 1260" />
+                <path className="kr-river-b" d="M0 1054 L42 1061 L83 1057 L125 1075 L156 1082 L197 1131 L239 1180 L281 1155 L322 1154 L364 1183 L405 1182 L436 1194 L478 1222 L520 1218 L561 1229 L603 1292 L644 1299 L686 1306 L717 1299 L758 1289 L810 1285" />
+              </svg>
               {/* Đài phun nước: các giọt nước bắn lên rồi rơi xuống bồn */}
               <span className="kr-fountain" style={{ left: "52%", top: "60.5%" }}>
                 {[-1, -0.5, 0, 0.5, 1].map((d, i) => (
