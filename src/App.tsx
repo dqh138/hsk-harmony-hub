@@ -112,7 +112,8 @@ const App = () => (
           <SavedWordsBootstrap />
           <StudyToolsLayer />
           <Routes>
-            <Route path="/" element={<Landing />} />
+            <Route path="/" element={<DemoKarl />} />
+            <Route path="/demo/cu" element={<Landing />} />
             <Route path="/demo/hatch" element={<Landing variant="hatch" />} />
             <Route path="/demo/karl" element={<DemoKarl />} />
             <Route path="/hoc" element={<Index />} />

@@ -4,7 +4,7 @@ import { FEATURES } from "@/data/features";
 import "@/styles/karl.css";
 
 /*
-  Bản thử mở đầu kiểu "Karl" (cảnh vẽ tay là nhân vật chính) trên nền đỏ kiểu Hatch: /demo/karl.
+  Bản thử mở đầu kiểu "Karl" (cảnh vẽ tay là nhân vật chính) trên nền đỏ kiểu Hatch. Đang là trang chủ (/), vẫn mở được ở /demo/karl; trang chủ cũ ở /demo/cu.
   Màn đầu: làng quê bên trái, thành phố bên phải, tiêu đề ở giữa.
   Cuộn xuống: hai bên dạt ra như mở màn, Nanie bật lên giới thiệu bài học đầu tiên.
 */
