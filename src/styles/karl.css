@@ -143,6 +143,18 @@
   filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)
           drop-shadow(0 8px 0 rgb(122 14 5 / 0.3));
 }
+/* Nanie sống động khi đã hiện ra: nhún nhẹ và lắc lư như đang vẫy chào, lặp lại */
+.kr-scene.kr-ready .kr-mascot {
+  transform-origin: 50% 100%;
+  animation: kr-nanie-pop .5s cubic-bezier(.3,1.6,.5,1) both, kr-nanie-idle 2.6s ease-in-out .5s infinite;
+}
+@keyframes kr-nanie-pop { from { scale: .9; } to { scale: 1; } }
+@keyframes kr-nanie-idle {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -6px; rotate: -2.5deg; }
+  50% { translate: 0 0; rotate: 0deg; }
+  75% { translate: 0 -6px; rotate: 2.5deg; }
+}
 .kr-lesson {
   position: relative; margin-bottom: 9svh; background: var(--paper); color: var(--ink);
   border: 1.5px solid var(--ink); border-radius: 22px; padding: 22px 26px 24px; max-width: 460px;
