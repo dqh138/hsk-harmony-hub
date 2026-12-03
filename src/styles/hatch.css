@@ -1,0 +1,120 @@
+/* Bản thử "Hatch nền đỏ" cho trang chủ (/demo/hatch).
+   Giữ nguyên ảnh nền, video, Nanie, sticker, nền nét mảnh; đổi khung sang kiểu tạp chí vẽ tay:
+   tiêu đề Fraunces, nút viên thuốc phẳng, thẻ giấy viền mực mảnh, dải đỏ lớn.
+   Component của design system dùng style inline nên ở đây cần !important. */
+
+.nl-hatch {
+  --h-red: #D31E2A;
+  --h-deep: #B00E2F;
+  --h-paper: #FFF4E6;
+  --h-ink: #3A1215;
+  --h-yellow: #FDDA4C;
+  background: var(--h-paper) !important;
+}
+
+.nl-hatch .nl-herotitle,
+.nl-hatch .nl-sectitle,
+.nl-hatch h3,
+.nl-hatch .nl-footer {
+  font-family: "Fraunces", "Baloo 2", Georgia, serif !important;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.02em;
+}
+
+/* Thanh menu: viên thuốc giấy kem, viền mực mảnh */
+.nl-hatch header.nl-in-nav {
+  background: var(--h-paper) !important;
+  border: 1.5px solid var(--h-ink) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  padding: 4px 10px 4px 22px !important;
+}
+.nl-hatch .nl-navlinks a,
+.nl-hatch .nl-navmenu { color: var(--h-ink) !important; }
+.nl-hatch .nl-navlinks a:hover,
+.nl-hatch .nl-navmenu:hover { color: var(--h-red) !important; }
+
+/* Nút: viên thuốc, phẳng */
+.nl-hatch .nl-btn {
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  margin-bottom: 0 !important;
+}
+.nl-hatch header .nl-btn:first-child { background: transparent !important; border: 1.5px solid var(--h-ink) !important; color: var(--h-ink) !important; }
+.nl-hatch header .nl-btn:last-child { background: var(--h-red) !important; border-color: var(--h-red) !important; color: #fff !important; }
+
+/* Khung giới thiệu: thẻ đỏ, chữ kem */
+.nl-hatch .nl-heroframe {
+  background: var(--h-red) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 28px !important;
+}
+.nl-hatch .nl-heroframe .nl-herotitle { color: var(--h-paper) !important; font-weight: 900 !important; line-height: 0.92 !important; }
+.nl-hatch .nl-heroframe p { color: #FFE9E3 !important; }
+.nl-hatch .nl-heroframe p[lang="zh-CN"] { color: var(--h-yellow) !important; }
+.nl-hatch .nl-heroframe > span:first-child > span {
+  background: var(--h-yellow) !important;
+  color: var(--h-ink) !important;
+  border: 1.5px solid var(--h-ink) !important;
+}
+.nl-hatch .nl-heroframe .nl-btn:first-child { background: var(--h-paper) !important; color: var(--h-deep) !important; border-color: var(--h-paper) !important; }
+.nl-hatch .nl-heroframe .nl-btn:nth-child(2) { background: transparent !important; color: var(--h-paper) !important; border: 2px solid #FFC9C0 !important; }
+
+/* "Dành cho bạn nếu…": dải đỏ, thêm Nanie cầm đèn lồng */
+.nl-hatch .nl-foryou {
+  position: relative;
+  background: var(--h-red) !important;
+  border-top: 0 !important;
+  color: var(--h-paper);
+}
+.nl-hatch .nl-foryou .nl-sectitle { color: var(--h-paper) !important; }
+.nl-hatch .nl-foryou p { color: #FFE9E3 !important; }
+.nl-hatch .nl-foryou circle { fill: var(--h-paper); }
+.nl-hatch .nl-foryou path { stroke: var(--h-red); }
+.nl-hatch .nl-foryou::after {
+  content: ""; position: absolute; right: max(16px, calc(50% - 640px)); bottom: 0;
+  width: 170px; height: 190px;
+  background: url(/landing/mascot/poses/nanie-lantern.webp) bottom / contain no-repeat;
+}
+
+/* "Học gì trên NanieHSK?": giấy kem, thẻ trắng viền mực mảnh, Nanie đội mũ */
+.nl-hatch .nl-featsec { position: relative; background: var(--h-paper) !important; border-top: 0 !important; }
+.nl-hatch .nl-featsec .nl-sectitle { color: var(--h-deep) !important; }
+.nl-hatch .nl-featsec::after {
+  content: ""; position: absolute; right: max(16px, calc(50% - 620px)); top: 36px;
+  width: 120px; height: 136px;
+  background: url(/landing/mascot/poses/nanie-graduate.webp) center / contain no-repeat;
+}
+.nl-hatch .nl-feature > div {
+  border: 1.5px solid var(--h-ink) !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+}
+.nl-hatch .nl-feature:hover > div { background: #FFFDF9 !important; }
+.nl-hatch .nl-feature-icon { border-radius: 999px !important; background: var(--h-red) !important; color: var(--h-paper) !important; border: 0 !important; }
+.nl-hatch .nl-feature-go { color: var(--h-red) !important; }
+
+/* "Khác gì…": dải đỏ với nền nét mảnh đỏ trên đỏ, thẻ giấy kem */
+.nl-hatch .nl-lineart {
+  background: #C41824 url(/landing/backgrounds/village-lineart-red.webp) center bottom / 100% auto no-repeat !important;
+}
+.nl-hatch #khac-biet .nl-sectitle { color: var(--h-paper) !important; }
+.nl-hatch #khac-biet > div:last-child p { color: #FFE9E3 !important; }
+.nl-hatch #khac-biet .nl-diffs > div {
+  background: var(--h-paper) !important;
+  border: 1.5px solid var(--h-ink) !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+}
+.nl-hatch #khac-biet .nl-btn { background: var(--h-paper) !important; color: var(--h-deep) !important; border-color: var(--h-paper) !important; }
+
+/* Chân trang */
+.nl-hatch .nl-footer { background: var(--h-deep); color: var(--h-paper) !important; border-top: 0 !important; }
+
+@media (max-width: 760px) {
+  .nl-hatch .nl-foryou::after,
+  .nl-hatch .nl-featsec::after { display: none; }
+  .nl-hatch .nl-lineart { background-size: 200% auto !important; }
+}

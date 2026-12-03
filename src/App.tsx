@@ -112,6 +112,7 @@ const App = () => (
           <StudyToolsLayer />
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/demo/hatch" element={<Landing variant="hatch" />} />
             <Route path="/hoc" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/grammar" element={<Grammar />} />

@@ -12,6 +12,7 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import "@/styles/nanie.css";
 import "@/styles/landing.css";
+import "@/styles/hatch.css";
 
 /*
   Trang chủ NanieHSK. Nguồn sự thật: docs/design/landing/design/landing-desktop.dc.html
@@ -79,7 +80,8 @@ const CheckDot = () => (
   </svg>
 );
 
-const Landing = () => {
+/** variant "hatch": bản thử phong cách tạp chí vẽ tay (Hatch) nền đỏ, xem ở /demo/hatch. */
+const Landing = ({ variant }: { variant?: "hatch" } = {}) => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -123,7 +125,7 @@ const Landing = () => {
   };
 
   return (
-    <div className={`nanie-ds nl-page${intro ? " nl-intro" : ""}`} lang="vi">
+    <div className={`nanie-ds nl-page${intro ? " nl-intro" : ""}${variant === "hatch" ? " nl-hatch" : ""}`} lang="vi">
       <div className="nl-scene" id="top">
         <div
           className="nl-scene-bg"
@@ -279,7 +281,7 @@ const Landing = () => {
       </div>
 
       <main>
-        <section style={{ background: "var(--cream)", borderTop: "3px solid var(--cherry)" }}>
+        <section className="nl-foryou" style={{ background: "var(--cream)", borderTop: "3px solid var(--cherry)" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 24px", boxSizing: "border-box" }}>
             <h2 className="nl-sectitle" style={sectionTitle(44)}>NanieHSK dành cho bạn nếu…</h2>
             <div className="nl-diffs" style={{ marginTop: 28, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px 32px" }}>
@@ -293,7 +295,7 @@ const Landing = () => {
           </div>
         </section>
 
-        <section id="tinh-nang" style={{ borderTop: "3px solid var(--cherry)", background: "#fff" }}>
+        <section id="tinh-nang" className="nl-featsec" style={{ borderTop: "3px solid var(--cherry)", background: "#fff" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 24px", boxSizing: "border-box" }}>
             <h2 className="nl-sectitle" style={sectionTitle(48)}>Học gì trên NanieHSK?</h2>
             <p style={{ margin: "12px 0 0", maxWidth: 620, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
@@ -349,7 +351,7 @@ const Landing = () => {
         </div>
       </main>
 
-      <footer style={{ borderTop: "3px solid var(--cherry)", padding: "28px 24px", textAlign: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, color: "var(--cherry)" }}>
+      <footer className="nl-footer" style={{ borderTop: "3px solid var(--cherry)", padding: "28px 24px", textAlign: "center", fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 18, color: "var(--cherry)" }}>
         <span lang="zh-CN">拿捏 HSK</span> · Nắm chắc từng từ
       </footer>
     </div>
