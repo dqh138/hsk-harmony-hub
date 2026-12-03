@@ -1,6 +1,6 @@
 // Bảng âm tiết Pinyin tiêu chuẩn của tiếng Phổ thông, nhóm theo thanh mẫu (声母).
-// Mỗi âm tiết đều có thể đọc với 4 thanh điệu (một số kết hợp hiếm gặp trong
-// thực tế nhưng vẫn giữ để bảng đầy đủ như bảng tra Pinyin thông dụng).
+// Gồm cả các âm tiết hiếm nhưng có trong 现代汉语词典 (dia 嗲, yo 哟, tei 忒, den 扽, nun 黁, rua 挼…).
+// Không đưa vào: lo, ê, m, n, ng, hm, hng (chỉ là thán từ, thanh nhẹ). Chữ ví dụ từng thanh: pinyinToneExamples.ts.
 
 export interface PinyinGroup {
   /** Thanh mẫu, chuỗi rỗng nghĩa là âm tiết không có thanh mẫu (零声母). */
@@ -19,7 +19,7 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
       "a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "er",
       "yi", "ya", "ye", "yao", "you", "yan", "yin", "yang", "ying",
       "wu", "wa", "wo", "wai", "wei", "wan", "wen", "wang", "weng",
-      "yu", "yue", "yuan", "yun", "yong",
+      "yu", "yue", "yuan", "yun", "yong", "yo",
     ],
   },
   {
@@ -50,7 +50,7 @@ export const PINYIN_GROUPS: PinyinGroup[] = [
     initial: "d",
     label: "d",
     note: "Âm đầu lưỡi",
-    syllables: ["da", "de", "dai", "dei", "dao", "dou", "dan", "den", "dang", "deng", "dong", "di", "die", "diao", "diu", "dian", "ding", "du", "duo", "dui", "duan", "dun"],
+    syllables: ["da", "de", "dai", "dei", "dao", "dou", "dan", "den", "dang", "deng", "dong", "di", "dia", "die", "diao", "diu", "dian", "ding", "du", "duo", "dui", "duan", "dun"],
   },
   {
     initial: "t",
