@@ -46,12 +46,20 @@
 .kr-side { position: absolute; bottom: 0; width: 48vw; height: 92svh; z-index: 2; transition: transform .1s linear; }
 .kr-left { left: 0; transform: translateX(calc(var(--p) * -46%)); }
 .kr-right { right: 0; transform: translateX(calc(var(--p) * 46%)); }
-/* Mỗi bên một ảnh cảnh dọc (làng / phố), bám mép ngoài, chân ảnh chạm đồi kem */
+@media (min-width: 1280px) {
+  .kr-left { transform: translateX(calc(var(--p) * -32%)); }
+  .kr-right { transform: translateX(calc(var(--p) * 32%)); }
+}
+/* Mỗi bên một ảnh cảnh dọc (làng / phố), bám mép ngoài, chân ảnh chạm đồi kem.
+   Khung bọc ôm sát ảnh để các hiệu ứng nước đặt theo % của ảnh. */
 .kr-island {
-  position: absolute; bottom: 1svh; height: auto; width: auto;
-  max-height: 90svh; max-width: min(40vw, calc(50vw - 290px));
+  position: absolute; bottom: 1svh; line-height: 0;
   user-select: none; pointer-events: none;
   filter: drop-shadow(0 10px 0 rgb(122 14 5 / 0.28));
+}
+.kr-island img {
+  display: block; height: auto; width: auto;
+  max-height: 90svh; max-width: min(40vw, calc(50vw - 290px));
 }
 .kr-left .kr-island { left: 1.5vw; }
 .kr-right .kr-island { right: 1.5vw; }
@@ -59,6 +67,41 @@
 .kr-bob-1 { animation: kr-bob 6s ease-in-out -2s infinite; }
 .kr-bob-2 { animation: kr-bob 5.5s ease-in-out -4s infinite; }
 @keyframes kr-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* Nước chuyển động nhẹ: gợn tròn trên ao, ánh lấp lánh trên sông, đài phun nước */
+.kr-ripple, .kr-glint, .kr-fountain { position: absolute; pointer-events: none; }
+.kr-ripple {
+  width: 9%; aspect-ratio: 2.4; translate: -50% -50%;
+  border: 2px solid rgb(255 255 255 / 0.85); border-radius: 50%;
+  animation: kr-ripple 3.2s ease-out infinite;
+}
+@keyframes kr-ripple {
+  0% { scale: 0.25; opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { scale: 1.25; opacity: 0; }
+}
+.kr-glint {
+  width: 5%; height: 0.5%; min-height: 3px; translate: -50% -50%;
+  background: #fff; border-radius: 99px;
+  animation: kr-glint 2.6s ease-in-out infinite;
+}
+@keyframes kr-glint {
+  0%, 100% { opacity: 0; transform: translateX(-30%) scaleX(0.4); }
+  45% { opacity: 0.9; transform: translateX(0) scaleX(1); }
+  70% { opacity: 0; transform: translateX(30%) scaleX(0.6); }
+}
+.kr-fountain { width: 0; height: 0; }
+.kr-fountain i {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: #E8F6FF; box-shadow: 0 0 0 1.5px rgb(58 18 21 / 0.55);
+  animation: kr-drop 1.35s cubic-bezier(.3,.6,.6,1) infinite;
+}
+@keyframes kr-drop {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  45% { transform: translate(calc(var(--dx) * 10px), -22px) scale(1); }
+  100% { transform: translate(calc(var(--dx) * 22px), 14px) scale(0.7); opacity: 0; }
+}
 
 /* Tiêu đề ở giữa, mờ dần khi cuộn */
 .kr-title {
@@ -136,7 +179,8 @@
   .kr-links { display: none; }
   .kr-nav img { height: 42px; }
   .kr-side { width: 50vw; height: 50svh; }
-  .kr-island { max-width: 48vw; max-height: 46svh; bottom: 2svh; }
+  .kr-island { bottom: 2svh; }
+  .kr-island img { max-width: 48vw; max-height: 46svh; }
   .kr-left .kr-island { left: 0; }
   .kr-right .kr-island { right: 0; }
   .kr-title { top: 13svh; }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { FEATURES } from "@/data/features";
 import "@/styles/karl.css";
@@ -63,24 +63,42 @@ const DemoKarl = () => {
       <section ref={sceneRef} className="kr-scene" aria-label="Từ làng quê ra phố lớn">
         <div className="kr-sticky">
           <div className="kr-side kr-left">
-            <img
-              src="/landing/scene/lang-canh.webp"
-              alt="Làng quê Bắc Bộ: sông, ruộng lúa, nhà tranh, đình làng, chùa trên đồi và núi đá vôi"
-              width={899}
-              height={1400}
-              className="kr-island kr-bob-0"
-              draggable={false}
-            />
+            <div className="kr-island kr-bob-0">
+              <img
+                src="/landing/scene/lang-canh.webp"
+                alt="Làng quê Bắc Bộ: sông, ruộng lúa, nhà tranh, đình làng, chùa trên đồi và núi đá vôi"
+                width={899}
+                height={1400}
+                draggable={false}
+              />
+              {/* Gợn nước trên ao và sông, lặp lại nhẹ */}
+              <span className="kr-ripple" style={{ left: "24%", top: "71%" }} />
+              <span className="kr-ripple" style={{ left: "42%", top: "75%", animationDelay: "-1.4s" }} />
+              <span className="kr-ripple" style={{ left: "30%", top: "78%", animationDelay: "-2.2s" }} />
+              <span className="kr-glint" style={{ left: "74%", top: "64%" }} />
+              <span className="kr-glint" style={{ left: "84%", top: "74%", animationDelay: "-1.1s" }} />
+              <span className="kr-glint" style={{ left: "58%", top: "91%", animationDelay: "-2s" }} />
+              <span className="kr-glint" style={{ left: "74%", top: "93%", animationDelay: "-0.6s" }} />
+            </div>
           </div>
           <div className="kr-side kr-right">
-            <img
-              src="/landing/scene/pho-canh.webp"
-              alt="Thành phố hiện đại: sông, cầu dây văng, tàu cao tốc, khu nhà và các tháp chọc trời"
-              width={1079}
-              height={1400}
-              className="kr-island kr-bob-1"
-              draggable={false}
-            />
+            <div className="kr-island kr-bob-1">
+              <img
+                src="/landing/scene/pho-canh.webp"
+                alt="Thành phố hiện đại: sông, cầu dây văng, tàu cao tốc, khu nhà và các tháp chọc trời"
+                width={1039}
+                height={1400}
+                draggable={false}
+              />
+              {/* Đài phun nước: các giọt nước bắn lên rồi rơi xuống bồn */}
+              <span className="kr-fountain" style={{ left: "52%", top: "60.5%" }}>
+                {[-1, -0.5, 0, 0.5, 1].map((d, i) => (
+                  <i key={i} style={{ "--dx": d, animationDelay: `${-i * 0.27}s` } as CSSProperties} />
+                ))}
+              </span>
+              <span className="kr-glint" style={{ left: "28%", top: "83%" }} />
+              <span className="kr-glint" style={{ left: "12%", top: "74%", animationDelay: "-1.3s" }} />
+            </div>
           </div>
 
           <div className="kr-title">
