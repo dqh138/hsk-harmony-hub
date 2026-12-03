@@ -85,11 +85,11 @@ const DemoKarl = () => {
               <img
                 src="/landing/scene/pho-canh.webp"
                 alt="Thành phố hiện đại: sông, cầu dây văng, tàu cao tốc, khu nhà và các tháp chọc trời"
-                width={1039}
+                width={1036}
                 height={1400}
                 draggable={false}
               />
-              <svg className="kr-river kr-river-pho" viewBox="0 0 1039 1400" aria-hidden="true">
+              <svg className="kr-river kr-river-pho" viewBox="0 0 1036 1400" aria-hidden="true">
                 <path d="M0 1029 L42 1036 L83 1032 L125 1050 L156 1057 L197 1106 L239 1155 L281 1130 L322 1128 L364 1158 L405 1156 L436 1169 L478 1197 L520 1193 L561 1204 L603 1267 L644 1274 L686 1281 L717 1274 L758 1264 L810 1260" />
                 <path className="kr-river-b" d="M0 1054 L42 1061 L83 1057 L125 1075 L156 1082 L197 1131 L239 1180 L281 1155 L322 1154 L364 1183 L405 1182 L436 1194 L478 1222 L520 1218 L561 1229 L603 1292 L644 1299 L686 1306 L717 1299 L758 1289 L810 1285" />
               </svg>
