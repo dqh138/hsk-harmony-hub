@@ -1,0 +1,1352 @@
+{
+ "下": {
+  "地下": [
+   {
+    "py": "dì xià",
+    "share": 1.0,
+    "vi": "dưới đất; ngầm"
+   }
+  ]
+ },
+ "不": {
+  "不了": [
+   {
+    "py": "bù liǎo",
+    "share": 0.85,
+    "vi": "không thể (làm xong)"
+   },
+   {
+    "py": "bù le",
+    "share": 0.15,
+    "vi": "không, cảm ơn (từ chối lịch sự)"
+   }
+  ],
+  "不是": [
+   {
+    "py": "bù shì",
+    "share": 1.0,
+    "vi": "không phải"
+   }
+  ]
+ },
+ "东": {
+  "东西": [
+   {
+    "py": "dōng xi",
+    "share": 1.0,
+    "vi": "đồ vật; thứ"
+   }
+  ]
+ },
+ "个": {
+  "个头": [
+   {
+    "py": "gè tóu",
+    "share": 1.0,
+    "vi": "tầm vóc; chiều cao"
+   }
+  ]
+ },
+ "中": {
+  "高中": [
+   {
+    "py": "gāo zhōng",
+    "share": 1.0,
+    "vi": "trung học phổ thông"
+   }
+  ]
+ },
+ "买": {},
+ "了": {
+  "不了": [
+   {
+    "py": "bù le",
+    "share": 0.4,
+    "vi": "thôi, không cần (từ chối lịch sự)"
+   },
+   {
+    "py": "bù liǎo",
+    "share": 0.6,
+    "vi": "không thể (dùng như bổ ngữ kết quả)"
+   }
+  ],
+  "罢了": [
+   {
+    "py": "bà le",
+    "share": 1.0,
+    "vi": "thôi; vậy thôi"
+   }
+  ]
+ },
+ "事": {
+  "好事": [
+   {
+    "py": "hǎo shì",
+    "share": 1.0,
+    "vi": "việc tốt; điều tốt"
+   }
+  ],
+  "故事": [
+   {
+    "py": "gù shi",
+    "share": 1.0,
+    "vi": "câu chuyện; truyện kể"
+   }
+  ]
+ },
+ "人": {
+  "人家": [
+   {
+    "py": "rén jia",
+    "share": 0.9,
+    "vi": "người ta; người khác"
+   },
+   {
+    "py": "rén jiā",
+    "share": 0.1,
+    "vi": "nhà cửa; hộ gia đình"
+   }
+  ],
+  "女人": [
+   {
+    "py": "nǚ rén",
+    "share": 0.95,
+    "vi": "phụ nữ"
+   },
+   {
+    "py": "nǚ ren",
+    "share": 0.05,
+    "vi": "vợ (khẩu ngữ)"
+   }
+  ]
+ },
+ "会": {
+  "教会": [
+   {
+    "py": "jiào huì",
+    "share": 0.8,
+    "vi": "giáo hội; nhà thờ"
+   },
+   {
+    "py": "jiāo huì",
+    "share": 0.2,
+    "vi": "dạy cho biết; dạy đến mức làm được"
+   }
+  ]
+ },
+ "便": {
+  "便宜": [
+   {
+    "py": "pián yi",
+    "share": 1.0,
+    "vi": "rẻ; lợi thế nhỏ"
+   }
+  ]
+ },
+ "儿": {
+  "小儿": [
+   {
+    "py": "xiǎo ér",
+    "share": 1.0,
+    "vi": "trẻ nhỏ; con tôi (khiêm)"
+   }
+  ],
+  "花儿": [
+   {
+    "py": "huā ér",
+    "share": 1.0,
+    "vi": "điệu hoa nhi (dân ca)"
+   }
+  ]
+ },
+ "公": {
+  "老公": [
+   {
+    "py": "lǎo gōng",
+    "share": 1.0,
+    "vi": "chồng (khẩu ngữ)"
+   }
+  ]
+ },
+ "写": {
+  "写意": [
+   {
+    "py": "xiě yì",
+    "share": 1.0,
+    "vi": "vẽ phóng khoáng; thoải mái"
+   }
+  ]
+ },
+ "冷": {
+  "冷战": [
+   {
+    "py": "lěng zhàn",
+    "share": 0.85,
+    "vi": "chiến tranh lạnh; quan hệ căng thẳng"
+   },
+   {
+    "py": "lěng zhan",
+    "share": 0.15,
+    "vi": "rùng mình, run lên (khẩu ngữ)"
+   }
+  ]
+ },
+ "出": {
+  "出来": [
+   {
+    "py": "chū lái",
+    "share": 0.4,
+    "vi": "đi ra; hiện ra"
+   },
+   {
+    "py": "chu lai",
+    "share": 0.6,
+    "vi": "(bổ ngữ) ra, lên; chỉ kết quả hoặc khả năng nhận biết"
+   }
+  ]
+ },
+ "分": {
+  "分子": [
+   {
+    "py": "fēn zǐ",
+    "share": 0.75,
+    "vi": "phân tử"
+   },
+   {
+    "py": "fèn zǐ",
+    "share": 0.25,
+    "vi": "phần tử, thành phần (người thuộc một loại nhóm nào đó)"
+   }
+  ]
+ },
+ "卖": {
+  "买卖": [
+   {
+    "py": "mǎi mài",
+    "share": 1.0,
+    "vi": "mua bán"
+   }
+  ]
+ },
+ "去": {
+  "过去": [
+   {
+    "py": "guò qù",
+    "share": 1.0,
+    "vi": "quá khứ; trước đây"
+   }
+  ]
+ },
+ "可": {
+  "尽可能": [
+   {
+    "py": "jǐn kě néng",
+    "share": 1.0,
+    "vi": "hết sức có thể"
+   }
+  ]
+ },
+ "号": {
+  "字号": [
+   {
+    "py": "zì hào",
+    "share": 1.0,
+    "vi": "mã chữ số; số seri"
+   }
+  ]
+ },
+ "吃": {
+  "好吃": [
+   {
+    "py": "hǎo chī",
+    "share": 1.0,
+    "vi": "ngon"
+   }
+  ]
+ },
+ "同": {
+  "同行": [
+   {
+    "py": "tóng háng",
+    "share": 0.8,
+    "vi": "đồng nghiệp cùng ngành"
+   },
+   {
+    "py": "tóng xíng",
+    "share": 0.2,
+    "vi": "đi cùng"
+   }
+  ]
+ },
+ "向": {
+  "转向": [
+   {
+    "py": "zhuǎn xiàng",
+    "share": 1.0,
+    "vi": "đổi hướng; đổi lập trường"
+   }
+  ]
+ },
+ "告": {
+  "告诉": [
+   {
+    "py": "gào su",
+    "share": 1.0,
+    "vi": "nói cho biết; kể"
+   }
+  ]
+ },
+ "和": {
+  "温和": [
+   {
+    "py": "wēn hé",
+    "share": 1.0,
+    "vi": "ôn hòa; nhẹ nhàng"
+   }
+  ]
+ },
+ "地": {
+  "土地": [
+   {
+    "py": "tǔ dì",
+    "share": 1.0,
+    "vi": "đất đai"
+   }
+  ],
+  "地下": [
+   {
+    "py": "dì xià",
+    "share": 1.0,
+    "vi": "dưới lòng đất; ngầm"
+   }
+  ],
+  "地方": [
+   {
+    "py": "dì fang",
+    "share": 0.7,
+    "vi": "nơi; chỗ; địa phương (vị trí, khu vực)"
+   },
+   {
+    "py": "dì fāng",
+    "share": 0.3,
+    "vi": "địa phương; vùng (đối lập với trung ương)"
+   }
+  ]
+ },
+ "场": {
+  "下场": [
+   {
+    "py": "xià chǎng",
+    "share": 0.4,
+    "vi": "rời sân; xuống sân (thi đấu)"
+   },
+   {
+    "py": "xià chang",
+    "share": 0.6,
+    "vi": "kết cục; số phận (thường là không may)"
+   }
+  ]
+ },
+ "多": {
+  "多少": [
+   {
+    "py": "duō shao",
+    "share": 0.9,
+    "vi": "bao nhiêu (nghi vấn về số lượng)"
+   },
+   {
+    "py": "duō shǎo",
+    "share": 0.1,
+    "vi": "số lượng; ít nhiều"
+   }
+  ]
+ },
+ "天": {
+  "当天": [
+   {
+    "py": "dàng tiān",
+    "share": 1.0,
+    "vi": "cùng ngày"
+   }
+  ]
+ },
+ "夫": {
+  "大夫": [
+   {
+    "py": "dài fu",
+    "share": 1.0,
+    "vi": "thầy thuốc"
+   }
+  ],
+  "工夫": [
+   {
+    "py": "gōng fu",
+    "share": 1.0,
+    "vi": "thời gian; công sức"
+   }
+  ]
+ },
+ "女": {
+  "女人": [
+   {
+    "py": "nǚ rén",
+    "share": 0.85,
+    "vi": "người phụ nữ"
+   },
+   {
+    "py": "nǚ ren",
+    "share": 0.15,
+    "vi": "vợ"
+   }
+  ]
+ },
+ "好": {
+  "好事": [
+   {
+    "py": "hǎo shì",
+    "share": 0.9,
+    "vi": "việc tốt; chuyện hay"
+   },
+   {
+    "py": "hào shì",
+    "share": 0.1,
+    "vi": "hay xen vào chuyện người khác"
+   }
+  ],
+  "好吃": [
+   {
+    "py": "hǎo chī",
+    "share": 0.9,
+    "vi": "ngon"
+   },
+   {
+    "py": "hào chī",
+    "share": 0.1,
+    "vi": "thích ăn; háu ăn"
+   }
+  ],
+  "好处": [
+   {
+    "py": "hǎo chu",
+    "share": 1.0,
+    "vi": "lợi ích; ưu điểm"
+   }
+  ],
+  "好玩": [
+   {
+    "py": "hǎo wán",
+    "share": 1.0,
+    "vi": "vui; thú vị"
+   }
+  ],
+  "看好": [
+   {
+    "py": "kàn hǎo",
+    "share": 0.6,
+    "vi": "đánh giá là có triển vọng"
+   },
+   {
+    "py": "kān hǎo",
+    "share": 0.4,
+    "vi": "trông nom"
+   }
+  ]
+ },
+ "妻": {
+  "妻子": [
+   {
+    "py": "qī zi",
+    "share": 1.0,
+    "vi": "vợ"
+   }
+  ]
+ },
+ "子": {
+  "分子": [
+   {
+    "py": "fēn zǐ",
+    "share": 1.0,
+    "vi": "phân tử"
+   }
+  ],
+  "妻子": [
+   {
+    "py": "qī zi",
+    "share": 1.0,
+    "vi": "vợ"
+   }
+  ],
+  "小子": [
+   {
+    "py": "xiǎo zi",
+    "share": 1.0,
+    "vi": "nhóc con; thằng nhóc"
+   }
+  ]
+ },
+ "学": {
+  "教学": [
+   {
+    "py": "jiào xué",
+    "share": 0.85,
+    "vi": "việc giảng dạy; giáo học (danh từ)"
+   },
+   {
+    "py": "jiāo xué",
+    "share": 0.15,
+    "vi": "dạy học (động từ)"
+   }
+  ]
+ },
+ "宜": {
+  "便宜": [
+   {
+    "py": "pián yi",
+    "share": 0.9,
+    "vi": "rẻ"
+   },
+   {
+    "py": "biàn yí",
+    "share": 0.1,
+    "vi": "tiện lợi"
+   }
+  ]
+ },
+ "害": {
+  "利害": [
+   {
+    "py": "lì hài",
+    "share": 1.0,
+    "vi": "lợi hại; được mất"
+   }
+  ]
+ },
+ "家": {
+  "人家": [
+   {
+    "py": "rén jiā",
+    "share": 0.35,
+    "vi": "nhà; hộ gia đình"
+   },
+   {
+    "py": "rén jia",
+    "share": 0.65,
+    "vi": "người khác; người ta"
+   }
+  ]
+ },
+ "小": {
+  "小子": [
+   {
+    "py": "xiǎo zi",
+    "share": 1.0,
+    "vi": "thằng nhóc; chàng trai trẻ"
+   }
+  ]
+ },
+ "少": {
+  "多少": [
+   {
+    "py": "duō shao",
+    "share": 0.7,
+    "vi": "bao nhiêu? (dùng để hỏi số lượng)"
+   },
+   {
+    "py": "duō shǎo",
+    "share": 0.3,
+    "vi": "số lượng; ít nhiều"
+   }
+  ]
+ },
+ "差": {
+  "差事": [
+   {
+    "py": "chāi shi",
+    "share": 1.0,
+    "vi": "công việc; việc vặt; nhiệm vụ được giao"
+   }
+  ],
+  "较差": [
+   {
+    "py": "jiào chà",
+    "share": 0.9,
+    "vi": "hơi kém; khá kém; không đặc biệt tốt"
+   },
+   {
+    "py": "jiào chā",
+    "share": 0.1,
+    "vi": "khoảng biến thiên (hiệu giữa giá trị thấp nhất và cao nhất)"
+   }
+  ]
+ },
+ "年": {
+  "当年": [
+   {
+    "py": "dāng nián",
+    "share": 0.8,
+    "vi": "thời ấy; khi đó"
+   },
+   {
+    "py": "dàng nián",
+    "share": 0.2,
+    "vi": "ngay trong năm đó"
+   }
+  ]
+ },
+ "开": {
+  "开通": [
+   {
+    "py": "kāi tōng",
+    "share": 0.9,
+    "vi": "mở thông; mở dịch vụ (khai thông đường, mở đường dây, kích hoạt dịch vụ)"
+   },
+   {
+    "py": "kāi tong",
+    "share": 0.1,
+    "vi": "cởi mở, thoáng (tư tưởng, đầu óc)"
+   }
+  ]
+ },
+ "当": {
+  "当天": [
+   {
+    "py": "dāng tiān",
+    "share": 1.0,
+    "vi": "ngay hôm đó"
+   }
+  ],
+  "当年": [
+   {
+    "py": "dāng nián",
+    "share": 1.0,
+    "vi": "năm ấy; thời ấy"
+   }
+  ],
+  "当日": [
+   {
+    "py": "dāng rì",
+    "share": 1.0,
+    "vi": "ngày hôm ấy"
+   }
+  ],
+  "当时": [
+   {
+    "py": "dāng shí",
+    "share": 1.0,
+    "vi": "lúc đó; ngay lúc ấy"
+   }
+  ],
+  "当晚": [
+   {
+    "py": "dāng wǎn",
+    "share": 1.0,
+    "vi": "tối hôm đó"
+   }
+  ],
+  "正当": [
+   {
+    "py": "zhèng dāng",
+    "share": 0.55,
+    "vi": "đúng lúc; vừa kịp lúc"
+   },
+   {
+    "py": "zhèng dàng",
+    "share": 0.45,
+    "vi": "chính đáng; hợp lý"
+   }
+  ]
+ },
+ "得": {
+  "得罪": [
+   {
+    "py": "dé zui",
+    "share": 1.0,
+    "vi": "đắc tội; xúc phạm"
+   }
+  ]
+ },
+ "心": {
+  "恶心": [
+   {
+    "py": "ě xīn",
+    "share": 1.0,
+    "vi": "buồn nôn; ghê tởm"
+   }
+  ]
+ },
+ "快": {
+  "尽快": [
+   {
+    "py": "jǐn kuài",
+    "share": 1.0,
+    "vi": "càng sớm càng tốt"
+   }
+  ]
+ },
+ "息": {
+  "出息": [
+   {
+    "py": "chū xi",
+    "share": 1.0,
+    "vi": "tiền đồ, tương lai; tiền lời"
+   }
+  ]
+ },
+ "意": {
+  "生意": [
+   {
+    "py": "shēng yi",
+    "share": 0.9,
+    "vi": "buôn bán"
+   },
+   {
+    "py": "shēng yì",
+    "share": 0.1,
+    "vi": "sinh khí"
+   }
+  ]
+ },
+ "所": {
+  "所长": [
+   {
+    "py": "suǒ zhǎng",
+    "share": 0.8,
+    "vi": "giám đốc; trưởng sở/viện/trạm"
+   },
+   {
+    "py": "suǒ cháng",
+    "share": 0.2,
+    "vi": "sở trường; điểm mạnh"
+   }
+  ]
+ },
+ "把": {
+  "把手": [
+   {
+    "py": "bǎ shou",
+    "share": 0.95,
+    "vi": "tay cầm; núm vặn"
+   },
+   {
+    "py": "bǎ shǒu",
+    "share": 0.05,
+    "vi": "bắt tay"
+   }
+  ]
+ },
+ "故": {
+  "世故": [
+   {
+    "py": "shì gu",
+    "share": 1.0,
+    "vi": "sành đời; khôn đời"
+   }
+  ],
+  "故事": [
+   {
+    "py": "gù shi",
+    "share": 1.0,
+    "vi": "câu chuyện; truyện"
+   }
+  ]
+ },
+ "教": {
+  "教会": [
+   {
+    "py": "jiào huì",
+    "share": 0.9,
+    "vi": "giáo hội; nhà thờ"
+   },
+   {
+    "py": "jiāo huì",
+    "share": 0.1,
+    "vi": "dạy cho biết; dạy cho làm được"
+   }
+  ],
+  "教学": [
+   {
+    "py": "jiào xué",
+    "share": 1.0,
+    "vi": "dạy học; giảng dạy"
+   }
+  ],
+  "教授": [
+   {
+    "py": "jiào shòu",
+    "share": 0.9,
+    "vi": "giáo sư"
+   },
+   {
+    "py": "jiāo shòu",
+    "share": 0.1,
+    "vi": "dạy (một môn học)"
+   }
+  ]
+ },
+ "方": {
+  "地方": [
+   {
+    "py": "dì fāng",
+    "share": 0.2,
+    "vi": "địa phương; vùng miền (đối lập với trung ương)"
+   },
+   {
+    "py": "dì fang",
+    "share": 0.8,
+    "vi": "nơi chốn; chỗ; khu vực; không gian"
+   }
+  ]
+ },
+ "日": {
+  "当日": [
+   {
+    "py": "dàng rì",
+    "share": 1.0,
+    "vi": "ngày đó; đúng ngày đó"
+   }
+  ]
+ },
+ "时": {
+  "当时": [
+   {
+    "py": "dāng shí",
+    "share": 0.92,
+    "vi": "lúc đó; khi ấy"
+   },
+   {
+    "py": "dàng shí",
+    "share": 0.08,
+    "vi": "ngay lập tức"
+   }
+  ]
+ },
+ "是": {
+  "不是": [
+   {
+    "py": "bù shì",
+    "share": 1.0,
+    "vi": "không phải"
+   }
+  ]
+ },
+ "晚": {
+  "当晚": [
+   {
+    "py": "dàng wǎn",
+    "share": 1.0,
+    "vi": "tối hôm đó"
+   }
+  ]
+ },
+ "月": {
+  "当月": [
+   {
+    "py": "dāng yuè",
+    "share": 1.0,
+    "vi": "tháng đó"
+   }
+  ]
+ },
+ "本": {
+  "本事": [
+   {
+    "py": "běn shi",
+    "share": 1.0,
+    "vi": "năng lực; tài cán"
+   }
+  ]
+ },
+ "来": {
+  "出来": [
+   {
+    "py": "chū lái",
+    "share": 0.5,
+    "vi": "ra, xuất hiện"
+   },
+   {
+    "py": "chu lai",
+    "share": 0.5,
+    "vi": "ra (bổ ngữ sau động từ); xong; nhận ra"
+   }
+  ],
+  "起来": [
+   {
+    "py": "qǐ lai",
+    "share": 0.35,
+    "vi": "đứng dậy"
+   },
+   {
+    "py": "qi lai",
+    "share": 0.65,
+    "vi": "bắt đầu (bổ ngữ sau động từ)"
+   }
+  ],
+  "过来": [
+   {
+    "py": "guò lái",
+    "share": 1.0,
+    "vi": "qua, đến; xoay xở"
+   }
+  ]
+ },
+ "果": {
+  "结果": [
+   {
+    "py": "jié guǒ",
+    "share": 1.0,
+    "vi": "kết quả; cuối cùng"
+   }
+  ]
+ },
+ "正": {
+  "正当": [
+   {
+    "py": "zhèng dàng",
+    "share": 0.75,
+    "vi": "chính đáng; hợp lẽ"
+   },
+   {
+    "py": "zhèng dāng",
+    "share": 0.25,
+    "vi": "đúng lúc; đúng thời điểm"
+   }
+  ]
+ },
+ "法": {
+  "说法": [
+   {
+    "py": "shuō fa",
+    "share": 1.0,
+    "vi": "cách nói; lời lẽ"
+   }
+  ]
+ },
+ "火": {
+  "烟火": [
+   {
+    "py": "yān huo",
+    "share": 0.7,
+    "vi": "pháo hoa"
+   },
+   {
+    "py": "yān huǒ",
+    "share": 0.3,
+    "vi": "khói lửa; sinh hoạt đời thường (đồ ăn nấu chín)"
+   }
+  ]
+ },
+ "点": {
+  "重点": [
+   {
+    "py": "zhòng diǎn",
+    "share": 1.0,
+    "vi": "trọng điểm; điểm chính"
+   }
+  ]
+ },
+ "玩": {
+  "好玩": [
+   {
+    "py": "hǎo wán",
+    "share": 1.0,
+    "vi": "vui; thú vị"
+   }
+  ]
+ },
+ "生": {
+  "生意": [
+   {
+    "py": "shēng yi",
+    "share": 0.9,
+    "vi": "buôn bán"
+   },
+   {
+    "py": "shēng yì",
+    "share": 0.1,
+    "vi": "sinh khí"
+   }
+  ]
+ },
+ "看": {
+  "看好": [
+   {
+    "py": "kān hǎo",
+    "share": 0.4,
+    "vi": "trông nom, giữ gìn"
+   },
+   {
+    "py": "kàn hǎo",
+    "share": 0.6,
+    "vi": "đánh giá có triển vọng, lạc quan về"
+   }
+  ]
+ },
+ "着": {
+  "背着": [
+   {
+    "py": "bēi zhe",
+    "share": 0.6,
+    "vi": "mang trên lưng"
+   },
+   {
+    "py": "bèi zhe",
+    "share": 0.4,
+    "vi": "giấu giếm"
+   }
+  ]
+ },
+ "空": {
+  "空地": [
+   {
+    "py": "kòng dì",
+    "share": 1.0,
+    "vi": "đất trống; khoảng đất trống"
+   }
+  ]
+ },
+ "累": {
+  "受累": [
+   {
+    "py": "shòu lèi",
+    "share": 0.6,
+    "vi": "bị phiền; phải vất vả vì người khác"
+   },
+   {
+    "py": "shòu lěi",
+    "share": 0.4,
+    "vi": "bị liên lụy; bị kéo vào rắc rối"
+   }
+  ],
+  "累累": [
+   {
+    "py": "lěi lěi",
+    "share": 0.6,
+    "vi": "chồng chất; không đếm xuể"
+   },
+   {
+    "py": "léi léi",
+    "share": 0.4,
+    "vi": "sum suê; trĩu quả (vd 硕果累累)"
+   }
+  ]
+ },
+ "结": {
+  "结实": [
+   {
+    "py": "jiē shi",
+    "share": 1.0,
+    "vi": "rắn chắc, bền"
+   }
+  ],
+  "结果": [
+   {
+    "py": "jié guǒ",
+    "share": 1.0,
+    "vi": "kết quả"
+   }
+  ]
+ },
+ "老": {
+  "老公": [
+   {
+    "py": "lǎo gōng",
+    "share": 1.0,
+    "vi": "chồng"
+   }
+  ]
+ },
+ "能": {
+  "尽可能": [
+   {
+    "py": "jǐn kě néng",
+    "share": 1.0,
+    "vi": "càng nhiều càng tốt; hết sức"
+   }
+  ]
+ },
+ "色": {
+  "本色": [
+   {
+    "py": "běn sè",
+    "share": 1.0,
+    "vi": "bản sắc; phẩm chất vốn có"
+   }
+  ]
+ },
+ "花": {
+  "花儿": [
+   {
+    "py": "huā ér",
+    "share": 1.0,
+    "vi": "dân ca Hoa nhi"
+   }
+  ]
+ },
+ "行": {
+  "同行": [
+   {
+    "py": "tóng háng",
+    "share": 0.8,
+    "vi": "đồng nghiệp, người cùng ngành nghề"
+   },
+   {
+    "py": "tóng xíng",
+    "share": 0.2,
+    "vi": "đi cùng nhau, cùng đi đường"
+   }
+  ]
+ },
+ "西": {
+  "东西": [
+   {
+    "py": "dōng xi",
+    "share": 0.9,
+    "vi": "đồ vật; thứ"
+   },
+   {
+    "py": "dōng xī",
+    "share": 0.1,
+    "vi": "phía đông và tây"
+   }
+  ]
+ },
+ "角": {
+  "口角": [
+   {
+    "py": "kǒu jiǎo",
+    "share": 0.6,
+    "vi": "khóe miệng"
+   },
+   {
+    "py": "kǒu jué",
+    "share": 0.4,
+    "vi": "cãi vã; cuộc cãi lộn"
+   }
+  ]
+ },
+ "记": {
+  "记念": [
+   {
+    "py": "jì niàn",
+    "share": 1.0,
+    "vi": "tưởng nhớ; kỷ niệm"
+   }
+  ]
+ },
+ "识": {
+  "标识": [
+   {
+    "py": "biāo shí",
+    "share": 1.0,
+    "vi": "ký hiệu; đánh dấu"
+   }
+  ]
+ },
+ "诉": {
+  "告诉": [
+   {
+    "py": "gào su",
+    "share": 1.0,
+    "vi": "báo cho biết; kể lại"
+   }
+  ]
+ },
+ "语": {
+  "言语": [
+   {
+    "py": "yán yǔ",
+    "share": 1.0,
+    "vi": "lời nói; ngôn ngữ"
+   }
+  ]
+ },
+ "说": {
+  "说法": [
+   {
+    "py": "shuō fa",
+    "share": 1.0,
+    "vi": "cách nói; lời lẽ; cách diễn đạt"
+   }
+  ],
+  "说道": [
+   {
+    "py": "shuō dào",
+    "share": 0.6,
+    "vi": "nói rằng (dùng khi dẫn lời trong văn viết, truyện kể)"
+   },
+   {
+    "py": "shuō dao",
+    "share": 0.4,
+    "vi": "bàn về; lý do, ẩn ý (khẩu ngữ)"
+   }
+  ]
+ },
+ "调": {
+  "下调": [
+   {
+    "py": "xià tiáo",
+    "share": 1.0,
+    "vi": "điều chỉnh giảm; hạ thấp"
+   }
+  ],
+  "失调": [
+   {
+    "py": "shī tiáo",
+    "share": 1.0,
+    "vi": "mất cân đối; rối loạn"
+   }
+  ],
+  "调配": [
+   {
+    "py": "diào pèi",
+    "share": 0.6,
+    "vi": "phân phối; điều phối"
+   },
+   {
+    "py": "tiáo pèi",
+    "share": 0.4,
+    "vi": "pha trộn; pha chế"
+   }
+  ]
+ },
+ "起": {
+  "起来": [
+   {
+    "py": "qǐ lai",
+    "share": 0.3,
+    "vi": "đứng dậy; thức dậy"
+   },
+   {
+    "py": "qi lai",
+    "share": 0.7,
+    "vi": "bổ ngữ chỉ sự bắt đầu, hướng lên hoặc hoàn thành (vd: 站起来, 看起来)"
+   }
+  ]
+ },
+ "跟": {
+  "跟前": [
+   {
+    "py": "gēn qián",
+    "share": 1.0,
+    "vi": "trước mặt; gần"
+   }
+  ]
+ },
+ "较": {
+  "较差": [
+   {
+    "py": "jiào chà",
+    "share": 1.0,
+    "vi": "khá kém; kém hơn"
+   }
+  ]
+ },
+ "过": {
+  "过去": [
+   {
+    "py": "guò qù",
+    "share": 0.85,
+    "vi": "quá khứ"
+   },
+   {
+    "py": "guò qu",
+    "share": 0.15,
+    "vi": "đi qua (bổ ngữ xu hướng)"
+   }
+  ],
+  "过来": [
+   {
+    "py": "guò lai",
+    "share": 0.7,
+    "vi": "đến (bổ ngữ xu hướng)"
+   },
+   {
+    "py": "guò lái",
+    "share": 0.3,
+    "vi": "xoay xở được"
+   }
+  ]
+ },
+ "道": {
+  "公道": [
+   {
+    "py": "gōng dào",
+    "share": 1.0,
+    "vi": "công bằng; đường công cộng"
+   }
+  ],
+  "地道": [
+   {
+    "py": "dì dao",
+    "share": 0.8,
+    "vi": "chính gốc, thuần chính"
+   },
+   {
+    "py": "dì dào",
+    "share": 0.2,
+    "vi": "đường hầm ngầm"
+   }
+  ],
+  "说道": [
+   {
+    "py": "shuō dào",
+    "share": 1.0,
+    "vi": "nói rằng"
+   }
+  ]
+ },
+ "都": {
+  "大都": [
+   {
+    "py": "dà dōu",
+    "share": 1.0,
+    "vi": "phần lớn; nói chung"
+   }
+  ]
+ },
+ "钱": {
+  "用钱": [
+   {
+    "py": "yòng qián",
+    "share": 1.0,
+    "vi": "tiêu tiền"
+   }
+  ]
+ },
+ "铁": {
+  "铁杆": [
+   {
+    "py": "tiě gǎn",
+    "share": 1.0,
+    "vi": "kiên định; trung thành"
+   }
+  ]
+ },
+ "长": {
+  "总长": [
+   {
+    "py": "zǒng zhǎng",
+    "share": 1.0,
+    "vi": "tổng trưởng (bộ trưởng)"
+   }
+  ]
+ },
+ "高": {
+  "高中": [
+   {
+    "py": "gāo zhōng",
+    "share": 1.0,
+    "vi": "trung học phổ thông"
+   }
+  ]
+ },
+ "黑": {
+  "黑子": [
+   {
+    "py": "hēi zǐ",
+    "share": 1.0,
+    "vi": "quân đen; vết đen mặt trời"
+   }
+  ]
+ }
+}

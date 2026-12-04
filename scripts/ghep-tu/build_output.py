@@ -1,6 +1,6 @@
 """Bước 3: gộp dữ liệu từ ghép (bước 1) với nhãn của mô hình (bước 2) thành JSON tĩnh cho web.
 Ra: public/ghep-tu/<chữ>.json (mỗi chữ một file) và public/ghep-tu/index.json (danh sách chữ).
-Chạy: python build_output.py CANDIDATES.json ANNOTDIR
+Chạy: python build_output.py CANDIDATES.json ANNOTDIR  (đọc thêm pinyin_fix.json của bước 2b nếu có)
 """
 import json, os, sys
 CAND, ANN = sys.argv[1], sys.argv[2]
@@ -12,6 +12,39 @@ WITH_HV = False
 data = json.load(open(CAND, encoding='utf-8'))
 # Sửa tay âm Hán Việt của chữ gốc khi mô hình sai (đã soát).
 HV_FIX = {'喝': ['hát']}
+
+# Pinyin của từ nhiều cách đọc (bước 2b, fix_pinyin.py). Một từ có thể được hỏi ở nhiều chữ; gộp các câu trả lời,
+# coi hai cách đọc chỉ khác thanh nhẹ là một, chỉ tách đôi khi cách đọc phụ chiếm từ 20% trở lên.
+import unicodedata
+def _base(x): return ''.join(ch for ch in unicodedata.normalize('NFD', x) if unicodedata.category(ch) != 'Mn')
+def _marks(x): return sum(1 for ch in unicodedata.normalize('NFD', x) if unicodedata.category(ch) == 'Mn')
+def _neutral_eq(a, b):
+    """hai cách đọc giống nhau nếu từng âm tiết cùng vần và cùng thanh, hoặc một bên là thanh nhẹ (không dấu)"""
+    sa, sb = a.split(), b.split()
+    return len(sa) == len(sb) and all(_base(x) == _base(y) and (x == y or x == _base(x) or y == _base(y)) for x, y in zip(sa, sb))
+WORD_FIX = {}
+_fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pinyin_fix.json')
+if os.path.exists(_fp):
+    votes = {}
+    for per_char in json.load(open(_fp, encoding='utf-8')).values():
+        for w, ents in per_char.items():
+            for e in ents:
+                v = votes.setdefault(w, {}).setdefault(e['py'], {'share': 0, 'vi': e.get('vi', '')})
+                v['share'] += e['share']
+    for w, d in votes.items():
+        merged = {}
+        for p, v in sorted(d.items(), key=lambda x: -x[1]['share']):
+            key = next((m for m in merged if _neutral_eq(m, p)), None)
+            if key:
+                merged[key]['share'] += v['share']
+                # giữ cách đọc nhiều phiếu hơn (地方 dì fang), trừ khi nó không có dấu thanh nào (chu lai → chū lái)
+                if _marks(key) == 0 and _marks(p) > 0: merged[p] = merged.pop(key)
+            else: merged[p] = dict(v)
+        tot = sum(v['share'] for v in merged.values()) or 1
+        ents = sorted(({'py': p, 'vi': v['vi'], 'share': v['share'] / tot} for p, v in merged.items()), key=lambda e: -e['share'])
+        keep = [e for e in ents if e['share'] >= 0.2] or ents[:1]
+        t = sum(e['share'] for e in keep)
+        WORD_FIX[w] = [dict(e, share=e['share'] / t) for e in keep]
 
 # Âm Hán Việt từng chữ (âm đầu tiên mô hình đưa cho chữ đó khi là chữ gốc).
 CHAR_HV = {}
@@ -43,7 +76,14 @@ for c, d in data.items():
             w = base.get(x['w'])
             if not w or x['w'] in seen: continue
             seen.add(x['w'])
-            ws.append({'w': w['w'], 'py': w['py'], 'hv': fix_hv(w['w'], c, x.get('hv', ''), a.get('hv', [])), 'vi': x.get('vi', ''), 'pct': w['pct'], 'hsk': w['hsk']})
+            fx = WORD_FIX.get(w['w'])
+            if not fx:
+                ws.append({'w': w['w'], 'py': w['py'], 'hv': fix_hv(w['w'], c, x.get('hv', ''), a.get('hv', [])), 'vi': x.get('vi', ''), 'pct': w['pct'], 'hsk': w['hsk']})
+            elif len(fx) == 1:  # chỉ sửa pinyin, giữ nghĩa đã gán
+                ws.append({'w': w['w'], 'py': fx[0]['py'], 'hv': fix_hv(w['w'], c, x.get('hv', ''), a.get('hv', [])), 'vi': x.get('vi', ''), 'pct': w['pct'], 'hsk': w['hsk']})
+            else:  # hai cách đọc thông dụng, khác nghĩa: tách hai dòng, chia % theo tỷ lệ ước lượng
+                for e in fx:
+                    ws.append({'w': w['w'], 'py': e['py'], 'hv': '', 'vi': e['vi'] or x.get('vi', ''), 'pct': round(w['pct'] * e['share'], 1), 'hsk': w['hsk']})
         if ws:
             groups.append({'label': g['label'], 'words': sorted(ws, key=lambda w: -w['pct'])})
     rest = [w for w in d['words'] if w['w'] not in seen]

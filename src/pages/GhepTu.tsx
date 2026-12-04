@@ -1,8 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Volume2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { speakHanzi } from "@/lib/speech";
+import {
+  BTree, readingsOf, fmt, isOther, COLORS, OTHER, type CharData,
+} from "@/components/ghep-tu/Charts";
 import "@/styles/ghep-tu.css";
 
 /*
@@ -11,112 +14,6 @@ import "@/styles/ghep-tu.css";
 */
 
 interface IndexEntry { c: string; py: string; hsk: number | null; n: number }
-interface Word { w: string; py: string; vi: string; pct: number; hsk: number | null }
-interface Group { label: string; pct: number; words: Word[] }
-interface CharData { c: string; py: string; hsk: number | null; groups: Group[]; src: string }
-
-const COLORS = ["#D31E2A", "#2F6AA3", "#C98A12", "#3A8A5F", "#7B4FA0", "#B5547A"];
-const OTHER = "#9A8783";
-const isOther = (g: Group) => /^(nghĩa )?khác$/i.test(g.label.trim());
-const fmt = (p: number) => (p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(1)) + "%";
-
-/* ---------- Biểu đồ Sankey: chữ → nhóm nghĩa → từ ghép (độ dày dải = % tần suất) ---------- */
-
-const W = 900;
-const K = 3.4; // px cho mỗi 1%
-const SLOT = 24; // khoảng tối thiểu giữa hai nhãn từ
-const GROUP_GAP = 14;
-const X_CHAR = 40, X_GROUP = 300, X_WORD = 560, NODE_W = 12;
-
-const band = (x0: number, y0a: number, y0b: number, x1: number, y1a: number, y1b: number) => {
-  const m = (x0 + x1) / 2;
-  return `M${x0},${y0a} C${m},${y0a} ${m},${y1a} ${x1},${y1a} L${x1},${y1b} C${m},${y1b} ${m},${y0b} ${x0},${y0b} Z`;
-};
-
-function Sankey({ data, color, onHover }: {
-  data: CharData;
-  color: (gi: number) => string;
-  onHover: (t: { x: number; y: number; w: Word; g: string } | null) => void;
-}) {
-  const [hi, setHi] = useState<number | null>(null);
-  const layout = useMemo(() => {
-    let y = 16;
-    const groups = data.groups.map((g, gi) => {
-      const top = y;
-      const words = g.words.map((w) => {
-        const h = Math.max(w.pct * K, 1.5);
-        const slot = Math.max(h, SLOT);
-        const cy = y + slot / 2;
-        y += slot;
-        return { w, h, cy };
-      });
-      y += GROUP_GAP;
-      return { g, gi, top, bottom: y - GROUP_GAP, words };
-    });
-    const height = y + 4;
-    const total = data.groups.reduce((s, g) => s + g.pct, 0);
-    // nút chữ ở giữa chiều cao
-    let cy0 = height / 2 - (total * K) / 2;
-    const out = groups.map((G) => {
-      const gh = Math.max(G.g.pct * K, 2);
-      const gy = (G.top + G.bottom) / 2 - gh / 2;
-      const charA = cy0;
-      cy0 += G.g.pct * K;
-      let off = gy;
-      const links = G.words.map((W2) => {
-        const s = off;
-        off += W2.w.pct * K;
-        return { ...W2, s, e: off };
-      });
-      return { ...G, gh, gy, charA, charB: charA + G.g.pct * K, links };
-    });
-    return { height, groups: out, charTop: height / 2 - (total * K) / 2, charH: total * K };
-  }, [data]);
-
-  return (
-    <svg className="gt-svg" viewBox={`0 0 ${W} ${layout.height}`} role="img"
-      aria-label={`Biểu đồ: chữ ${data.c} chia theo nhóm nghĩa và các từ ghép`}>
-      {layout.groups.map((G) => {
-        const c = color(G.gi);
-        const dim = hi !== null && hi !== G.gi;
-        return (
-          <g key={G.gi} onMouseEnter={() => setHi(G.gi)} onMouseLeave={() => setHi(null)}>
-            <path d={band(X_CHAR + NODE_W, G.charA, G.charB, X_GROUP, G.gy, G.gy + G.g.pct * K)}
-              fill={c} stroke="none" style={{ fillOpacity: dim ? 0.12 : 0.35 }} />
-            {G.links.map((L) => (
-              <path key={L.w.w} d={band(X_GROUP + NODE_W, L.s, L.e, X_WORD, L.cy - (L.e - L.s) / 2, L.cy + (L.e - L.s) / 2)}
-                fill={c} stroke="none" style={{ fillOpacity: dim ? 0.08 : 0.25 }} />
-            ))}
-            <rect x={X_GROUP} y={G.gy} width={NODE_W} height={G.gh} rx={3} fill={c} />
-            <text className="gt-g-label" x={X_GROUP + NODE_W / 2} y={G.gy - 7} textAnchor="middle">
-              {G.g.label} · {fmt(G.g.pct)}
-            </text>
-            {G.links.map((L) => (
-              <g key={L.w.w} className="gt-w" tabIndex={0}
-                aria-label={`${L.w.w}, ${L.w.py}, ${L.w.vi}, ${fmt(L.w.pct)}`}
-                onMouseEnter={(e) => onHover({ x: e.clientX, y: e.clientY, w: L.w, g: G.g.label })}
-                onMouseMove={(e) => onHover({ x: e.clientX, y: e.clientY, w: L.w, g: G.g.label })}
-                onMouseLeave={() => onHover(null)}
-                onFocus={(e) => { const r = (e.target as SVGGElement).getBoundingClientRect(); onHover({ x: r.right, y: r.top, w: L.w, g: G.g.label }); }}
-                onBlur={() => onHover(null)}
-                onClick={() => speakHanzi(L.w.w, "zh-CN")}>
-                <rect x={X_WORD} y={L.cy - L.h / 2} width={NODE_W} height={L.h} rx={2} fill={c} />
-                <text x={X_WORD + NODE_W + 8} y={L.cy} dominantBaseline="middle">
-                  <tspan className="hz">{L.w.w}</tspan>
-                  <tspan className="py" dx={8}>{L.w.py}</tspan>
-                  <tspan className="pct" dx={8}>{fmt(L.w.pct)}</tspan>
-                </text>
-              </g>
-            ))}
-          </g>
-        );
-      })}
-      <rect x={X_CHAR} y={layout.charTop} width={NODE_W} height={layout.charH} rx={3} fill="#3A1215" />
-      <text x={X_CHAR - 8} y={layout.height / 2} textAnchor="end" dominantBaseline="middle"
-        style={{ fontFamily: '"LXGW WenKai","Noto Serif SC",serif', fontSize: 34 }}>{data.c}</text>
-    </svg>
-  );
-}
 
 /* ---------- Trang ---------- */
 
@@ -129,8 +26,7 @@ const GhepTu = () => {
   const [level, setLevel] = useState<0 | 1 | 2>(0);
   const [query, setQuery] = useState(current);
   const [msg, setMsg] = useState("");
-  const [tip, setTip] = useState<{ x: number; y: number; w: Word; g: string } | null>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const [am, setAm] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = "Ghép từ: một chữ Hán ghép thành những từ nào | NanieHSK";
@@ -141,8 +37,11 @@ const GhepTu = () => {
 
   // Chưa chọn chữ: mở sẵn chữ 学
   useEffect(() => {
-    if (!current && index?.length) setParams({ c: known.has("学") ? "学" : index[0].c }, { replace: true });
-  }, [current, index, known, setParams]);
+    if (!current && index?.length) {
+      const p = new URLSearchParams(params); p.set("c", known.has("学") ? "学" : index[0].c);
+      setParams(p, { replace: true });
+    }
+  }, [current, index, known, params, setParams]);
 
   useEffect(() => {
     if (!current) return;
@@ -156,6 +55,24 @@ const GhepTu = () => {
     return () => { alive = false; };
   }, [current]);
 
+  useEffect(() => { setAm(null); }, [current]);
+
+  const readings = useMemo(() => (data ? readingsOf(data) : null), [data]);
+  // Dữ liệu đang xem: lọc theo âm đã chọn, bỏ nhóm rỗng, tính lại % của nhóm
+  const view = useMemo<CharData | null>(() => {
+    if (!data) return null;
+    const groups = data.groups.map((g, ci) => {
+      const words = am && readings ? g.words.filter((w) => readings.of(w) === am) : g.words;
+      return { ...g, ci, words, pct: Math.round(words.reduce((s, w) => s + w.pct, 0) * 10) / 10 };
+    }).filter((g) => g.words.length);
+    return { ...data, groups };
+  }, [data, am, readings]);
+  const shownReadings = readings?.list.filter((x) => x.pct >= 0.5) ?? [];
+
+  const multi = shownReadings.length > 1;
+  const focus = multi ? am : null;
+  const amPct = focus ? readings?.list.find((x) => x.r === focus)?.pct ?? 100 : 100;
+  const color = (gi: number) => (data && isOther(data.groups[gi]) ? OTHER : COLORS[gi % COLORS.length]);
   const choose = (c: string) => { setMsg(""); setParams({ c }); };
 
   const onSearch = (e: FormEvent) => {
@@ -169,17 +86,9 @@ const GhepTu = () => {
   };
 
   const list = useMemo(() => (index ?? []).filter((e) => !level || e.hsk === level), [index, level]);
-  const color = (gi: number) => (data && isOther(data.groups[gi]) ? OTHER : COLORS[gi % COLORS.length]);
-  const rows = useMemo(() => data?.groups.flatMap((g, gi) => g.words.map((w) => ({ ...w, g: g.label, gi })))
-    .sort((a, b) => b.pct - a.pct) ?? [], [data]);
+  const rows = useMemo(() => view?.groups.flatMap((g) => g.words.map((w) => ({ ...w, g: g.label, gi: g.ci ?? 0, am: readings?.of(w) })))
+    .sort((a, b) => b.pct - a.pct) ?? [], [view, readings]);
   const maxPct = rows[0]?.pct ?? 1;
-
-  const tipPos = (() => {
-    if (!tip || !cardRef.current) return null;
-    const r = cardRef.current.getBoundingClientRect();
-    const x = Math.min(tip.x - r.left + 14, r.width - 270);
-    return { left: Math.max(8, x), top: tip.y - r.top + 14 };
-  })();
 
   return (
     <div className="gt-page" lang="vi">
@@ -223,10 +132,10 @@ const GhepTu = () => {
             <div className="gt-head">
               <div className="gt-stamp gt-hz" lang="zh-CN">{data.c}</div>
               <div>
-                <h2>{data.c} · {data.py}</h2>
+                <h2>{data.c} · {shownReadings.length > 1 ? shownReadings.map((x) => x.r).join(" / ") : data.py}</h2>
                 <div className="gt-meta">
                   {data.hsk && <span className="gt-tag">HSK {data.hsk}</span>}
-                  <span>{rows.length} từ ghép thường gặp, {data.groups.length} nhóm nghĩa</span>
+                  <span>{rows.length} từ ghép thường gặp, {view?.groups.length ?? 0} nhóm nghĩa</span>
                   <button type="button" className="gt-speak" onClick={() => speakHanzi(data.c, "zh-CN")}>
                     <Volume2 size={16} aria-hidden="true" /> Nghe
                   </button>
@@ -234,16 +143,15 @@ const GhepTu = () => {
               </div>
             </div>
 
-            <div className="gt-card" ref={cardRef} style={{ opacity: status === "loading" ? 0.5 : 1 }}>
-              <div className="gt-scroll">
-                <Sankey data={data} color={color} onHover={setTip} />
-              </div>
-              {tip && tipPos && (
-                <div className="gt-tip" style={tipPos} role="tooltip">
-                  <b lang="zh-CN">{tip.w.w}</b>
-                  {tip.w.py} · {tip.w.vi}
-                  <span>{tip.g} · {fmt(tip.w.pct)}{tip.w.hsk ? ` · HSK ${tip.w.hsk}` : ""}</span>
-                </div>
+            {focus && (
+              <p className="gt-focus">
+                Đang xem riêng âm <b>{focus}</b> ({fmt(amPct)} của chữ {data.c}). % của từ tính trong âm này.
+              </p>
+            )}
+
+            <div className="gt-card" style={{ opacity: status === "loading" ? 0.5 : 1 }}>
+              {readings && (
+                <BTree key={data.c + (focus ?? "")} data={data} rd={readings} focus={focus} multi={multi} onPick={setAm} gcolor={color} />
               )}
             </div>
 
@@ -255,7 +163,7 @@ const GhepTu = () => {
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.w}>
+                    <tr key={r.w + r.py}>
                       <td className="gt-hz" lang="zh-CN">{r.w}{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk}</span> : null}
                         <span className="gt-sub" lang="vi">{r.py}</span></td>
                       <td className="c-py">{r.py}</td>
@@ -270,7 +178,7 @@ const GhepTu = () => {
             <p className="gt-note">
               Tỷ lệ là phần của từ đó trong tổng tần suất các từ ghép được liệt kê (theo wordfreq), không phải trong cả tiếng Trung.
               Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
-              Bấm vào một từ trên biểu đồ để nghe đọc.
+              Bấm vào một từ trong các thẻ để nghe đọc.
             </p>
           </>
         )}

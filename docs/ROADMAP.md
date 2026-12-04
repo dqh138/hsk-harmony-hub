@@ -43,10 +43,11 @@ Tài liệu: `docs/design/brand-nanie.md` · Chuẩn thiết kế: artifact "Nan
 Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại). Đã đổi sang phong cách NanieHSK, nhãn từ ghép = chữ Hán + pinyin + %.
 - [x] 3.1 Chốt trải nghiệm: **chỉ tra cứu (khám phá)**, không làm trò chơi ghép
 - [~] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
-  - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,3 MB; tạm bỏ âm Hán Việt)
+  - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,2 MB; tạm bỏ âm Hán Việt). Bước 2b `fix_pinyin.py`: 131 từ nhiều cách đọc được mô hình chọn pinyin theo nghĩa (0,03 USD), 13 từ tách hai dòng; trang lọc theo âm cho chữ nhiều âm
   - [ ] Chạy HSK 3–6 (cần bổ sung danh sách từ HSK 5–6 đang trống)
-- [~] 3.3 Trang/khối Ghép từ trong app (Sankey + bảng), dùng design system
-  - [x] Trang `/ghep-tu`: chọn/gõ chữ, Sankey chữ → nhóm nghĩa → từ (chữ Hán + pinyin + %), bảng từ, bấm để nghe; có trong menu Công cụ học, /hoc và sitemap
+- [~] 3.3 Trang/khối Ghép từ trong app (cây + thẻ, bảng), dùng design system
+  - [x] Trang `/ghep-tu`: chọn/gõ chữ, bảng từ, bấm để nghe; có trong menu Công cụ học, /hoc và sitemap
+  - [x] Thử 3 kiểu (Sankey dọc, cây + thẻ, Sankey ngang), chốt **cây + thẻ**: chữ → nút lọc theo âm đọc (kèm %) → nút lọc nhóm nghĩa → thẻ mỗi nhóm (5 từ đầu, mở thêm được). Chữ nhiều âm có màn tổng quan theo âm, % của từ tính trong âm đang xem
 - [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
 - [-] 3.5 Chế độ luyện tập: bỏ (3.1 chọn chỉ tra cứu)
 - [ ] 3.6 Cụm kết hợp song ngữ (搭配: 受到约束, 遵守规则, 提高水平): pipeline offline phân tích cú pháp + chấm điểm + dịch Haiku + Hán Việt, hiển thị mục "Hay đi với" trên thẻ từ. Chỉ dữ liệu, không chấm người dùng
