@@ -100,17 +100,17 @@
 }
 @keyframes kr-river { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -200; } }
 @keyframes kr-river-b { from { stroke-dashoffset: 90; } to { stroke-dashoffset: -110; } }
-.kr-fountain { width: 0; height: 0; }
-.kr-fountain i {
-  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
-  background: #E8F6FF; box-shadow: 0 0 0 1.5px rgb(58 18 21 / 0.55);
-  animation: kr-drop 1.35s cubic-bezier(.3,.6,.6,1) infinite;
+/* Đài phun nước: một tia nước vẽ sẵn, gốc đặt đúng vòi (y = 50 trên 86, tức 58,14% chiều cao SVG),
+   co giãn theo chiều dọc quanh vòi để dâng lên rồi hạ xuống. */
+.kr-fountain { width: 7%; height: auto; translate: -50% -58.14%; overflow: visible; }
+.kr-jet { transform-origin: 35px 50px; animation: kr-jet 1.8s ease-in-out infinite alternate; }
+.kr-jet path {
+  fill: #D8F1FF; stroke: #3A1215; stroke-width: 2.2; stroke-linejoin: round;
 }
-@keyframes kr-drop {
-  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-  10% { opacity: 1; }
-  45% { transform: translate(calc(var(--dx) * 10px), -22px) scale(1); }
-  100% { transform: translate(calc(var(--dx) * 22px), 14px) scale(0.7); opacity: 0; }
+.kr-jet .kr-jet-shine { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+@keyframes kr-jet {
+  from { scale: 1 0.72; }
+  to { scale: 1 1.04; }
 }
 
 /* Tiêu đề ở giữa, mờ dần khi cuộn */

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { FEATURES } from "@/data/features";
 import "@/styles/karl.css";
@@ -93,12 +93,19 @@ const DemoKarl = () => {
                 <path d="M0 1029 L42 1036 L83 1032 L125 1050 L156 1057 L197 1106 L239 1155 L281 1130 L322 1128 L364 1158 L405 1156 L436 1169 L478 1197 L520 1193 L561 1204 L603 1267 L644 1274 L686 1281 L717 1274 L758 1264 L810 1260" />
                 <path className="kr-river-b" d="M0 1054 L42 1061 L83 1057 L125 1075 L156 1082 L197 1131 L239 1180 L281 1155 L322 1154 L364 1183 L405 1182 L436 1194 L478 1222 L520 1218 L561 1229 L603 1292 L644 1299 L686 1306 L717 1299 L758 1289 L810 1285" />
               </svg>
-              {/* Đài phun nước: các giọt nước bắn lên rồi rơi xuống bồn */}
-              <span className="kr-fountain" style={{ left: "52%", top: "60.5%" }}>
-                {[-1, -0.5, 0, 0.5, 1].map((d, i) => (
-                  <i key={i} style={{ "--dx": d, animationDelay: `${-i * 0.27}s` } as CSSProperties} />
-                ))}
-              </span>
+              {/* Đài phun nước: tia nước vẽ sẵn (viền mực, màu phẳng) dâng lên hạ xuống */}
+              <svg
+                className="kr-fountain"
+                viewBox="0 0 70 86"
+                style={{ left: "52%", top: "60.5%" }}
+                aria-hidden="true"
+              >
+                <g className="kr-jet">
+                  <path d="M30 52 C30.5 42 31 34 30.5 26 L39.5 26 C39 34 39.5 42 40 52 Z" />
+                  <path d="M35 14 C23 14 12 22 8 38 C5 50 4 64 3 78 C2.8 82 8 82 8.3 78 C9.5 62 13 46 22 36 C26 31 30 29 35 29 C40 29 44 31 48 36 C57 46 60.5 62 61.7 78 C62 82 67.2 82 67 78 C66 64 65 50 62 38 C58 22 47 14 35 14 Z" />
+                  <path className="kr-jet-shine" d="M11 54 C12.5 42 16.5 33 24 27 M35 47 L35 33" />
+                </g>
+              </svg>
             </div>
           </div>
 
