@@ -93,13 +93,17 @@ const DemoKarl = () => {
                 <path d="M0 1029 L42 1036 L83 1032 L125 1050 L156 1057 L197 1106 L239 1155 L281 1130 L322 1128 L364 1158 L405 1156 L436 1169 L478 1197 L520 1193 L561 1204 L603 1267 L644 1274 L686 1281 L717 1274 L758 1264 L810 1260" />
                 <path className="kr-river-b" d="M0 1054 L42 1061 L83 1057 L125 1075 L156 1082 L197 1131 L239 1180 L281 1155 L322 1154 L364 1183 L405 1182 L436 1194 L478 1222 L520 1218 L561 1229 L603 1292 L644 1299 L686 1306 L717 1299 L758 1289 L810 1285" />
               </svg>
-              {/* Đài phun nước: tách các nét nước có sẵn trong ảnh thành một lớp riêng
-                  (lớp nền đã xóa nét nước nằm dưới), rồi cho lớp nước dâng lên hạ xuống.
-                  Hộp 96×86 tại (484, 834) trên ảnh gốc 1036×1400. */}
-              <span className="kr-fountain" aria-hidden="true">
-                <img src="/landing/scene/pho-dai-phun-nen.png" alt="" draggable={false} />
-                <img className="kr-jet" src="/landing/scene/pho-dai-phun-nuoc.png" alt="" draggable={false} />
-              </span>
+              {/* Đài phun nước: vệt sáng chạy dọc các nét nước có sẵn trong ảnh, từ vòi
+                  ra rồi rơi xuống bồn, lặp mãi như dòng sông. Khuôn pho-dai-phun-nuoc.png
+                  giữ vệt chỉ nằm trên nét nước. Hộp 96×86 tại (484, 834) trên ảnh gốc. */}
+              <svg className="kr-fountain" viewBox="0 0 96 86" aria-hidden="true">
+                <path d="M47 14 L43 12 L36 15 L29 19 L26 26 L25 34" />
+                <path d="M55 15 L59 11 L66 7 L73 9 L78 16 L81 24 L83 33 L86 45 L89 56" />
+                <path d="M20 30 L14 37 L10 45" />
+                <path d="M16 46 L15 68" />
+                <path d="M24 62 L26 82" />
+                <path d="M79 63 L80 80" />
+              </svg>
             </div>
           </div>
 
