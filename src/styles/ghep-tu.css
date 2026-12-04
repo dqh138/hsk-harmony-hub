@@ -142,3 +142,16 @@
 /* 7 nút cấp HSK: cho cuộn ngang trên màn hẹp */
 .gt-pick-head .gt-seg { max-width: 100%; overflow-x: auto; }
 .gt-pick-head .gt-seg button { white-space: nowrap; }
+/* Thanh kéo % tối thiểu + mốc gợi ý */
+.gt-range { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 4px 0 14px; font-size: 14px; color: var(--gt-muted); }
+.gt-range label b { color: var(--gt-ink); }
+.gt-range-track { position: relative; width: min(380px, 100%); padding: 0 14px 22px; box-sizing: border-box; }
+.gt-range input { width: 100%; margin: 0; accent-color: var(--gt-red); cursor: pointer; }
+.gt-range input:focus-visible { outline: 3px solid var(--gt-deep); outline-offset: 4px; border-radius: 6px; }
+.gt-range-marks { position: absolute; left: 22px; right: 22px; bottom: 0; height: 20px; }
+.gt-range-marks button { all: unset; position: absolute; top: 0; transform: translateX(-50%); cursor: pointer; font-size: 12px; white-space: nowrap; color: var(--gt-muted); padding: 1px 4px; border-radius: 6px; }
+.gt-range-marks button::before { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 4px; background: var(--gt-line); }
+.gt-range-marks button[aria-pressed="true"] { color: var(--gt-red); font-weight: 700; }
+.gt-range-marks button:hover { color: var(--gt-ink); }
+.gt-range-marks button:focus-visible { outline: 2px solid var(--gt-deep); }
+@media (max-width: 640px) { .gt-range { justify-content: flex-start; } .gt-range-track { width: 100%; } }

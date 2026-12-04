@@ -146,16 +146,28 @@ function GroupCard({ label, disp, color, words, total }: { label: string; disp: 
 }
 
 /** Lọc từ theo % tối thiểu (bớt từ hiếm, nhất là ở nhóm "khác") */
-export const MIN_OPTS = [0, 0.5, 1, 2];
+/** Thanh kéo 0–3% (bước 0,1) kèm các mốc gợi ý bấm được */
+export const MIN_MAX = 3;
+export const MIN_MARKS = [0, 0.5, 1, 2, 3];
+const vn = (v: number) => String(Math.round(v * 10) / 10).replace(".", ",");
 function MinPct({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  const id = useId();
   return (
-    <div className="gt-am" role="group" aria-label="Chỉ hiện từ chiếm từ bao nhiêu % trở lên">
-      <span>Chỉ hiện từ chiếm:</span>
-      {MIN_OPTS.map((v) => (
-        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>
-          {v ? `≥ ${String(v).replace(".", ",")}%` : "Tất cả"}
-        </button>
-      ))}
+    <div className="gt-range">
+      <label htmlFor={id}>Chỉ hiện từ chiếm <b>{value ? `≥ ${vn(value)}%` : "tất cả"}</b></label>
+      <div className="gt-range-track">
+        <input id={id} type="range" min={0} max={MIN_MAX} step={0.1} value={value}
+          aria-valuetext={value ? `từ ${vn(value)}% trở lên` : "hiện tất cả"}
+          onChange={(e) => onChange(Number(e.target.value))} />
+        <div className="gt-range-marks">
+          {MIN_MARKS.map((v) => (
+            <button key={v} type="button" aria-pressed={Math.abs(value - v) < 0.05} style={{ left: `${(v / MIN_MAX) * 100}%` }}
+              onClick={() => onChange(v)} aria-label={v ? `Từ ${vn(v)}% trở lên` : "Hiện tất cả"}>
+              {v ? `${vn(v)}%` : "0"}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -201,11 +213,10 @@ export function BTree({ data, rd, focus, multi, onPick, gcolor, minPct, onMinPct
       <div className="gt-b">
         <div className="gt-b-root"><span className="gt-hz" lang="zh-CN">{data.c}</span></div>
         {readingChips}
-        {minRow}
         <div className="gt-b-grid">
           {rd.list.map((x, i) => {
             const ws = all.filter((w) => rd.of(w) === x.r).sort((a, b) => b.pct - a.pct);
-            const top = ws.map((w) => ({ w, disp: (w.pct / x.pct) * 100 })).filter((r) => r.disp >= minPct).slice(0, 6);
+            const top = ws.map((w) => ({ w, disp: (w.pct / x.pct) * 100 })).slice(0, 6);
             return (
               <section key={x.r} className="gt-b-card" style={{ borderTopColor: readColor(i) }}>
                 <header><span className="gt-dot" style={{ background: readColor(i) }} /><b>{x.r}</b><span>{fmt(x.pct)} của chữ {data.c}</span></header>
