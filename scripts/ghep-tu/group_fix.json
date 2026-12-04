@@ -1,0 +1,458 @@
+{
+ "三": {
+  "三八|sān bā": "số ba",
+  "三星|sān xīng": "số ba"
+ },
+ "不": {
+  "不了|bù le": "phủ định"
+ },
+ "丝": {
+  "粉丝|fěn sī": "sợi, dạng sợi"
+ },
+ "乓": {
+  "乒乓球|pīng pāng qiú": "Âm thanh"
+ },
+ "了": {
+  "不了|bù le": "trợ từ, ngữ khí"
+ },
+ "享": {
+  "享年|xiǎng nián": "hưởng thụ"
+ },
+ "今": {
+  "今后|jīn hòu": "hiện nay, bây giờ"
+ },
+ "从": {
+  "何去何从|hé qù hé cóng": "theo, phục tùng"
+ },
+ "件": {
+  "硬件|yìng jiàn": "linh kiện, vật phẩm"
+ },
+ "倒": {
+  "倒车|dào chē": "đảo ngược",
+  "倒车|dǎo chē": "đảo ngược"
+ },
+ "倾": {
+  "倾倒|qīng dào": "đổ ra, dồn hết"
+ },
+ "储": {
+  "外汇储备|wài huì chǔ bèi": "tích trữ"
+ },
+ "像": {
+  "偶像|ǒu xiàng": "chân dung, tượng"
+ },
+ "儿": {
+  "模特儿|mó tè r": "hậu tố ghép"
+ },
+ "先": {
+  "先知|xiān zhī": "trước, đầu tiên"
+ },
+ "分": {
+  "分歧|fēn qí": "chia, tách"
+ },
+ "刺": {
+  "刺绣|cì xiù": "đâm, chích"
+ },
+ "动": {
+  "运动员|yùn dòng yuán": "chuyển động"
+ },
+ "劳": {
+  "不劳而获|bù láo ér huò": "lao động"
+ },
+ "千": {
+  "千古|qiān gǔ": "vô số, rất nhiều"
+ },
+ "即": {
+  "转瞬即逝|zhuǎn shùn jí shì": "ngay lập tức"
+ },
+ "叉": {
+  "叉烧|chā shāo": "dụng cụ chĩa"
+ },
+ "双": {
+  "双语|shuāng yǔ": "hai, đôi",
+  "双飞|shuāng fēi": "hai, đôi"
+ },
+ "古": {
+  "古今|gǔ jīn": "xưa, cổ xưa"
+ },
+ "只": {
+  "只怕|zhǐ pà": "chỉ, duy nhất"
+ },
+ "右": {
+  "左右|zuǒ yòu": "bên phải"
+ },
+ "同": {
+  "同行|tóng xíng": "cùng nhau"
+ },
+ "后": {
+  "后果|hòu guǒ": "sau, về sau"
+ },
+ "吸": {
+  "血吸虫|xuè xī chóng": "hút, mút"
+ },
+ "命": {
+  "命案|mìng àn": "sinh mạng"
+ },
+ "响": {
+  "交响|jiāo xiǎng": "âm thanh",
+  "交响乐|jiāo xiǎng yuè": "âm thanh",
+  "交响曲|jiāo xiǎng qǔ": "âm thanh"
+ },
+ "唱": {
+  "吟唱|yín chàng": "ca hát"
+ },
+ "围": {
+  "围棋|wéi qí": "vây quanh"
+ },
+ "增": {
+  "增生|zēng shēng": "tăng lên, gia tăng"
+ },
+ "壁": {
+  "壁球|bì qiú": "bức tường"
+ },
+ "大": {
+  "长大|zhǎng dà": "lớn; to"
+ },
+ "失": {
+  "不失|bù shī": "mất đi",
+  "得失|dé shī": "mất đi"
+ },
+ "好": {
+  "好不好|hǎo bu hǎo": "tốt, đẹp",
+  "看好|kàn hǎo": "tốt, đẹp",
+  "看好|kān hǎo": "tốt, đẹp",
+  "还好|hái hǎo": "tốt, đẹp"
+ },
+ "娘": {
+  "伪娘|wěi niáng": "cô gái, phụ nữ trẻ"
+ },
+ "客": {
+  "客房|kè fáng": "người khách",
+  "客栈|kè zhàn": "người khách"
+ },
+ "寒": {
+  "寒蝉|hán chán": "lạnh"
+ },
+ "小": {
+  "小区|xiǎo qū": "nhỏ bé",
+  "小米|xiǎo mǐ": "nhỏ bé"
+ },
+ "屁": {
+  "小屁孩|xiǎo pì hái": "đít, mông"
+ },
+ "山": {
+  "山寨|shān zhài": "núi",
+  "山羊|shān yáng": "núi"
+ },
+ "平": {
+  "平原|píng yuán": "bằng phẳng"
+ },
+ "并": {
+  "并肩作战|bìng jiān zuò zhàn": "cùng lúc, song song"
+ },
+ "店": {
+  "便利商店|biàn lì shāng diàn": "cửa hàng"
+ },
+ "形": {
+  "地形|dì xíng": "hình dạng"
+ },
+ "彩": {
+  "彩蛋|cǎi dàn": "màu sắc"
+ },
+ "态": {
+  "变态|biàn tài": "trạng thái"
+ },
+ "息": {
+  "瞬息万变|shùn xī wàn biàn": "hơi thở"
+ },
+ "慢": {
+  "慢慢来|màn màn lái": "chậm chạp"
+ },
+ "我": {
+  "我操|wǒ cào": "ngôi xưng (tôi, ta)"
+ },
+ "所": {
+  "所长|suǒ cháng": "cái mà",
+  "所长|suǒ zhǎng": "nơi chốn"
+ },
+ "扁": {
+  "扁担|biǎn dan": "phẳng, dẹt"
+ },
+ "打": {
+  "打扰|dǎ rǎo": "làm, tiến hành",
+  "打招呼|dǎ zhāo hu": "làm, tiến hành"
+ },
+ "托": {
+  "托儿|tuō ér": "ủy thác, giao phó"
+ },
+ "抗": {
+  "不可抗力|bù kě kàng lì": "chống cự, đối kháng"
+ },
+ "抢": {
+  "抢劫案|qiǎng jié àn": "cướp, đoạt"
+ },
+ "拍": {
+  "拍马屁|pāi mǎ pì": "Vỗ, đập"
+ },
+ "提": {
+  "提名|tí míng": "đưa ra, nêu",
+  "提要|tí yào": "đưa ra, nêu",
+  "相提并论|xiāng tí bìng lùn": "đưa ra, nêu"
+ },
+ "搞": {
+  "搞基|gǎo jī": "làm, thực hiện"
+ },
+ "撞": {
+  "撞球|zhuàng qiú": "va đụng"
+ },
+ "支": {
+  "不支|bù zhī": "chống đỡ"
+ },
+ "改": {
+  "改选|gǎi xuǎn": "thay đổi"
+ },
+ "斑": {
+  "耀斑|yào bān": "đốm, vết"
+ },
+ "旧": {
+  "旧约|jiù yuē": "cũ, đã qua"
+ },
+ "智": {
+  "智囊团|zhì náng tuán": "trí tuệ",
+  "智库|zhì kù": "trí tuệ"
+ },
+ "朝": {
+  "朝阳|cháo yáng": "hướng về"
+ },
+ "杆": {
+  "杆子|gǎn zi": "thanh, gậy"
+ },
+ "条": {
+  "一条龙|yī tiáo lóng": "vật dài, mảnh"
+ },
+ "板": {
+  "板球|bǎn qiú": "tấm ván, mặt phẳng"
+ },
+ "极": {
+  "极权|jí quán": "tột cùng, cực điểm"
+ },
+ "染": {
+  "染色体|rǎn sè tǐ": "nhuộm màu"
+ },
+ "正": {
+  "正好|zhèng hǎo": "đúng, chuẩn xác",
+  "正当|zhèng dāng": "đúng, chuẩn xác"
+ },
+ "残": {
+  "残局|cán jú": "còn sót, tàn dư",
+  "苟延残喘|gǒu yán cán chuǎn": "còn sót, tàn dư"
+ },
+ "沙": {
+  "一盘散沙|yī pán sǎn shā": "cát"
+ },
+ "河": {
+  "河童|hé tóng": "dòng sông",
+  "河蟹|hé xiè": "dòng sông"
+ },
+ "泥": {
+  "泥鳅|ní qiu": "bùn đất"
+ },
+ "测": {
+  "不测|bù cè": "đoán, dự đoán"
+ },
+ "浮": {
+  "浮云|fú yún": "nổi trên nước/không khí"
+ },
+ "淡": {
+  "淡出|dàn chū": "nhạt, loãng"
+ },
+ "港": {
+  "港区|gǎng qū": "Bến cảng"
+ },
+ "溶": {
+  "溶血|róng xuè": "hòa tan"
+ },
+ "灌": {
+  "灌篮|guàn lán": "rót, đổ vào"
+ },
+ "炉": {
+  "出炉|chū lú": "lò, bếp",
+  "另起炉灶|lìng qǐ lú zào": "lò, bếp"
+ },
+ "物": {
+  "刊物|kān wù": "đồ vật, sự vật"
+ },
+ "独": {
+  "独白|dú bái": "một mình"
+ },
+ "猪": {
+  "猪仔|zhū zǎi": "lợn (động vật)"
+ },
+ "珠": {
+  "珠算|zhū suàn": "hạt, viên tròn"
+ },
+ "用": {
+  "引用|yǐn yòng": "sử dụng",
+  "用力|yòng lì": "sử dụng"
+ },
+ "田": {
+  "沧海桑田|cāng hǎi sāng tián": "ruộng đồng",
+  "田鼠|tián shǔ": "ruộng đồng"
+ },
+ "白": {
+  "白雪|bái xuě": "màu trắng"
+ },
+ "皇": {
+  "沙皇|shā huáng": "vua, hoàng gia"
+ },
+ "盾": {
+  "矛盾|máo dùn": "cái khiên",
+  "自相矛盾|zì xiāng máo dùn": "cái khiên"
+ },
+ "看": {
+  "看好|kàn hǎo": "coi là, đánh giá",
+  "看好|kān hǎo": "trông nom, chăm sóc"
+ },
+ "真": {
+  "写真|xiě zhēn": "thật, chân thật"
+ },
+ "短": {
+  "长短|cháng duǎn": "ngắn"
+ },
+ "禁": {
+  "禁用|jīn yòng": "ngăn cấm"
+ },
+ "穿": {
+  "穿山甲|chuān shān jiǎ": "xuyên qua",
+  "穿越时空|chuān yuè shí kōng": "xuyên qua"
+ },
+ "筑": {
+  "债台高筑|zhài tái gāo zhù": "xây dựng"
+ },
+ "筹": {
+  "更胜一筹|gèng shèng yī chóu": "thẻ đếm, đặt cược"
+ },
+ "箱": {
+  "车箱|chē xiāng": "hộp, thùng"
+ },
+ "粉": {
+  "毒奶粉|dú nǎi fěn": "bột, phấn"
+ },
+ "素": {
+  "素数|sù shù": "nguyên tố; yếu tố"
+ },
+ "红": {
+  "红线|hóng xiàn": "màu đỏ"
+ },
+ "纯": {
+  "纯利|chún lì": "thuần túy, hoàn toàn"
+ },
+ "纹": {
+  "纹章|wén zhāng": "hoa văn"
+ },
+ "结": {
+  "结婚|jié hūn": "liên kết",
+  "结识|jié shí": "liên kết"
+ },
+ "缓": {
+  "缓刑|huǎn xíng": "trì hoãn"
+ },
+ "羞": {
+  "遮羞布|zhē xiū bù": "nhục nhã, hổ thẹn"
+ },
+ "臂": {
+  "失之交臂|shī zhī jiāo bì": "cánh tay"
+ },
+ "良": {
+  "良民|liáng mín": "lương thiện, đạo đức"
+ },
+ "苍": {
+  "苍蝇|cāng ying": "màu xanh xám"
+ },
+ "荒": {
+  "落荒而逃|luò huāng ér táo": "vùng hoang vắng"
+ },
+ "蓝": {
+  "景泰蓝|jǐng tài lán": "màu xanh lam",
+  "蓝皮书|lán pí shū": "màu xanh lam"
+ },
+ "行": {
+  "同行|tóng xíng": "đi lại, di chuyển"
+ },
+ "补": {
+  "补时|bǔ shí": "bổ sung",
+  "补血|bǔ xuè": "bổ sung"
+ },
+ "袋": {
+  "眼袋|yǎn dài": "túi, bao"
+ },
+ "角": {
+  "口角|kǒu jué": "tranh đua"
+ },
+ "触": {
+  "突触|tū chù": "chạm, tiếp xúc"
+ },
+ "订": {
+  "修订本|xiū dìng běn": "sửa, hiệu đính"
+ },
+ "诸": {
+  "诸生|zhū shēng": "các, mọi, nhiều"
+ },
+ "调": {
+  "空调|kōng tiáo": "điều chỉnh",
+  "调教|tiáo jiào": "điều chỉnh",
+  "调配|diào pèi": "điều chỉnh",
+  "调配|tiáo pèi": "điều chỉnh"
+ },
+ "辨": {
+  "分辨率|fēn biàn lǜ": "phân biệt",
+  "高分辨率|gāo fēn biàn lǜ": "phân biệt"
+ },
+ "迹": {
+  "绝迹|jué jì": "dấu vết",
+  "销声匿迹|xiāo shēng nì jì": "dấu vết"
+ },
+ "遗": {
+  "无遗|wú yí": "mất, bỏ sót"
+ },
+ "配": {
+  "调配|tiáo pèi": "phối hợp, ghép đôi"
+ },
+ "随": {
+  "随笔|suí bǐ": "tùy ý"
+ },
+ "雷": {
+  "雷鸟|léi niǎo": "sấm sét"
+ },
+ "青": {
+  "青蛙|qīng wā": "màu xanh",
+  "青龙|qīng lóng": "màu xanh"
+ },
+ "风": {
+  "风水|fēng shuǐ": "gió"
+ },
+ "饭": {
+  "饭桶|fàn tǒng": "cơm; thức ăn",
+  "饭盒|fàn hé": "cơm; thức ăn"
+ },
+ "香": {
+  "麝香|shè xiāng": "mùi thơm"
+ },
+ "骨": {
+  "毛骨悚然|máo gǔ sǒng rán": "xương",
+  "粉身碎骨|fěn shēn suì gǔ": "xương"
+ },
+ "黄": {
+  "大黄蜂|dà huáng fēng": "màu vàng",
+  "黄牛|huáng niú": "màu vàng",
+  "黄疸|huáng dǎn": "màu vàng",
+  "黄菊|huáng jú": "màu vàng",
+  "黄蜂|huáng fēng": "màu vàng",
+  "黄豆|huáng dòu": "màu vàng",
+  "黄酒|huáng jiǔ": "màu vàng",
+  "黄鳝|huáng shàn": "màu vàng"
+ },
+ "黑": {
+  "黑体|hēi tǐ": "màu đen",
+  "黑子|hēi zǐ": "màu đen"
+ }
+}

@@ -27,6 +27,8 @@ const GhepTu = () => {
   const [query, setQuery] = useState(current);
   const [msg, setMsg] = useState("");
   const [am, setAm] = useState<string | null>(null);
+  // Ngưỡng % tối thiểu để hiện một từ (giống bộ lọc bản cũ), tránh nhóm "khác" dài vì nhiều từ hiếm
+  const [minPct, setMinPct] = useState(0.5);
 
   useEffect(() => {
     document.title = "Ghép từ: một chữ Hán ghép thành những từ nào | NanieHSK";
@@ -89,6 +91,7 @@ const GhepTu = () => {
   const rows = useMemo(() => view?.groups.flatMap((g) => g.words.map((w) => ({ ...w, g: g.label, gi: g.ci ?? 0, am: readings?.of(w) })))
     .sort((a, b) => b.pct - a.pct) ?? [], [view, readings]);
   const maxPct = rows[0]?.pct ?? 1;
+  const shownRows = rows.filter((r) => (focus ? (r.pct / amPct) * 100 : r.pct) >= minPct);
 
   return (
     <div className="gt-page" lang="vi">
@@ -151,9 +154,14 @@ const GhepTu = () => {
 
             <div className="gt-card" style={{ opacity: status === "loading" ? 0.5 : 1 }}>
               {readings && (
-                <BTree key={data.c + (focus ?? "")} data={data} rd={readings} focus={focus} multi={multi} onPick={setAm} gcolor={color} />
+                <BTree key={data.c + (focus ?? "")} data={data} rd={readings} focus={focus} multi={multi} onPick={setAm} gcolor={color}
+                  minPct={minPct} onMinPct={setMinPct} />
               )}
             </div>
+            <p className="gt-b-hidden">
+              <b>Tỷ lệ</b> là tỷ lệ xuất hiện: % cạnh <b>nhóm nghĩa</b> là tổng tỷ lệ của các từ trong nhóm, % cạnh <b>từng từ</b> là phần của riêng từ đó,
+              cả hai tính trên tổng số lần xuất hiện của mọi từ ghép với chữ {data.c}{focus ? ` mang âm ${focus}` : ""}.
+            </p>
 
             <h2 className="gt-sec">Bảng các từ</h2>
             <div className="gt-table-wrap">
@@ -162,7 +170,7 @@ const GhepTu = () => {
                   <tr><th>Từ</th><th className="c-py">Pinyin</th><th>Nghĩa</th><th className="c-g">Nhóm nghĩa</th><th className="num">Tỷ lệ</th></tr>
                 </thead>
                 <tbody>
-                  {rows.map((r) => (
+                  {shownRows.map((r) => (
                     <tr key={r.w + r.py}>
                       <td className="gt-hz" lang="zh-CN">{r.w}{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk}</span> : null}
                         <span className="gt-sub" lang="vi">{r.py}</span></td>
@@ -175,8 +183,14 @@ const GhepTu = () => {
                 </tbody>
               </table>
             </div>
+            {shownRows.length < rows.length && (
+              <p className="gt-b-hidden">
+                Bảng đang ẩn {rows.length - shownRows.length} từ chiếm dưới {String(minPct).replace(".", ",")}%.{" "}
+                <button type="button" className="gt-b-more gt-inline" onClick={() => setMinPct(0)}>Hiện tất cả</button>
+              </p>
+            )}
             <p className="gt-note">
-              Tỷ lệ là phần của từ đó trong tổng tần suất các từ ghép được liệt kê (theo wordfreq), không phải trong cả tiếng Trung.
+              Tỷ lệ là tỷ lệ xuất hiện (theo wordfreq): của nhóm nghĩa là tổng các từ trong nhóm, của từng từ là phần riêng từ đó, đều tính trong tổng các từ ghép được liệt kê, không phải trong cả tiếng Trung.
               Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0); danh sách từ HSK 5–6 theo complete-hsk-vocabulary (MIT). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
               Bấm vào một từ trong các thẻ để nghe đọc.
             </p>

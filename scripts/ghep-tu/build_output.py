@@ -61,6 +61,10 @@ def fix_hv(word, c, hv, char_hv):
     if len(s) == len(word) and s[word.index(c)].lower() in [h.lower() for h in char_hv]: return hv
     parts = [(char_hv if ch == c else CHAR_HV.get(ch) or [None])[0] for ch in word]
     return ' '.join(parts) if all(parts) else ''
+_gf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'group_fix.json')
+GROUP_FIX = json.load(open(_gf, encoding='utf-8')) if os.path.exists(_gf) else {}
+_wf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'word_fix.json')
+WORD_EDIT = json.load(open(_wf, encoding='utf-8')) if os.path.exists(_wf) else {}
 index, skipped = [], []
 for c, d in data.items():
     p = os.path.join(ANN, f'{ord(c):x}.json')
@@ -91,6 +95,24 @@ for c, d in data.items():
         other = next((g for g in groups if g['label'].lower() in ('khác', 'nghĩa khác')), None)
         if not other: other = {'label': 'khác', 'words': []}; groups.append(other)
         other['words'] += [{'w': w['w'], 'py': w['py'], 'hv': '', 'vi': '', 'pct': w['pct'], 'hsk': w['hsk']} for w in rest]
+    # Chuyển nhóm theo group_fix.json (đã duyệt sau khi Jev kiểm tra): {chữ: {"từ|pinyin": "tên nhóm"}}
+    for key, label in GROUP_FIX.get(c, {}).items():
+        dst = next((g for g in groups if g['label'] == label), None)
+        if not dst: continue
+        for g in groups:
+            hit = [w for w in g['words'] if f"{w['w']}|{w['py']}" == key]
+            if hit and g is not dst:
+                g['words'] = [w for w in g['words'] if w not in hit]
+                dst['words'] += hit
+    groups = [g for g in groups if g['words']]
+    # Sửa nghĩa / pinyin theo từ (word_fix.json, đã duyệt sau khi Jev kiểm tra): {"từ|pinyin": {"vi": ..., "py": ...}}
+    for g in groups:
+        for w in g['words']:
+            fx2 = WORD_EDIT.get(f"{w['w']}|{w['py']}")
+            if fx2:
+                if fx2.get('vi'): w['vi'] = fx2['vi']
+                if fx2.get('py'): w['py'] = fx2['py']
+    for g in groups: g['words'].sort(key=lambda w: -w['pct'])
     for g in groups: g['pct'] = round(sum(w['pct'] for w in g['words']), 1)
     groups.sort(key=lambda g: (g['label'].lower() in ('khác', 'nghĩa khác'), -g['pct']))
     py = d['py']

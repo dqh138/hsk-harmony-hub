@@ -45,10 +45,12 @@ Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần
 - [x] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
   - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,2 MB; tạm bỏ âm Hán Việt). Bước 2b `fix_pinyin.py`: 131 từ nhiều cách đọc được mô hình chọn pinyin theo nghĩa (0,03 USD), 13 từ tách hai dòng; trang lọc theo âm cho chữ nhiều âm
   - [x] Chạy HSK 3–6: sửa lỗi đọc file từ vựng HSK 3–4 (chữ Hán ghi dạng mã `\uXXXX` hoặc trong backtick); HSK 5–6 lấy danh sách HSK 2.0 từ complete-hsk-vocabulary (MIT) qua `HSK_EXTRA`, vì app chưa có từ vựng HSK 5–6. Tổng 2.495 chữ HSK 1–6 trong `public/ghep-tu/` (4,4 MB), bỏ 138 chữ chỉ có dưới 2 từ ghép (vd 尴, 尬, 徘). Chi phí lượt này ~2,04 USD (Haiku 5.5, gồm bước chọn pinyin 0,03 USD)
+  - [x] Kiểm tra chất lượng bằng Jev (jev-latest), **chỉ để gắn cờ, không chia nhóm**: thử cho Jev chia nhóm thì kém Haiku (gom về nhóm rộng nhất). Soát 41.258 từ, khớp Haiku 86,6%, 0,44 USD. Áp dụng có duyệt: `group_fix.json` (182 từ chuyển nhóm: từ ở "khác" Jev chắc ≥ 0,9 và dòng tách pinyin bị xếp nhầm) và `word_fix.json` (~85 nghĩa: 43 nghĩa trống, nghĩa sai rõ; giữ nghĩa lóng, ghi "(lóng)"). 721 chỗ Jev bất đồng mạnh còn lại chưa xử lý
   - [ ] Khi app có từ vựng HSK 5–6 chính thức: chạy lại bước 1 và 3 (không tốn tiền) để nhãn HSK của từ khớp danh sách app
 - [~] 3.3 Trang/khối Ghép từ trong app (cây + thẻ, bảng), dùng design system
   - [x] Trang `/ghep-tu`: chọn/gõ chữ, bảng từ, bấm để nghe; có trong menu Công cụ học, /hoc và sitemap
   - [x] Thử 3 kiểu (Sankey dọc, cây + thẻ, Sankey ngang), chốt **cây + thẻ**: chữ → nút lọc theo âm đọc (kèm %) → nút lọc nhóm nghĩa → thẻ mỗi nhóm (5 từ đầu, mở thêm được). Chữ nhiều âm có màn tổng quan theo âm, % của từ tính trong âm đang xem
+  - [x] Bộ lọc "Chỉ hiện từ chiếm" (Tất cả / ≥ 0,5% / ≥ 1% / ≥ 2%, mặc định 0,5%) cho cả thẻ và bảng, có dòng báo số từ đang ẩn và nút hiện tất cả
 - [ ] 3.4 Nối với các phần khác: popover tra từ, trang từ vựng, sổ tay từ
 - [-] 3.5 Chế độ luyện tập: bỏ (3.1 chọn chỉ tra cứu)
 - [ ] 3.6 Cụm kết hợp song ngữ (搭配: 受到约束, 遵守规则, 提高水平): pipeline offline phân tích cú pháp + chấm điểm + dịch Haiku + Hán Việt, hiển thị mục "Hay đi với" trên thẻ từ. Chỉ dữ liệu, không chấm người dùng

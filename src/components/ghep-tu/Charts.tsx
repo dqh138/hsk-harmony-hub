@@ -127,14 +127,14 @@ function WordRows({ words, max, color, onPickWord }: { words: { w: Word; disp: n
 
 /** Thẻ một nhóm nghĩa: hiện 5 từ đầu, bấm để mở hết */
 const SHOW = 5;
-function GroupCard({ label, disp, color, words }: { label: string; disp: number; color: string; words: { w: Word; disp: number }[] }) {
+function GroupCard({ label, disp, color, words, total }: { label: string; disp: number; color: string; words: { w: Word; disp: number }[]; total: number }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const shown = open ? words : words.slice(0, SHOW);
   const hidden = words.length - SHOW;
   return (
     <section className="gt-b-card" style={{ borderTopColor: color }}>
-      <header><span className="gt-dot" style={{ background: color }} /><b>{label}</b><span>{fmt(disp)} · {words.length} từ</span></header>
+      <header><span className="gt-dot" style={{ background: color }} /><b>{label}</b><span>{fmt(disp)} · {words.length < total ? `${words.length}/${total}` : total} từ</span></header>
       <div id={id}><WordRows words={shown} max={words[0]?.disp ?? 1} color={color} /></div>
       {hidden > 0 && (
         <button type="button" className="gt-b-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
@@ -142,6 +142,21 @@ function GroupCard({ label, disp, color, words }: { label: string; disp: number;
         </button>
       )}
     </section>
+  );
+}
+
+/** Lọc từ theo % tối thiểu (bớt từ hiếm, nhất là ở nhóm "khác") */
+export const MIN_OPTS = [0, 0.5, 1, 2];
+function MinPct({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="gt-am" role="group" aria-label="Chỉ hiện từ chiếm từ bao nhiêu % trở lên">
+      <span>Chỉ hiện từ chiếm:</span>
+      {MIN_OPTS.map((v) => (
+        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>
+          {v ? `≥ ${String(v).replace(".", ",")}%` : "Tất cả"}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -163,9 +178,17 @@ function Chips<T extends string>({ label, items, value, onChange, allLabel }: {
   );
 }
 
-export function BTree({ data, rd, focus, multi, onPick, gcolor }: {
+export function BTree({ data, rd, focus, multi, onPick, gcolor, minPct, onMinPct }: {
   data: CharData; rd: Readings; focus: string | null; multi: boolean; onPick: (r: string | null) => void; gcolor: (ci: number) => string;
+  minPct: number; onMinPct: (v: number) => void;
 }) {
+  const minRow = <MinPct value={minPct} onChange={onMinPct} />;
+  const hiddenNote = (n: number) => n > 0 ? (
+    <p className="gt-b-hidden">
+      Đang ẩn {n} từ chiếm dưới {String(minPct).replace(".", ",")}%.{" "}
+      <button type="button" className="gt-b-more gt-inline" onClick={() => onMinPct(0)}>Hiện tất cả</button>
+    </p>
+  ) : null;
   const [gsel, setGsel] = useState<string | null>(null);
   const readingChips = multi ? (
     <Chips label="Âm đọc" allLabel="Tất cả các âm" value={focus} onChange={(r) => { setGsel(null); onPick(r); }}
@@ -178,10 +201,11 @@ export function BTree({ data, rd, focus, multi, onPick, gcolor }: {
       <div className="gt-b">
         <div className="gt-b-root"><span className="gt-hz" lang="zh-CN">{data.c}</span></div>
         {readingChips}
+        {minRow}
         <div className="gt-b-grid">
           {rd.list.map((x, i) => {
             const ws = all.filter((w) => rd.of(w) === x.r).sort((a, b) => b.pct - a.pct);
-            const top = ws.slice(0, 6).map((w) => ({ w, disp: (w.pct / x.pct) * 100 }));
+            const top = ws.map((w) => ({ w, disp: (w.pct / x.pct) * 100 })).filter((r) => r.disp >= minPct).slice(0, 6);
             return (
               <section key={x.r} className="gt-b-card" style={{ borderTopColor: readColor(i) }}>
                 <header><span className="gt-dot" style={{ background: readColor(i) }} /><b>{x.r}</b><span>{fmt(x.pct)} của chữ {data.c}</span></header>
@@ -197,24 +221,30 @@ export function BTree({ data, rd, focus, multi, onPick, gcolor }: {
     );
   }
   const root = buildFocus(data, rd, focus, 0, gcolor);
-  const groups = root.children ?? [];
-  const shown = groups.filter((g) => !gsel || g.key === gsel);
+  // Lọc từ theo % tối thiểu; nhóm không còn từ nào thì ẩn
+  const groups = (root.children ?? []).map((g) => ({
+    g, ws: (g.children ?? []).filter((k) => k.word).map((k) => ({ w: k.word!, disp: k.disp })),
+  })).map((x) => ({ ...x, vis: x.ws.filter((r) => r.disp >= minPct) }));
+  const nHidden = groups.reduce((s, x) => s + x.ws.length - x.vis.length, 0);
+  const live = groups.filter((x) => x.vis.length);
+  const shown = live.filter((x) => !gsel || x.g.key === gsel);
   return (
     <div className="gt-b">
       <div className="gt-b-root">
         <span className="gt-hz" lang="zh-CN">{data.c}</span><span className="py">{root.reading}</span>
       </div>
       {readingChips}
-      {groups.length > 1 && (
+      {live.length > 1 && (
         <Chips label="Nhóm nghĩa" allLabel="Tất cả nhóm" value={gsel} onChange={setGsel}
-          items={groups.map((g) => ({ v: g.key, text: g.label, pct: g.disp, color: g.color }))} />
+          items={live.map((x) => ({ v: x.g.key, text: x.g.label, pct: x.g.disp, color: x.g.color }))} />
       )}
+      {minRow}
       <div className="gt-b-grid">
-        {shown.map((g) => {
-          const ws = (g.children ?? []).filter((k) => k.word).map((k) => ({ w: k.word!, disp: k.disp }));
-          return <GroupCard key={g.key} label={g.label} disp={g.disp} color={g.color} words={ws} />;
-        })}
+        {shown.map((x) => (
+          <GroupCard key={x.g.key} label={x.g.label} disp={x.g.disp} color={x.g.color} words={x.vis} total={x.ws.length} />
+        ))}
       </div>
+      {hiddenNote(nHidden)}
     </div>
   );
 }
