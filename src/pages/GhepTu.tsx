@@ -23,7 +23,7 @@ const GhepTu = () => {
   const [index, setIndex] = useState<IndexEntry[] | null>(null);
   const [data, setData] = useState<CharData | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-  const [level, setLevel] = useState<0 | 1 | 2>(0);
+  const [level, setLevel] = useState(0);
   const [query, setQuery] = useState(current);
   const [msg, setMsg] = useState("");
   const [am, setAm] = useState<string | null>(null);
@@ -80,7 +80,7 @@ const GhepTu = () => {
     const chars = [...query].filter((ch) => /\p{Script=Han}/u.test(ch));
     if (!chars.length) { setMsg("Gõ một chữ Hán, ví dụ 学 hoặc 打."); return; }
     const hit = chars.find((ch) => known.has(ch));
-    if (!hit) { setMsg(`Chưa có dữ liệu cho ${chars.join("")}. Hiện có các chữ HSK 1–2.`); return; }
+    if (!hit) { setMsg(`Chưa có dữ liệu cho ${chars.join("")}. Hiện có các chữ HSK 1–6.`); return; }
     setMsg(chars.length > 1 ? `Đang xem chữ ${hit}. Mỗi lần xem một chữ.` : "");
     setParams({ c: hit });
   };
@@ -111,7 +111,7 @@ const GhepTu = () => {
           <div className="gt-pick-head">
             <span>{index ? `${list.length} chữ` : "Đang tải danh sách chữ…"}</span>
             <span className="gt-seg" role="group" aria-label="Lọc theo cấp HSK">
-              {([0, 1, 2] as const).map((l) => (
+              {[0, 1, 2, 3, 4, 5, 6].map((l) => (
                 <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)}>
                   {l ? `HSK ${l}` : "Tất cả"}
                 </button>
@@ -177,7 +177,7 @@ const GhepTu = () => {
             </div>
             <p className="gt-note">
               Tỷ lệ là phần của từ đó trong tổng tần suất các từ ghép được liệt kê (theo wordfreq), không phải trong cả tiếng Trung.
-              Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
+              Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0); danh sách từ HSK 5–6 theo complete-hsk-vocabulary (MIT). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
               Bấm vào một từ trong các thẻ để nghe đọc.
             </p>
           </>

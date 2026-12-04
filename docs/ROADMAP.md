@@ -42,9 +42,10 @@ Tài liệu: `docs/design/brand-nanie.md` · Chuẩn thiết kế: artifact "Nan
 ## Epic 3. Ghép từ (word-building) đưa vào app  `[~]`  ← ĐANG LÀM
 Nguồn: artifact Sankey chữ 束 (chữ → nhóm nghĩa → từ ghép, tần suất jieba/wordfreq, Hán Việt, CC-CEDICT, Jev phân loại). Đã đổi sang phong cách NanieHSK, nhãn từ ghép = chữ Hán + pinyin + %.
 - [x] 3.1 Chốt trải nghiệm: **chỉ tra cứu (khám phá)**, không làm trò chơi ghép
-- [~] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
+- [x] 3.2 Pipeline dữ liệu cho nhiều chữ (ưu tiên chữ HSK 1–6), lưu dạng tĩnh (JSON chia theo chữ trên CDN Vercel, không phụ thuộc Supabase; Supabase chỉ giữ dữ liệu riêng của người dùng)
   - [x] Thử HSK 1–2: `scripts/ghep-tu/` (CC-CEDICT + wordfreq → nhóm nghĩa, nghĩa Việt bằng Claude Haiku 5.5 qua OpenRouter, 0,71 USD) → 493 chữ trong `public/ghep-tu/` (1,2 MB; tạm bỏ âm Hán Việt). Bước 2b `fix_pinyin.py`: 131 từ nhiều cách đọc được mô hình chọn pinyin theo nghĩa (0,03 USD), 13 từ tách hai dòng; trang lọc theo âm cho chữ nhiều âm
-  - [ ] Chạy HSK 3–6 (cần bổ sung danh sách từ HSK 5–6 đang trống)
+  - [x] Chạy HSK 3–6: sửa lỗi đọc file từ vựng HSK 3–4 (chữ Hán ghi dạng mã `\uXXXX` hoặc trong backtick); HSK 5–6 lấy danh sách HSK 2.0 từ complete-hsk-vocabulary (MIT) qua `HSK_EXTRA`, vì app chưa có từ vựng HSK 5–6. Tổng 2.495 chữ HSK 1–6 trong `public/ghep-tu/` (4,4 MB), bỏ 138 chữ chỉ có dưới 2 từ ghép (vd 尴, 尬, 徘). Chi phí lượt này ~2,04 USD (Haiku 5.5, gồm bước chọn pinyin 0,03 USD)
+  - [ ] Khi app có từ vựng HSK 5–6 chính thức: chạy lại bước 1 và 3 (không tốn tiền) để nhãn HSK của từ khớp danh sách app
 - [~] 3.3 Trang/khối Ghép từ trong app (cây + thẻ, bảng), dùng design system
   - [x] Trang `/ghep-tu`: chọn/gõ chữ, bảng từ, bấm để nghe; có trong menu Công cụ học, /hoc và sitemap
   - [x] Thử 3 kiểu (Sankey dọc, cây + thẻ, Sankey ngang), chốt **cây + thẻ**: chữ → nút lọc theo âm đọc (kèm %) → nút lọc nhóm nghĩa → thẻ mỗi nhóm (5 từ đầu, mở thêm được). Chữ nhiều âm có màn tổng quan theo âm, % của từ tính trong âm đang xem

@@ -137,3 +137,6 @@
 .gt-b-more { all: unset; cursor: pointer; display: block; margin-top: 8px; font-weight: 700; font-size: 14px; color: var(--gt-deep); }
 .gt-b-more:focus-visible { outline: 3px solid var(--gt-deep); outline-offset: 2px; border-radius: 6px; }
 @media (max-width: 640px) { .gt-b .gt-am { justify-content: flex-start; } .gt-b .gt-am > span { flex-basis: 100%; } }
+/* 7 nút cấp HSK: cho cuộn ngang trên màn hẹp */
+.gt-pick-head .gt-seg { max-width: 100%; overflow-x: auto; }
+.gt-pick-head .gt-seg button { white-space: nowrap; }

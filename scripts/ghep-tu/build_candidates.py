@@ -63,19 +63,28 @@ for line in open(os.path.join(SRC, 'unihan', 'Unihan_Readings.txt'), encoding='u
         hv[chr(int(p[0][2:], 16))] = p[2].split()
 
 # --- danh sách từ HSK trong app
+# File từ vựng ghi chữ Hán theo nhiều kiểu: "学生", `学生` hoặc mã \uXXXX (HSK 3), nên phải giải mã.
+UESC = re.compile(re.escape(chr(92)) + 'u([0-9a-fA-F]{4})')
+def app_words(lv):
+    f = os.path.join(REPO, 'src', 'data', f'hsk{lv}Vocab.ts')
+    raw = re.findall(r'hanzi: ["`]([^"`]+)["`]', open(f, encoding='utf-8').read())
+    return [UESC.sub(lambda m: chr(int(m.group(1), 16)), w) for w in raw]
 hsk = {}
 for lv in range(1, 7):
-    f = os.path.join(REPO, 'src', 'data', f'hsk{lv}Vocab.ts')
-    for w in re.findall(r'hanzi: "([^"]+)"', open(f, encoding='utf-8').read()):
+    for w in app_words(lv):
         hsk.setdefault(w, lv)
+# Cấp chưa có trong app (vd HSK 5–6) lấy từ file ngoài: HSK_EXTRA=đường dẫn JSON {"từ": cấp}
+if os.environ.get('HSK_EXTRA'):
+    for w, lv in json.load(open(os.environ['HSK_EXTRA'], encoding='utf-8')).items():
+        hsk.setdefault(w, int(lv))
 char_lv = {}
 for w, lv in hsk.items():
     for ch in w: char_lv[ch] = min(lv, char_lv.get(ch, 9))
+# Cấp của chữ = cấp thấp nhất có từ chứa nó; chỉ lấy chữ có cấp trong LEVELS (chữ cấp thấp hơn đã làm ở lượt trước)
 chars = []
 for w, lv in hsk.items():
-    if lv in LEVELS:
-        for c in w:
-            if '\u4e00' <= c <= '\u9fff' and c not in chars: chars.append(c)
+    for c in w:
+        if '\u4e00' <= c <= '\u9fff' and char_lv.get(c) in LEVELS and c not in chars: chars.append(c)
 
 out = {}
 for c in chars:
