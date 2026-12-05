@@ -131,14 +131,15 @@ const GhepTu = () => {
   const rows = useMemo(() => view?.groups.flatMap((g) => g.words.map((w) => ({ ...w, g: g.label, gi: g.ci ?? 0, am: readings?.of(w) })))
     .sort((a, b) => b.pct - a.pct) ?? [], [view, readings]);
   const maxPct = rows[0]?.pct ?? 1;
-  // Các từ có cụm đi kèm trên trang này: chính chữ đang xem, rồi các từ ghép theo thứ tự hay gặp
+  // Mọi từ trên trang này (chính chữ đang xem, rồi các từ ghép theo thứ tự hay gặp): từ nào cũng mở được khung cách dùng
   const colWords = useMemo(() => {
-    if (!colloc || !data) return [];
+    if (!data) return [];
     const ws = [data.c, ...data.groups.flatMap((g) => g.words).sort((a, b) => b.pct - a.pct).map((w) => w.w)];
-    return [...new Set(ws)].filter((w) => colloc[w]);
-  }, [colloc, data]);
-  // Từ đang tra (tham số w) luôn được hiện, kể cả khi chưa có cụm đi kèm
-  const colCur = colSel && (colWords.includes(colSel) || colSel === wParam) ? colSel : colWords[0];
+    return [...new Set(ws)];
+  }, [data]);
+  // Mặc định mở từ đầu tiên có cụm đi kèm; từ đang tra (tham số w) luôn được hiện
+  const colCur = colSel && (colWords.includes(colSel) || colSel === wParam) ? colSel
+    : colWords.find((w) => colloc?.[w]) ?? colWords[0];
   const colInfo = useMemo<WordInfo | null>(() => {
     if (!colCur || !data) return null;
     const x = data.groups.flatMap((g) => g.words).find((w) => w.w === colCur);
@@ -148,9 +149,9 @@ const GhepTu = () => {
   }, [colCur, data, wordList]);
   const scrollCol = () => requestAnimationFrame(() => colRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   const colCtx = useMemo(() => ({
-    has: (w: string) => colWords.includes(w),
+    has: (w: string) => !!colloc?.[w],
     pick: (w: string) => { setColSel(w); scrollCol(); },
-  }), [colWords]);
+  }), [colloc]);
   // Vừa tra một từ: cuộn tới khung cụm từ khi dữ liệu đã sẵn
   useEffect(() => { if (wParam && data && colloc) scrollCol(); }, [wParam, data, colloc]);
   const shownRows = rows.filter((r) => (focus ? (r.pct / amPct) * 100 : r.pct) >= minPct);
@@ -253,7 +254,8 @@ const GhepTu = () => {
                 <tbody>
                   {shownRows.map((r) => (
                     <tr key={r.w + r.py}>
-                      <td className="gt-hz" lang="zh-CN">{r.w}{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk === 7 ? "7–9" : r.hsk}</span> : null}
+                      <td className="gt-hz" lang="zh-CN"><button type="button" className="gt-wlink" onClick={() => colCtx.pick(r.w)}
+                        aria-label={`${r.w}: xem cách dùng`}>{r.w}</button>{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk === 7 ? "7–9" : r.hsk}</span> : null}
                         <span className="gt-sub" lang="vi">{r.py}</span></td>
                       <td className="c-py">{r.py}</td>
                       <td>{r.vi}<span className="gt-sub"><span className="gt-dot" style={{ background: color(r.gi) }} />{r.g}</span></td>

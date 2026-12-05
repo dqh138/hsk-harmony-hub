@@ -118,8 +118,8 @@ function WordRows({ words, max, color, onPickWord }: { words: { w: Word; disp: n
         return (
         <li key={w.w + w.py}>
           <button type="button" className="gt-b-row"
-            onClick={() => { if (onPickWord) { onPickWord(w); return; } speakHanzi(w.w, "zh-CN"); if (hasCol) col!.pick(w.w); }}
-            aria-label={`${w.w}, ${w.py}, ${w.vi}, ${fmt(disp)}. Bấm để nghe${hasCol ? " và xem cụm từ đi kèm" : ""}`}>
+            onClick={() => { if (onPickWord) { onPickWord(w); return; } speakHanzi(w.w, "zh-CN"); col?.pick(w.w); }}
+            aria-label={`${w.w}, ${w.py}, ${w.vi}, ${fmt(disp)}. Bấm để nghe${col ? " và xem cách dùng" : ""}`}>
             <span className="gt-hz hz" lang="zh-CN">{w.w}</span>
             <span className="txt"><span className="py">{w.py}</span><span className="vi">{w.vi}{hasCol && <span className="gt-tag gt-col-tag">cụm đi kèm</span>}</span></span>
             <span className="num">{fmt(disp)}<i style={{ width: `${Math.max(3, (disp / max) * 100)}%`, background: color }} /></span>

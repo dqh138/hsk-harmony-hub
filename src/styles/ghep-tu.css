@@ -174,3 +174,11 @@
 .gt-wchip { position: relative; width: auto; padding: 0 10px; }
 .gt-wdot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--gt-red); }
 .gt-chip[aria-current="true"] .gt-wdot { background: #fff; }
+
+/* Mọi từ trên trang mở được khung cách dùng */
+.gt-wlink { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--gt-muted); text-underline-offset: 4px; }
+.gt-wlink:hover { color: var(--gt-red); }
+.gt-wlink:focus-visible { outline: 3px solid var(--gt-deep); outline-offset: 2px; }
+.gt-am button .gt-wdot { position: static; display: inline-block; margin-left: 4px; vertical-align: 2px; }
+.gt-am .gt-col-allw { font-weight: 600; }
+.gt-am button[aria-pressed="true"] .gt-wdot { background: #fff; }

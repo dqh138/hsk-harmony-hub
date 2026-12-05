@@ -42,14 +42,17 @@ export const Colloc = forwardRef<HTMLElement, {
     const [mode, setMode] = useState<Mode>("all");
     const [open, setOpen] = useState(false);
     const [kindSel, setKindSel] = useState<Kind>("v");
+    const [allChips, setAllChips] = useState(false);
     const entry = data[sel] ?? {};
     const kinds = KINDS.filter((k) => entry[k.v]?.length);
     const kind: Kind = entry[kindSel]?.length ? kindSel : kinds[0]?.v ?? "v";
     const items = (entry[kind] ?? []).map((x) => ({ x, v: val(x, mode) })).filter((r) => r.v > 0).sort((a, b) => b.v - a.v);
     const shown = open ? items : items.slice(0, SHOW);
     const max = items[0]?.v ?? 1;
-    // Giữ từ đang xem trong hàng chip dù nó ít gặp
-    const chips = words.slice(0, CHIPS).includes(sel) ? words.slice(0, CHIPS) : [sel, ...words.slice(0, CHIPS - 1)];
+    // Hàng chip: mở hết được mọi từ trên trang; khi thu gọn vẫn giữ từ đang xem dù nó ít gặp
+    const head = words.slice(0, CHIPS);
+    const chips = allChips || words.length <= CHIPS ? (words.includes(sel) ? words : [sel, ...words])
+      : head.includes(sel) ? head : [sel, ...words.slice(0, CHIPS - 1)];
     const phrase = (x: CollocItem) => (kind === "v" ? sel + x.o : x.o + sel);
     return (
       <section ref={ref} className="gt-col" aria-labelledby="gt-col-h" tabIndex={-1}>
@@ -69,8 +72,16 @@ export const Colloc = forwardRef<HTMLElement, {
             <div className="gt-am" role="group" aria-label="Từ">
               <span>Từ:</span>
               {chips.map((w) => (
-                <button key={w} type="button" lang="zh-CN" aria-pressed={w === sel} onClick={() => { setOpen(false); onSel(w); }}>{w}</button>
+                <button key={w} type="button" lang="zh-CN" aria-pressed={w === sel} onClick={() => { setOpen(false); onSel(w); }}
+                  title={data[w] ? "Có cụm đi kèm" : undefined}>
+                  {w}{data[w] ? <i className="gt-wdot" aria-label="có cụm đi kèm" /> : null}
+                </button>
               ))}
+              {words.length > CHIPS && (
+                <button type="button" className="gt-col-allw" aria-expanded={allChips} onClick={() => setAllChips(!allChips)}>
+                  {allChips ? "Thu gọn ▴" : `Tất cả ${words.length} từ ▾`}
+                </button>
+              )}
             </div>
           )}
           <span className="gt-col-segs">
@@ -114,7 +125,7 @@ export const Colloc = forwardRef<HTMLElement, {
               {open ? "Thu gọn ▴" : `Xem thêm ${items.length - SHOW} cụm ▾`}
             </button>
           )}
-          {!items.length && <p className="gt-b-hidden">{kinds.length ? "Chưa có cụm nào cho nguồn này." : "Chưa có dữ liệu cụm đi kèm cho từ này."}</p>}
+          {!items.length && <p className="gt-b-hidden">{kinds.length ? "Chưa có cụm nào cho nguồn này." : "Chưa có cụm đi kèm cho từ này. Phó từ, liên từ, lượng từ và các từ ít gặp thường chưa có loại dữ liệu này."}</p>}
         </div>
         <p className="gt-b-hidden">
           Khẩu ngữ đếm từ phụ đề phim (OpenSubtitles), văn viết từ báo, web và Wikipedia (Leipzig Corpora, CC BY). Gộp là trung bình hai bên.
