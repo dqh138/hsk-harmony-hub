@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { speakHanzi } from "@/lib/speech";
+import { useColloc } from "./Colloc";
 
 /*
   Biểu đồ trang Ghép từ (kiểu "cây + thẻ"): chữ ở trên, hàng nút lọc theo âm đọc và nhóm nghĩa (kèm %),
@@ -109,18 +110,23 @@ export function buildFocus(data: CharData, rd: Readings, r: string | null, limit
 /* ---------- Hiển thị ---------- */
 
 function WordRows({ words, max, color, onPickWord }: { words: { w: Word; disp: number }[]; max: number; color: string; onPickWord?: (w: Word) => void }) {
+  const col = useColloc();
   return (
     <ul className="gt-b-rows">
-      {words.map(({ w, disp }) => (
+      {words.map(({ w, disp }) => {
+        const hasCol = col?.has(w.w);
+        return (
         <li key={w.w + w.py}>
-          <button type="button" className="gt-b-row" onClick={() => (onPickWord ? onPickWord(w) : speakHanzi(w.w, "zh-CN"))}
-            aria-label={`${w.w}, ${w.py}, ${w.vi}, ${fmt(disp)}. Bấm để nghe`}>
+          <button type="button" className="gt-b-row"
+            onClick={() => { if (onPickWord) { onPickWord(w); return; } speakHanzi(w.w, "zh-CN"); if (hasCol) col!.pick(w.w); }}
+            aria-label={`${w.w}, ${w.py}, ${w.vi}, ${fmt(disp)}. Bấm để nghe${hasCol ? " và xem cụm từ đi kèm" : ""}`}>
             <span className="gt-hz hz" lang="zh-CN">{w.w}</span>
-            <span className="txt"><span className="py">{w.py}</span><span className="vi">{w.vi}</span></span>
+            <span className="txt"><span className="py">{w.py}</span><span className="vi">{w.vi}{hasCol && <span className="gt-tag gt-col-tag">cụm đi kèm</span>}</span></span>
             <span className="num">{fmt(disp)}<i style={{ width: `${Math.max(3, (disp / max) * 100)}%`, background: color }} /></span>
           </button>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

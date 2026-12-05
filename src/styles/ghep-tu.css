@@ -155,3 +155,22 @@
 .gt-range-marks button:hover { color: var(--gt-ink); }
 .gt-range-marks button:focus-visible { outline: 2px solid var(--gt-deep); }
 @media (max-width: 640px) { .gt-range { justify-content: flex-start; } .gt-range-track { width: 100%; } }
+
+/* Cụm từ đi kèm */
+.gt-col { scroll-margin-top: 80px; }
+.gt-col:focus { outline: none; }
+.gt-col-intro { margin: 0 0 10px; color: var(--gt-muted); }
+.gt-col-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.gt-col-bar .gt-am { margin-top: 0; }
+.gt-col .gt-b-row .num i { background: var(--gt-red); }
+.gt-col-v { color: var(--gt-muted); }
+.gt-tag.gt-col-tag { margin-left: 8px; padding: 0 7px; font-size: 11px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+.gt-col-word { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; }
+.gt-col-word > .gt-hz { font-size: 28px; font-weight: 700; }
+.gt-col-info { color: var(--gt-ink); }
+.gt-col-info .py { color: var(--gt-muted); margin-right: 4px; }
+.gt-col-info .gt-tag { margin-left: 8px; }
+.gt-col-segs { display: flex; flex-wrap: wrap; gap: 8px; }
+.gt-wchip { position: relative; width: auto; padding: 0 10px; }
+.gt-wdot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--gt-red); }
+.gt-chip[aria-current="true"] .gt-wdot { background: #fff; }

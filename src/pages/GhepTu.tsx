@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Volume2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -6,6 +6,7 @@ import { speakHanzi } from "@/lib/speech";
 import {
   BTree, readingsOf, fmt, isOther, COLORS, OTHER, type CharData,
 } from "@/components/ghep-tu/Charts";
+import { Colloc, CollocCtx, type CollocData, type WordInfo } from "@/components/ghep-tu/Colloc";
 import "@/styles/ghep-tu.css";
 
 /*
@@ -14,12 +15,15 @@ import "@/styles/ghep-tu.css";
 */
 
 interface IndexEntry { c: string; py: string; hsk: number | null; n: number }
+/** public/ghep-tu/words.json: [từ, pinyin, nghĩa, cấp HSK (0 = ngoài HSK), cờ: 1 có tân ngữ, 2 có động từ đi trước] */
+type WordRow = [string, string, string, number, number];
 
 /* ---------- Trang ---------- */
 
 const GhepTu = () => {
   const [params, setParams] = useSearchParams();
   const current = params.get("c") ?? "";
+  const wParam = params.get("w");
   const [index, setIndex] = useState<IndexEntry[] | null>(null);
   const [data, setData] = useState<CharData | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
@@ -29,6 +33,13 @@ const GhepTu = () => {
   const [am, setAm] = useState<string | null>(null);
   // Ngưỡng % tối thiểu để hiện một từ (giống bộ lọc bản cũ), tránh nhóm "khác" dài vì nhiều từ hiếm
   const [minPct, setMinPct] = useState(0.5);
+  // Cụm từ đi kèm: mỗi chữ một file gồm các từ chứa chữ đó; từ đang xem
+  const [colloc, setColloc] = useState<CollocData | null>(null);
+  const [colSel, setColSel] = useState<string | null>(null);
+  // Danh sách từ 2–3 chữ (tải khi cần: tra từ hoặc mở tab "Từ")
+  const [wordList, setWordList] = useState<WordRow[] | null>(null);
+  const [pickTab, setPickTab] = useState<"c" | "w">("c");
+  const colRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     document.title = "Ghép từ: một chữ Hán ghép thành những từ nào | NanieHSK";
@@ -47,7 +58,6 @@ const GhepTu = () => {
 
   useEffect(() => {
     if (!current) return;
-    setQuery(current);
     setStatus("loading");
     let alive = true;
     fetch(`/ghep-tu/${encodeURIComponent(current)}.json`)
@@ -57,7 +67,23 @@ const GhepTu = () => {
     return () => { alive = false; };
   }, [current]);
 
-  useEffect(() => { setAm(null); }, [current]);
+  useEffect(() => {
+    if (!current) return;
+    let alive = true;
+    fetch(`/ghep-tu/colloc/${encodeURIComponent(current)}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d: CollocData) => { if (alive) setColloc(d); })
+      .catch(() => { if (alive) setColloc({}); });
+    return () => { alive = false; };
+  }, [current]);
+
+  useEffect(() => { setAm(null); setColSel(wParam); if (current) setQuery(wParam ?? current); }, [current, wParam]);
+
+  const loadWords = () => {
+    if (wordList) return Promise.resolve(wordList);
+    return fetch("/ghep-tu/words.json").then((r) => r.json()).then((l: WordRow[]) => { setWordList(l); return l; });
+  };
+  useEffect(() => { if (pickTab === "w" || wParam) loadWords().catch(() => setWordList([])); }, [pickTab, wParam]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const readings = useMemo(() => (data ? readingsOf(data) : null), [data]);
   // Dữ liệu đang xem: lọc theo âm đã chọn, bỏ nhóm rỗng, tính lại % của nhóm
@@ -77,20 +103,56 @@ const GhepTu = () => {
   const color = (gi: number) => (data && isOther(data.groups[gi]) ? OTHER : COLORS[gi % COLORS.length]);
   const choose = (c: string) => { setMsg(""); setParams({ c }); };
 
-  const onSearch = (e: FormEvent) => {
+  // Mở một từ 2–3 chữ: trang của chữ đầu tiên có dữ liệu, kèm khung cụm từ của từ đó
+  const openWord = (w: string) => {
+    const c = [...w].find((ch) => known.has(ch));
+    if (!c) return false;
+    setMsg(""); setParams({ c, w });
+    return true;
+  };
+
+  const onSearch = async (e: FormEvent) => {
     e.preventDefault();
     const chars = [...query].filter((ch) => /\p{Script=Han}/u.test(ch));
-    if (!chars.length) { setMsg("Gõ một chữ Hán, ví dụ 学 hoặc 打."); return; }
+    if (!chars.length) { setMsg("Gõ một chữ Hán (vd 学) hoặc một từ 2–3 chữ (vd 解决, 大学生)."); return; }
+    const q = chars.join("");
+    if (chars.length >= 2 && chars.length <= 3) {
+      const l = await loadWords().catch(() => [] as WordRow[]);
+      if (l.some((r) => r[0] === q) && openWord(q)) return;
+    }
     const hit = chars.find((ch) => known.has(ch));
-    if (!hit) { setMsg(`Chưa có dữ liệu cho ${chars.join("")}. Hiện có các chữ trong HSK 3.0 (cấp 1–9).`); return; }
-    setMsg(chars.length > 1 ? `Đang xem chữ ${hit}. Mỗi lần xem một chữ.` : "");
+    if (!hit) { setMsg(`Chưa có dữ liệu cho ${q}. Hiện có các chữ trong HSK 3.0 (cấp 1–9).`); return; }
+    setMsg(chars.length > 1 ? `Chưa có từ ${q} trong danh sách, đang xem chữ ${hit}.` : "");
     setParams({ c: hit });
   };
 
   const list = useMemo(() => (index ?? []).filter((e) => !level || e.hsk === level), [index, level]);
+  const wList = useMemo(() => (wordList ?? []).filter((r) => (level ? r[3] === level : r[3] > 0)), [wordList, level]);
   const rows = useMemo(() => view?.groups.flatMap((g) => g.words.map((w) => ({ ...w, g: g.label, gi: g.ci ?? 0, am: readings?.of(w) })))
     .sort((a, b) => b.pct - a.pct) ?? [], [view, readings]);
   const maxPct = rows[0]?.pct ?? 1;
+  // Các từ có cụm đi kèm trên trang này: chính chữ đang xem, rồi các từ ghép theo thứ tự hay gặp
+  const colWords = useMemo(() => {
+    if (!colloc || !data) return [];
+    const ws = [data.c, ...data.groups.flatMap((g) => g.words).sort((a, b) => b.pct - a.pct).map((w) => w.w)];
+    return [...new Set(ws)].filter((w) => colloc[w]);
+  }, [colloc, data]);
+  // Từ đang tra (tham số w) luôn được hiện, kể cả khi chưa có cụm đi kèm
+  const colCur = colSel && (colWords.includes(colSel) || colSel === wParam) ? colSel : colWords[0];
+  const colInfo = useMemo<WordInfo | null>(() => {
+    if (!colCur || !data) return null;
+    const x = data.groups.flatMap((g) => g.words).find((w) => w.w === colCur);
+    if (x) return { py: x.py, vi: x.vi, hsk: x.hsk };
+    const r = wordList?.find((r) => r[0] === colCur);
+    return r ? { py: r[1], vi: r[2], hsk: r[3] || null } : null;
+  }, [colCur, data, wordList]);
+  const scrollCol = () => requestAnimationFrame(() => colRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+  const colCtx = useMemo(() => ({
+    has: (w: string) => colWords.includes(w),
+    pick: (w: string) => { setColSel(w); scrollCol(); },
+  }), [colWords]);
+  // Vừa tra một từ: cuộn tới khung cụm từ khi dữ liệu đã sẵn
+  useEffect(() => { if (wParam && data && colloc) scrollCol(); }, [wParam, data, colloc]);
   const shownRows = rows.filter((r) => (focus ? (r.pct / amPct) * 100 : r.pct) >= minPct);
 
   return (
@@ -100,19 +162,23 @@ const GhepTu = () => {
         <section className="gt-top">
           <div>
             <h1>Ghép từ</h1>
-            <p>Chọn một chữ Hán để xem chữ đó ghép thành những từ nào, chia theo từng nghĩa của chữ, và từ nào hay gặp nhất.</p>
+            <p>Chọn một chữ Hán để xem chữ đó ghép thành những từ nào, chia theo từng nghĩa của chữ, và từ nào hay gặp nhất. Tra một từ 2–3 chữ để xem các cụm hay đi kèm.</p>
           </div>
           <form className="gt-search" onSubmit={onSearch} role="search">
-            <label htmlFor="gt-q" className="sr-only">Chữ Hán cần xem</label>
-            <input id="gt-q" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Gõ một chữ Hán, vd 学" lang="zh-CN" autoComplete="off" />
-            <button className="gt-btn" type="submit">Xem từ ghép</button>
+            <label htmlFor="gt-q" className="sr-only">Chữ Hán hoặc từ 2–3 chữ cần tra</label>
+            <input id="gt-q" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Gõ chữ hoặc từ, vd 学, 解决" lang="zh-CN" autoComplete="off" />
+            <button className="gt-btn" type="submit">Tra</button>
           </form>
           <p className="gt-msg" aria-live="polite">{msg}</p>
         </section>
 
-        <section className="gt-pick" aria-label="Các chữ có dữ liệu">
+        <section className="gt-pick" aria-label="Các chữ và từ có dữ liệu">
           <div className="gt-pick-head">
-            <span>{index ? `${list.length} chữ` : "Đang tải danh sách chữ…"}</span>
+            <span className="gt-seg" role="group" aria-label="Danh sách">
+              <button type="button" aria-pressed={pickTab === "c"} onClick={() => setPickTab("c")}>Chữ</button>
+              <button type="button" aria-pressed={pickTab === "w"} onClick={() => setPickTab("w")}>Từ 2–3 chữ</button>
+            </span>
+            <span>{pickTab === "c" ? (index ? `${list.length} chữ` : "Đang tải danh sách chữ…") : (wordList ? `${wList.length} từ` : "Đang tải danh sách từ…")}</span>
             <span className="gt-seg" role="group" aria-label="Lọc theo cấp HSK">
               {[0, 1, 2, 3, 4, 5, 6, 7].map((l) => (  /* cấp HSK 3.0, 7 = nhóm 7–9 */
                 <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)}>
@@ -121,12 +187,23 @@ const GhepTu = () => {
               ))}
             </span>
           </div>
-          <div className="gt-chips">
-            {list.map((e) => (
-              <button key={e.c} type="button" className="gt-chip" lang="zh-CN" aria-current={e.c === current}
-                title={`${e.c} ${e.py}`} onClick={() => choose(e.c)}>{e.c}</button>
-            ))}
-          </div>
+          {pickTab === "c" ? (
+            <div className="gt-chips">
+              {list.map((e) => (
+                <button key={e.c} type="button" className="gt-chip" lang="zh-CN" aria-current={e.c === current}
+                  title={`${e.c} ${e.py}`} onClick={() => choose(e.c)}>{e.c}</button>
+              ))}
+            </div>
+          ) : (
+            <div className="gt-chips gt-wchips">
+              {wList.map((r) => (
+                <button key={r[0]} type="button" className="gt-chip gt-wchip" lang="zh-CN" aria-current={r[0] === wParam}
+                  title={`${r[0]} ${r[1]}: ${r[2]}`} onClick={() => openWord(r[0])}>
+                  {r[0]}{r[4] ? <i className="gt-wdot" aria-label="có cụm đi kèm" /> : null}
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
         {status === "error" && <p className="gt-empty">Chưa có dữ liệu cho chữ {current}.</p>}
@@ -154,14 +231,18 @@ const GhepTu = () => {
 
             <div className="gt-card" style={{ opacity: status === "loading" ? 0.5 : 1 }}>
               {readings && (
+                <CollocCtx.Provider value={colCtx}>
                 <BTree key={data.c + (focus ?? "")} data={data} rd={readings} focus={focus} multi={multi} onPick={setAm} gcolor={color}
                   minPct={minPct} onMinPct={setMinPct} />
+                </CollocCtx.Provider>
               )}
             </div>
             <p className="gt-b-hidden">
               <b>Tỷ lệ</b> là tỷ lệ xuất hiện: % cạnh <b>nhóm nghĩa</b> là tổng tỷ lệ của các từ trong nhóm, % cạnh <b>từng từ</b> là phần của riêng từ đó,
               cả hai tính trên tổng số lần xuất hiện của mọi từ ghép với chữ {data.c}{focus ? ` mang âm ${focus}` : ""}.
             </p>
+
+            {colloc && colCur && <Colloc ref={colRef} data={colloc} words={colWords} sel={colCur} onSel={setColSel} info={colInfo} />}
 
             <h2 className="gt-sec">Bảng các từ</h2>
             <div className="gt-table-wrap">
