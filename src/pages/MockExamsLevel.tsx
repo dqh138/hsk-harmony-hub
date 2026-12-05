@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const VALID_LEVELS = ["1", "2", "3", "4", "5", "6"];
 
-const borderByLevel: Record<HSKLevel, string> = {
+const borderByLevel: Partial<Record<HSKLevel, string>> = {
   1: "border-hsk1/30",
   2: "border-hsk2/30",
   3: "border-hsk3/30",

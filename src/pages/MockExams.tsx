@@ -6,21 +6,23 @@ import { HSKLevel, hskLevelColors, hskLevelTextColors } from "@/data/grammarType
 import { allMockExams } from "@/data/mockExam1";
 import { cn } from "@/lib/utils";
 
-const levels: HSKLevel[] = [1, 2, 3, 4, 5, 6];
+// Đề thi thử hiện có là đề HSK 6 theo chuẩn 2.0 cũ; chưa có đề HSK 3.0 nên chỉ giữ cấp 1–6.
+type ExamLevel = Exclude<HSKLevel, 7>;
+const levels: ExamLevel[] = [1, 2, 3, 4, 5, 6];
 
-const levelDescriptions: Record<HSKLevel, string> = {
+const levelDescriptions: Record<ExamLevel, string> = {
   1: "Đề thi HSK 1 — sắp ra mắt.",
   2: "Đề thi HSK 2 — sắp ra mắt.",
   3: "Đề thi HSK 3 — sắp ra mắt.",
   4: "Đề thi HSK 4 — sắp ra mắt.",
   5: "Đề thi HSK 5 — sắp ra mắt.",
-  6: "Đề thi HSK 6 chính thức — Nghe, Đọc, Viết đầy đủ.",
+  6: "Đề thi HSK 6 chính thức theo chuẩn 2.0 cũ — Nghe, Đọc, Viết đầy đủ.",
 };
 
 const MockExams = () => {
-  const countsByLevel: Record<HSKLevel, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  const countsByLevel: Record<ExamLevel, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
   for (const exam of allMockExams) {
-    const lvl = exam.level as HSKLevel;
+    const lvl = exam.level as ExamLevel;
     if (countsByLevel[lvl] !== undefined) countsByLevel[lvl] += 1;
   }
 

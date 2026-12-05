@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { vocabByLevel, type VocabWord } from "@/data/vocab";
-import { HSKLevel, hskLevelTextColors } from "@/data/grammarTypes";
+import { HSKLevel, HSK_LEVELS, hskLevelName, hskLevelTextColors } from "@/data/grammarTypes";
 import { nextSrs, QUALITY_LABELS, type SrsState } from "@/lib/srs";
 import { saveWord } from "@/lib/savedWords";
 import { toast } from "@/hooks/use-toast";
@@ -31,7 +31,8 @@ type ProgressRow = {
 
 type Card = { word: VocabWord; progress?: ProgressRow };
 
-const LEVELS: HSKLevel[] = [1, 2, 3, 4];
+// Cấp HSK 3.0 (7 = cấp 7–9).
+const LEVELS: HSKLevel[] = HSK_LEVELS;
 const NEW_PER_SESSION = 10;
 const MAX_QUEUE = 30;
 
@@ -53,8 +54,9 @@ const Flashcards = () => {
     const { data, error } = await supabase
       .from("flashcard_progress")
       .select("word_id, level, ease_factor, interval_days, repetitions, due_at, total_reviews, lapses")
-      .eq("user_id", user.id)
-      .eq("level", level);
+      .eq("user_id", user.id);
+    // Lấy hết tiến độ của người dùng rồi khớp theo word_id: cột level lưu cấp lúc ôn (có thể là cấp HSK 2.0 cũ),
+    // còn id từ được giữ nguyên khi chuyển sang HSK 3.0.
     if (error) {
       toast({ title: "Lỗi tải tiến độ", description: error.message, variant: "destructive" });
     } else {
@@ -263,7 +265,7 @@ const Flashcards = () => {
                 hskLevelTextColors[lv]
               )}
             >
-              HSK {lv}
+              HSK {hskLevelName(lv)}
             </button>
           ))}
         </div>

@@ -57,6 +57,7 @@
     --hsk4: 26 90% 37%;
     --hsk5: 356 76% 50%;
     --hsk6: 348 85% 27%;
+    --hsk7: 197 80% 26%;
 
     /* Old "Chinese atlas" names, kept as aliases so older utilities keep working */
     --zhu-hong: var(--primary);
@@ -111,6 +112,7 @@
     --hsk4: 43 96% 56%;
     --hsk5: 2 100% 67%;
     --hsk6: 6 74% 77%;
+    --hsk7: 190 70% 62%;
 
     --sidebar-background: 9 33% 10%;
     --sidebar-foreground: 25 52% 91%;

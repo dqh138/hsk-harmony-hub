@@ -2,19 +2,20 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Layers } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
-import { HSKLevel, hskLevelColors, hskLevelTextColors } from "@/data/grammarTypes";
+import { HSKLevel, HSK_LEVELS, hskLevelColors, hskLevelName, hskLevelTextColors } from "@/data/grammarTypes";
 import { getVocabByLevel } from "@/data/vocab";
 import { cn } from "@/lib/utils";
 
-const levels: HSKLevel[] = [1, 2, 3, 4, 5, 6];
 
+// Số từ theo chuẩn HSK 3.0 (từng cấp, không cộng dồn); số trên thẻ là số từ site đã có.
 const levelDescriptions: Record<HSKLevel, string> = {
-  1: "150 từ vựng nền tảng cho người mới bắt đầu.",
-  2: "300 từ — mở rộng giao tiếp hằng ngày.",
-  3: "600 từ — cấu trúc câu phức tạp hơn.",
-  4: "1.200 từ — chủ đề học thuật và xã hội.",
-  5: "2.500 từ — văn phong trang trọng.",
-  6: "5.000+ từ — trình độ thông thạo nâng cao.",
+  1: "Chuẩn HSK 3.0: 500 từ nền tảng cho người mới bắt đầu.",
+  2: "Chuẩn HSK 3.0: thêm 772 từ, giao tiếp hằng ngày.",
+  3: "Chuẩn HSK 3.0: thêm 973 từ, chủ đề quen thuộc trong học tập, công việc.",
+  4: "Chuẩn HSK 3.0: thêm 1.000 từ, chủ đề xã hội rộng hơn.",
+  5: "Chuẩn HSK 3.0: thêm 1.071 từ, văn phong trang trọng hơn.",
+  6: "Chuẩn HSK 3.0: thêm 1.140 từ, trình độ khá.",
+  7: "Chuẩn HSK 3.0: thêm 5.636 từ cho cấp 7–9, trình độ cao cấp.",
 };
 
 const Vocabulary = () => {
@@ -23,12 +24,12 @@ const Vocabulary = () => {
       <Navbar />
 
       <div className="container mx-auto px-4">
-        <PageHero mascot="thumbs" eyebrow="Từ vựng HSK" icon={Layers} title="Từ vựng HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ từ vựng với pinyin, từ loại, nghĩa và câu ví dụ." />
+        <PageHero mascot="thumbs" eyebrow="Từ vựng HSK" icon={Layers} title="Từ vựng HSK 1–9" subtitle="Xếp theo chuẩn HSK 3.0 (cấp 7–9 gộp một nhóm). Chọn cấp để xem từ vựng với pinyin, từ loại, nghĩa và câu ví dụ." />
       </div>
 
       <section className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {levels.map((level) => {
+          {HSK_LEVELS.map((level) => {
             const count = getVocabByLevel(level).length;
             return (
               <Link
@@ -38,14 +39,14 @@ const Vocabulary = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className={cn("inline-block rounded px-2 py-0.5 text-[10px] font-bold text-background", hskLevelColors[level])}>
-                    LEVEL {level}
+                    LEVEL {hskLevelName(level)}
                   </div>
                   <span className="rounded-full border border-border/60 bg-background/70 px-3 py-1 text-xs font-medium text-muted-foreground">
                     {count} từ
                   </span>
                 </div>
                 <div className={cn("mt-4 font-serif text-4xl font-black", hskLevelTextColors[level])}>
-                  HSK {level}
+                  HSK {hskLevelName(level)}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {levelDescriptions[level]}

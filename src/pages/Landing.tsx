@@ -47,8 +47,8 @@ const DIFFS = [
   },
   {
     ic: "nui",
-    title: "Đi trọn HSK 1–6, có thi thử",
-    body: "Từ vựng, ngữ pháp từ HSK 1 đến HSK 6, kèm đề thi thử đủ Nghe – Đọc – Viết, bấm giờ như thi thật.",
+    title: "Theo chuẩn HSK 3.0, có thi thử",
+    body: "Từ vựng xếp theo chuẩn HSK 3.0 (cấp 1–9), ngữ pháp từng cấp, kèm đề thi thử đủ Nghe – Đọc – Viết, bấm giờ như thi thật.",
   },
   {
     ic: "song",
@@ -237,7 +237,7 @@ const Landing = ({ variant }: { variant?: "hatch" } = {}) => {
                 拿捏 HSK!!
               </p>
               <p style={{ margin: "14px 0 0", fontSize: 19, lineHeight: 1.45, fontWeight: 700, color: "var(--ink)" }}>
-                Học tiếng Trung bằng tiếng Việt, từ HSK 1 đến HSK 6.
+                Học tiếng Trung bằng tiếng Việt, theo chuẩn HSK 3.0.
               </p>
               <p style={{ margin: "8px 0 0", fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
                 Ngữ pháp, từ vựng, đề thi thử, luyện nghe chép chính tả và đọc tin Trung Quốc mỗi ngày, gom về một chỗ. Chọn một mục là học được ngay.

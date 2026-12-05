@@ -70,7 +70,7 @@ def app_words(lv):
     raw = re.findall(r'hanzi: ["`]([^"`]+)["`]', open(f, encoding='utf-8').read())
     return [UESC.sub(lambda m: chr(int(m.group(1), 16)), w) for w in raw]
 hsk = {}
-for lv in range(1, 7):
+for lv in range(1, 8):  # hsk1..7Vocab.ts nay theo HSK 3.0 (7 = cấp 7–9); sau khi dựng lại dữ liệu chạy retag_hsk30.py
     for w in app_words(lv):
         hsk.setdefault(w, lv)
 # Cấp chưa có trong app (vd HSK 5–6) lấy từ file ngoài: HSK_EXTRA=đường dẫn JSON {"từ": cấp}

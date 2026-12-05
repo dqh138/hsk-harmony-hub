@@ -17,7 +17,7 @@ export default defineMcp({
   title: "NanieHSK",
   version: "0.1.0",
   instructions:
-    "Tools for NanieHSK, a Chinese learning platform (HSK 1-6 vocabulary and grammar, dictation videos, and a 探索中国 province guide). " +
+    "Tools for NanieHSK, a Chinese learning platform (HSK 3.0 vocabulary levels 1-9, HSK 1-6 grammar, dictation videos, and a 探索中国 province guide). " +
     "Use `search_vocabulary` and `search_grammar` for study reference, `list_dictation_videos` plus `get_dictation_transcript` for listening practice material, " +
     "`get_province` for Chinese culture and geography, and `list_saved_words` / `save_word` / `list_exam_results` to work with the signed-in learner's own notebook and exam history.",
   auth: auth.oauth.issuer({

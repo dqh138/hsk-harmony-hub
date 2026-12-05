@@ -4,9 +4,7 @@ import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { FEATURES } from "@/data/features";
-import { HSKLevel } from "@/data/grammarTypes";
-
-const levels: HSKLevel[] = [1, 2, 3, 4, 5, 6];
+import { HSK_LEVELS, hskLevelName } from "@/data/grammarTypes";
 
 /** Trang chọn công cụ (/hoc): vào học ngay, chỉ cần đăng nhập khi muốn lưu. */
 const Index = () => (
@@ -60,19 +58,19 @@ const Index = () => (
         <h2 id="theo-cap" className="font-display text-2xl font-extrabold text-edge md:text-3xl">
           Vào thẳng theo cấp
         </h2>
-        <p className="mt-1 text-[15px] text-muted-foreground">Chọn cấp HSK để mở ngữ pháp hoặc từ vựng của cấp đó.</p>
-        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {levels.map((level) => (
+        <p className="mt-1 text-[15px] text-muted-foreground">Chọn cấp HSK 3.0 để mở từ vựng hoặc ngữ pháp. Ngữ pháp hiện còn chia theo cấp HSK 2.0 cũ (1–6).</p>
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
+          {HSK_LEVELS.map((level) => (
             <div key={level} className="rounded-xl border-2 border-border bg-card p-4 text-center">
               <span
-                className="inline-flex rounded-full px-3 py-1 font-display text-lg font-extrabold text-white dark:text-background"
+                className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 font-display font-extrabold text-white dark:text-background ${level === 7 ? "text-base" : "text-lg"}`}
                 style={{ background: `hsl(var(--hsk${level}))` }}
               >
-                HSK {level}
+                HSK {hskLevelName(level)}
               </span>
               <div className="mt-3 flex flex-col gap-1.5 text-sm font-bold">
-                <Link to={`/hsk/${level}`} className="rounded-lg py-1 text-primary hover:bg-secondary">Ngữ pháp</Link>
                 <Link to={`/vocabulary/${level}`} className="rounded-lg py-1 text-primary hover:bg-secondary">Từ vựng</Link>
+                {level <= 6 && <Link to={`/hsk/${level}`} className="rounded-lg py-1 text-primary hover:bg-secondary">Ngữ pháp</Link>}
               </div>
             </div>
           ))}

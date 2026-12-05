@@ -27,7 +27,7 @@ export const FEATURES: Feature[] = [
   { to: "/grammar", title: "Ngữ pháp HSK 1–6", icon: BookOpen,
     body: "Tra toàn bộ điểm ngữ pháp theo từng cấp, có cấu trúc, giải thích và câu ví dụ." },
   { to: "/vocabulary", title: "Từ vựng theo cấp", icon: Languages,
-    body: "Danh sách từ chuẩn HSK từng cấp, kèm pinyin, từ loại, nghĩa và ví dụ." },
+    body: "Danh sách từ theo chuẩn HSK 3.0 (cấp 1–9), kèm pinyin, từ loại, nghĩa và ví dụ." },
   { to: "/ghep-tu", title: "Ghép từ", icon: Network,
     body: "Chọn một chữ Hán để xem chữ đó ghép thành những từ nào, theo từng nghĩa, từ nào hay gặp nhất." },
   { to: "/mock-exams", title: "Thi thử HSK", icon: ClipboardCheck,

@@ -82,7 +82,7 @@ const GhepTu = () => {
     const chars = [...query].filter((ch) => /\p{Script=Han}/u.test(ch));
     if (!chars.length) { setMsg("Gõ một chữ Hán, ví dụ 学 hoặc 打."); return; }
     const hit = chars.find((ch) => known.has(ch));
-    if (!hit) { setMsg(`Chưa có dữ liệu cho ${chars.join("")}. Hiện có các chữ HSK 1–6.`); return; }
+    if (!hit) { setMsg(`Chưa có dữ liệu cho ${chars.join("")}. Hiện có các chữ trong HSK 3.0 (cấp 1–9).`); return; }
     setMsg(chars.length > 1 ? `Đang xem chữ ${hit}. Mỗi lần xem một chữ.` : "");
     setParams({ c: hit });
   };
@@ -114,9 +114,9 @@ const GhepTu = () => {
           <div className="gt-pick-head">
             <span>{index ? `${list.length} chữ` : "Đang tải danh sách chữ…"}</span>
             <span className="gt-seg" role="group" aria-label="Lọc theo cấp HSK">
-              {[0, 1, 2, 3, 4, 5, 6].map((l) => (
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((l) => (  /* cấp HSK 3.0, 7 = nhóm 7–9 */
                 <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)}>
-                  {l ? `HSK ${l}` : "Tất cả"}
+                  {l ? `HSK ${l === 7 ? "7–9" : l}` : "Tất cả"}
                 </button>
               ))}
             </span>
@@ -137,7 +137,7 @@ const GhepTu = () => {
               <div>
                 <h2>{data.c} · {shownReadings.length > 1 ? shownReadings.map((x) => x.r).join(" / ") : data.py}</h2>
                 <div className="gt-meta">
-                  {data.hsk && <span className="gt-tag">HSK {data.hsk}</span>}
+                  {data.hsk && <span className="gt-tag">HSK {data.hsk === 7 ? "7–9" : data.hsk}</span>}
                   <span>{rows.length} từ ghép thường gặp, {view?.groups.length ?? 0} nhóm nghĩa</span>
                   <button type="button" className="gt-speak" onClick={() => speakHanzi(data.c, "zh-CN")}>
                     <Volume2 size={16} aria-hidden="true" /> Nghe
@@ -172,7 +172,7 @@ const GhepTu = () => {
                 <tbody>
                   {shownRows.map((r) => (
                     <tr key={r.w + r.py}>
-                      <td className="gt-hz" lang="zh-CN">{r.w}{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk}</span> : null}
+                      <td className="gt-hz" lang="zh-CN">{r.w}{r.hsk ? <span className="gt-tag" style={{ marginLeft: 8, fontFamily: "Noto Sans" }}>HSK {r.hsk === 7 ? "7–9" : r.hsk}</span> : null}
                         <span className="gt-sub" lang="vi">{r.py}</span></td>
                       <td className="c-py">{r.py}</td>
                       <td>{r.vi}<span className="gt-sub"><span className="gt-dot" style={{ background: color(r.gi) }} />{r.g}</span></td>
@@ -191,7 +191,7 @@ const GhepTu = () => {
             )}
             <p className="gt-note">
               Tỷ lệ là tỷ lệ xuất hiện (theo wordfreq): của nhóm nghĩa là tổng các từ trong nhóm, của từng từ là phần riêng từ đó, đều tính trong tổng các từ ghép được liệt kê, không phải trong cả tiếng Trung.
-              Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0); danh sách từ HSK 5–6 theo complete-hsk-vocabulary (MIT). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
+              Danh sách từ và pinyin lấy từ CC-CEDICT (CC BY-SA 4.0); cấp HSK theo chuẩn HSK 3.0, lấy từ complete-hsk-vocabulary (MIT). Nhóm nghĩa và nghĩa tiếng Việt do AI soạn, có thể còn chỗ chưa chuẩn.
               Bấm vào một từ trong các thẻ để nghe đọc.
             </p>
           </>

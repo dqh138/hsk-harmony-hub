@@ -1,4 +1,11 @@
-export type HSKLevel = 1 | 2 | 3 | 4 | 5 | 6;
+/** Cấp HSK 3.0: 1–6, và 7 là nhóm gộp cấp 7–9. */
+export type HSKLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+/** Các cấp HSK 3.0 theo thứ tự (7 = cấp 7–9). */
+export const HSK_LEVELS: HSKLevel[] = [1, 2, 3, 4, 5, 6, 7];
+
+/** Tên cấp để hiển thị: số cấp, riêng 7 là "7–9". */
+export const hskLevelName = (level: number): string => (level === 7 ? "7–9" : String(level));
 
 export type GrammarCategory =
   | "basic-sentence"
@@ -70,6 +77,7 @@ export const hskLevelColors: Record<HSKLevel, string> = {
   4: "bg-hsk4",
   5: "bg-hsk5",
   6: "bg-hsk6",
+  7: "bg-hsk7",
 };
 
 export const hskLevelTextColors: Record<HSKLevel, string> = {
@@ -79,6 +87,7 @@ export const hskLevelTextColors: Record<HSKLevel, string> = {
   4: "text-hsk4",
   5: "text-hsk5",
   6: "text-hsk6",
+  7: "text-hsk7",
 };
 
 export const hskLevelBorderColors: Record<HSKLevel, string> = {
@@ -88,4 +97,5 @@ export const hskLevelBorderColors: Record<HSKLevel, string> = {
   4: "border-hsk4",
   5: "border-hsk5",
   6: "border-hsk6",
+  7: "border-hsk7",
 };

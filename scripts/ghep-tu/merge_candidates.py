@@ -4,7 +4,7 @@ import json, os, re, sys
 REPO, EXTRA, OUT, files = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 UESC = re.compile(re.escape(chr(92)) + 'u([0-9a-fA-F]{4})')
 hsk = {}
-for lv in range(1, 7):
+for lv in range(1, 8):  # hsk1..7Vocab.ts nay theo HSK 3.0 (7 = cấp 7–9); sau khi dựng lại dữ liệu chạy retag_hsk30.py
     raw = re.findall(r'hanzi: ["`]([^"`]+)["`]', open(os.path.join(REPO, 'src', 'data', f'hsk{lv}Vocab.ts'), encoding='utf-8').read())
     for w in raw:
         hsk.setdefault(UESC.sub(lambda m: chr(int(m.group(1), 16)), w), lv)

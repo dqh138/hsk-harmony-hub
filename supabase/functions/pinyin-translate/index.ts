@@ -47,7 +47,7 @@ Trả về JSON với các trường:
 - pinyin: pinyin có dấu thanh (string)
 - meaning: nghĩa tiếng Việt ngắn gọn (string)
 - partOfSpeech: từ loại nếu có (string, optional)
-- hskLevel: cấp HSK nếu biết, vd "HSK3" (string, optional)`,
+- hskLevel: cấp theo chuẩn HSK 3.0 (cấp 1–9) nếu biết, vd "HSK3" hoặc "HSK7-9" (string, optional)`,
           },
         ],
       }),

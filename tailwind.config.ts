@@ -81,6 +81,7 @@ export default {
         hsk4: "hsl(var(--hsk4))",
         hsk5: "hsl(var(--hsk5))",
         hsk6: "hsl(var(--hsk6))",
+        hsk7: "hsl(var(--hsk7))",
         "zhu-hong": "hsl(var(--zhu-hong))",
         "yue-bai": "hsl(var(--yue-bai))",
         "sha-se": "hsl(var(--sha-se))",

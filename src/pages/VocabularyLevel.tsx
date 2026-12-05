@@ -2,7 +2,7 @@ import { posVi } from "@/lib/posVi";
 import { useMemo, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
 import { getVocabByLevel } from "@/data/vocab";
-import { HSKLevel, hskLevelTextColors } from "@/data/grammarTypes";
+import { HSKLevel, HSK_LEVELS, hskLevelName, hskLevelTextColors } from "@/data/grammarTypes";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
 import { Layers } from "lucide-react";
@@ -20,7 +20,8 @@ import {
 const VocabularyLevel = () => {
   const { level } = useParams();
   const levelNum = Number(level) as HSKLevel;
-  const isValid = [1, 2, 3, 4, 5, 6].includes(levelNum);
+  const isValid = HSK_LEVELS.includes(levelNum);
+  const name = hskLevelName(levelNum);
   const [query, setQuery] = useState("");
 
   const all = isValid ? getVocabByLevel(levelNum) : [];
@@ -48,14 +49,14 @@ const VocabularyLevel = () => {
           <PageHero mascot="thumbs"
             eyebrow="Từ vựng"
             icon={Layers}
-            title={`Từ vựng HSK ${levelNum}`}
-            subtitle={`${all.length} từ, kèm pinyin, từ loại, nghĩa tiếng Việt và câu ví dụ. Bôi đen chữ để lưu vào sổ từ.`}
+            title={`Từ vựng HSK ${name}`}
+            subtitle={`${all.length} từ theo chuẩn HSK 3.0, kèm pinyin, từ loại, nghĩa tiếng Việt và câu ví dụ. Bôi đen chữ để lưu vào sổ từ.`}
           />
           <div className="mt-6 max-w-lg">
             <SearchBar
               value={query}
               onChange={setQuery}
-              placeholder={`Tìm từ vựng HSK ${levelNum}...`}
+              placeholder={`Tìm từ vựng HSK ${name}...`}
             />
           </div>
         </div>
@@ -64,7 +65,7 @@ const VocabularyLevel = () => {
       <section className="container mx-auto px-4 py-8">
         {all.length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">
-            Chưa có dữ liệu từ vựng cho HSK {levelNum}. Hãy thêm vào{" "}
+            Chưa có dữ liệu từ vựng cho HSK {name}. Hãy thêm vào{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 text-xs">
               src/data/hsk{levelNum}Vocab.ts
             </code>

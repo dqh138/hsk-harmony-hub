@@ -6,10 +6,12 @@ import { ChineseDecorInline } from "@/components/ChineseDecor";
 import { HSKLevel, hskLevelColors, hskLevelTextColors } from "@/data/grammarTypes";
 import { cn } from "@/lib/utils";
 
-const levels: HSKLevel[] = [1, 2, 3, 4, 5, 6];
-const displayCounts: Record<HSKLevel, number> = { 1: 15, 2: 30, 3: 50, 4: 75, 5: 100, 6: 130 };
+// Ngữ pháp vẫn chia theo cấp HSK 2.0 cũ (1–6), chưa có nguồn đối chiếu đề cương ngữ pháp HSK 3.0.
+type GrammarLevel = Exclude<HSKLevel, 7>;
+const levels: GrammarLevel[] = [1, 2, 3, 4, 5, 6];
+const displayCounts: Record<GrammarLevel, number> = { 1: 15, 2: 30, 3: 50, 4: 75, 5: 100, 6: 130 };
 
-const levelDescriptions: Record<HSKLevel, string> = {
+const levelDescriptions: Record<GrammarLevel, string> = {
   1: "Cấu trúc câu cơ bản, đại từ, câu hỏi đơn giản.",
   2: "Trợ từ thường gặp, thì quá khứ, so sánh đơn giản.",
   3: "Bổ ngữ, liên từ, cấu trúc câu phức cơ bản.",
@@ -24,7 +26,7 @@ const Grammar = () => {
       <Navbar />
 
       <div className="container mx-auto px-4">
-        <PageHero mascot="study" eyebrow="Ngữ pháp HSK" icon={BookOpen} title="Ngữ pháp HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ điểm ngữ pháp, có cấu trúc, giải thích và câu ví dụ." />
+        <PageHero mascot="study" eyebrow="Ngữ pháp HSK" icon={BookOpen} title="Ngữ pháp HSK 1–6" subtitle="Chọn cấp độ để xem toàn bộ điểm ngữ pháp, có cấu trúc, giải thích và câu ví dụ. Phần ngữ pháp hiện còn chia theo cấp HSK 2.0 cũ, đang được xếp lại theo HSK 3.0." />
       </div>
 
       {/* Levels grid */}

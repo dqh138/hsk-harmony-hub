@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { hskLevelName } from "@/data/grammarTypes";
 
 const LEVEL_BG: Record<number, string> = {
   1: "bg-hsk1",
@@ -7,9 +8,10 @@ const LEVEL_BG: Record<number, string> = {
   4: "bg-hsk4",
   5: "bg-hsk5",
   6: "bg-hsk6",
+  7: "bg-hsk7",
 };
 
-/** Huy hiệu cấp HSK. Chữ trắng trên mọi màu cấp đều đạt ≥ 5:1 (theme sáng). */
+/** Huy hiệu cấp HSK 3.0 (7 hiện là "HSK 7–9"). Chữ trắng trên mọi màu cấp đều đạt ≥ 5:1 (theme sáng). */
 const HskBadge = ({ level, className }: { level: number; className?: string }) => (
   <span
     className={cn(
@@ -18,7 +20,7 @@ const HskBadge = ({ level, className }: { level: number; className?: string }) =
       className,
     )}
   >
-    HSK {level}
+    HSK {hskLevelName(level)}
   </span>
 );
 
