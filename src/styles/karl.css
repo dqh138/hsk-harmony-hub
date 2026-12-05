@@ -111,6 +111,11 @@
   fill: none; stroke: #7EC3EA; stroke-width: 7; stroke-linejoin: round; opacity: 0.85;
   stroke-dasharray: 5 6; animation: kr-fall 0.6s linear infinite;
 }
+/* Miếng vá 26×52 tại (486, 856) trên ảnh gốc 1036×1400 */
+.kr-island .kr-fountain-patch {
+  position: absolute; left: 46.911%; top: 61.143%; width: 2.51%; height: auto;
+  max-width: none; max-height: none; pointer-events: none;
+}
 @keyframes kr-fall { to { stroke-dashoffset: -11; } }
 
 /* Tiêu đề ở giữa, mờ dần khi cuộn */
