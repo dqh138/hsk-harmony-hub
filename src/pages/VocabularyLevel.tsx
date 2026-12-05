@@ -8,6 +8,7 @@ import PageHero from "@/components/PageHero";
 import { Layers } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Table,
   TableBody,
@@ -23,6 +24,7 @@ const VocabularyLevel = () => {
   const isValid = HSK_LEVELS.includes(levelNum);
   const name = hskLevelName(levelNum);
   const [query, setQuery] = useState("");
+  const isMobile = useIsMobile();
 
   const all = isValid ? getVocabByLevel(levelNum) : [];
 
@@ -71,6 +73,33 @@ const VocabularyLevel = () => {
             </code>
             .
           </p>
+        ) : isMobile ? (
+          // Màn hình hẹp: mỗi từ một thẻ, thay cho bảng 6 cột bị chật.
+          <ol className="space-y-3">
+            {filtered.map((w, i) => (
+              <li key={w.id} className="rounded-xl border-2 border-border bg-card p-4">
+                <div className="flex items-baseline gap-3">
+                  <span className={cn("font-serif text-2xl font-bold whitespace-nowrap", hskLevelTextColors[levelNum])}>
+                    {w.hanzi}
+                  </span>
+                  <span className="italic text-muted-foreground">{w.pinyin}</span>
+                  <span className="ml-auto text-xs text-muted-foreground">{i + 1}</span>
+                </div>
+                <p className="mt-1">
+                  <span className="text-xs text-muted-foreground">{posVi(w.pos)}</span>
+                  <span className="mx-1.5 text-muted-foreground">·</span>
+                  {w.meaning}
+                </p>
+                <div className="mt-2 border-t border-border pt-2">
+                  <div className="text-sm">{w.example.chinese}</div>
+                  <div className="text-xs text-muted-foreground">{w.example.vi}</div>
+                </div>
+              </li>
+            ))}
+            {filtered.length === 0 && (
+              <li className="py-8 text-center text-muted-foreground">Không tìm thấy từ phù hợp.</li>
+            )}
+          </ol>
         ) : (
           <div className="overflow-hidden rounded-xl border-2 border-border bg-card">
             <Table>
@@ -88,7 +117,7 @@ const VocabularyLevel = () => {
                 {filtered.map((w, i) => (
                   <TableRow key={w.id}>
                     <TableCell className="text-muted-foreground">{i + 1}</TableCell>
-                    <TableCell className={cn("font-serif text-xl font-bold", hskLevelTextColors[levelNum])}>
+                    <TableCell className={cn("font-serif text-xl font-bold whitespace-nowrap", hskLevelTextColors[levelNum])}>
                       {w.hanzi}
                     </TableCell>
                     <TableCell className="italic text-muted-foreground">{w.pinyin}</TableCell>
